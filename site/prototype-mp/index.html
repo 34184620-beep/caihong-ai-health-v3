@@ -6117,10 +6117,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     detail:'规格：'+product.sku,askQ:'这款商品是什么规格？',askA:'<p>'+product.sku+'</p>'
   }));
   const suppliedProducts=[
-    {"id":"p-astragalus","name":"彩虹定制黄芪含片","sku":"22g（22片）/盒","mp":69,"np":79,"p":"astragalus","categories":["nutrition"],"priceNote":"演示价","mainCount":7,"detailCount":10},
+    {"id":"p-astragalus","name":"彩虹定制黄芪含片","sku":"22g（22片）/盒","mp":69,"np":79,"p":"astragalus","categories":[],"priceNote":"演示价","mainCount":7,"detailCount":10},
     {"id":"p-raw-shrimp","name":"彩虹有机盐田生虾","sku":"300g/盒","mp":49,"np":59,"p":"raw-shrimp","categories":["protein"],"priceNote":"演示价","mainCount":7,"detailCount":16},
-    {"id":"p-turmeric","name":"彩虹定制姜黄片","sku":"60g/瓶 · 0.8g/片","mp":119,"np":139,"p":"turmeric","categories":["nutrition"],"priceNote":"演示价","mainCount":6,"detailCount":14},
-    {"id":"p-krill-oil","name":"彩虹定制南极磷虾油凝胶糖果","sku":"42g（60粒）/盒","mp":201,"np":229,"p":"krill-oil","categories":["nutrition"],"priceNote":"参考价","mainCount":6,"detailCount":13},
+    {"id":"p-turmeric","name":"彩虹定制姜黄片","sku":"60g/瓶 · 0.8g/片","mp":119,"np":139,"p":"turmeric","categories":[],"priceNote":"演示价","mainCount":6,"detailCount":14},
+    {"id":"p-krill-oil","name":"彩虹定制南极磷虾油凝胶糖果","sku":"42g（60粒）/盒","mp":201,"np":229,"p":"krill-oil","categories":[],"priceNote":"参考价","mainCount":6,"detailCount":13},
     {"id":"p-scale","name":"彩虹星球合作社八电极 AI 体脂秤","sku":"1 台 · 含 1 年 AI 健康教练","mp":399,"np":399,"p":"scale","categories":["lifestyle"],"priceNote":"","mainCount":7,"detailCount":10}
   ].map(product=>({
     ...product,mode:'spot',tagL:'自营',tagR:'彩虹星球',sub:'',reports:[],
@@ -6375,7 +6375,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   App.on('s-rainbow-say',renderNotes);
 
   /* ---------- 市集（彩虹严选 · 横向商品分类，严防好物馆商品混入主站） ---------- */
-  const CATS=[['all','全部商品'],['breakfast','营养早餐'],['produce','水果蔬菜'],['protein','优质蛋白'],['pantry','米面粮油'],['bakery','面点烘焙'],['drinks','坚果饮品'],['beauty','纯净美妆'],['lifestyle','生活好物'],['nutrition','营养补充']];
+  const CATS=[['all','全部商品'],['breakfast','营养早餐'],['produce','水果蔬菜'],['protein','优质蛋白'],['pantry','米面粮油'],['bakery','面点烘焙'],['drinks','坚果饮品'],['beauty','纯净美妆'],['lifestyle','生活好物']];
   const marketCategoriesByProduct={
     'p-egg':['breakfast','protein'],
 
