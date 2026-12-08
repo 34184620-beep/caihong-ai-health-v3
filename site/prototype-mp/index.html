@@ -6105,8 +6105,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   /* ================= 全量商品库（已清理内部用语；带彩虹标准检测报告） ================= */
   const marketDemoProducts=[
-    ['p-millet-demo','小米','500 g × 2 袋',26.9,32.9,'demo-grain',['pantry','breakfast']],
-    ['p-rice-demo','杂粮米','1 kg / 袋',29.9,35.9,'demo-grain',['pantry']],
     ['p-leafy-demo','鲜嫩菠菜','500 g / 袋',12.9,16.9,'spinach',['produce']],
     ['p-veg-demo','时令蔬菜组合','约 1.5 kg / 份',32.9,39.9,'demo-produce',['produce']],
     ['p-bread-demo','全麦早餐面包','450 g / 袋',24.9,29.9,'demo-bakery',['bakery','breakfast']],
@@ -6120,7 +6118,22 @@ document.addEventListener('DOMContentLoaded',()=>{
     detail:'商品规格、价格及图片用于页面演示，正式货品信息待提供。',
     askQ:'这款商品有哪些规格？',askA:'<p>当前仅展示商品规格，正式资料待提供。</p>'
   }));
+  const pantryProducts=[
+    {"id":"p-millet","name":"彩虹星球合作社有机小米","sku":"500g × 5 袋","mp":42.0,"np":44.5,"p":"millet","categories":["pantry","breakfast"]},
+    {"id":"p-grain-set","name":"彩虹星球合作社有机杂粮组合","sku":"共 2,620g","mp":96.0,"np":109.0,"p":"grain-set","categories":["pantry"]},
+    {"id":"p-flour","name":"彩虹星球合作社巴彦淖尔白小麦粉","sku":"2.5kg × 1 袋","mp":52.8,"np":59.9,"p":"flour","categories":["pantry","bakery"]},
+    {"id":"p-soy-sauce","name":"彩虹星球合作社有机矿泉酱油","sku":"500mL × 2 瓶","mp":78.0,"np":89.0,"p":"soy-sauce","categories":["pantry"]},
+    {"id":"p-vinegar","name":"彩虹星球合作社有机矿泉醋","sku":"500mL × 2 瓶","mp":78.0,"np":89.0,"p":"vinegar","categories":["pantry"]},
+    {"id":"p-perilla-oil","name":"彩虹星球合作社有机紫苏籽油","sku":"100mL × 5 瓶","mp":121.0,"np":138.0,"p":"perilla-oil","categories":["pantry"]},
+    {"id":"p-sunflower-oil","name":"彩虹星球合作社高油酸葵花籽油","sku":"1L × 2 罐","mp":113.0,"np":129.0,"p":"sunflower-oil","categories":["pantry"]},
+    {"id":"p-olive-oil","name":"彩虹星球合作社有机特级初榨橄榄油","sku":"250mL × 2 瓶","mp":159.0,"np":188.0,"p":"olive-oil","categories":["pantry"]},
+    {"id":"p-camellia-oil","name":"彩虹星球合作社有机山茶油","sku":"500mL × 2 罐","mp":209.0,"np":238.0,"p":"camellia-oil","categories":["pantry"]}
+  ].map(product=>({
+    ...product,mode:'spot',tagL:'自营',tagR:'彩虹星球',sub:product.sku,reports:[],
+    detail:'规格：'+product.sku,askQ:'这款商品是什么规格？',askA:'<p>'+product.sku+'</p>'
+  }));
   const CATALOG=[
+    ...pantryProducts,
     ...marketDemoProducts,
     {id:'p-shrimp',mode:'spot',cat:'protein',categories:['protein'],name:'彩虹有机熟冻盐田虾（20头）',sku:'300g × 4 盒',mp:139,np:159.9,p:'shrimp',tagL:'自营',tagR:'彩虹星球',sub:'熟冻盐田虾 · 300g × 4 盒',reports:[],detail:'本规格为 300g × 4 盒。',askQ:'这款盐田虾是什么规格？',askA:'<p>这款熟冻盐田虾为 300g × 4 盒。</p>'},
     {id:'p-toast',mode:'spot',cat:'breakfast',categories:['breakfast','bakery'],name:'彩虹星球合作社高钙奶酪吐司',sku:'60g/袋 × 10 片',mp:43,np:49.9,p:'breakfast',tagL:'自营',tagR:'彩虹星球',sub:'原味高钙奶酪吐司 · 10 片装',reports:[],detail:'原味高钙奶酪吐司，每片独立包装。',askQ:'这款吐司是什么规格？',askA:'<p>每袋 60g，共 10 片。</p>'},
@@ -6309,7 +6322,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   function renderHomeGroup(){
     const container=$('v3-home-group');
     const samples={
-      hot:[['p-shrimp','今日主推'],['p-toast','今日主推'],['p-oat','今日主推']],
+      hot:[['p-shrimp','今日主推'],['p-millet','今日主推'],['p-grain-set','今日主推'],['p-sunflower-oil','今日主推'],['p-toast','今日主推'],['p-oat','今日主推']],
       ending:[['p-egg','本期仅剩 04:30:00'],['p-hui','本期仅剩 08:00:00']],
       soon:[['p-dayu','后日 10:00 开启'],['p-scale','后日 20:00 开启']]
     };
@@ -6458,7 +6471,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       $('v3-category-count').textContent='共 '+list.length+' 件商品';
     }
     if(browsing){
-      const preferred=['p-shrimp','p-egg','p-toast','p-oat','p-milk','p-hui','p-dayu','p-scale'];
+      const preferred=['p-shrimp','p-millet','p-grain-set','p-sunflower-oil','p-egg','p-toast','p-oat',...pantryProducts.map(p=>p.id)];
       list.sort((a,b)=>(preferred.includes(a.id)?preferred.indexOf(a.id):preferred.length)-(preferred.includes(b.id)?preferred.indexOf(b.id):preferred.length));
     }
     grid.innerHTML=list.map(x=>`<div class="v3-pcard" data-pid="${x.id}">
@@ -7339,6 +7352,15 @@ const App={
 
 /* 商品实景图 */
 const PIMG={
+  'millet':'<img src="assets/pantry-millet.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'grain-set':'<img src="assets/pantry-grain-set.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'flour':'<img src="assets/pantry-flour.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'soy-sauce':'<img src="assets/pantry-soy-sauce.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'vinegar':'<img src="assets/pantry-vinegar.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'perilla-oil':'<img src="assets/pantry-perilla-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'sunflower-oil':'<img src="assets/pantry-sunflower-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'olive-oil':'<img src="assets/pantry-olive-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'camellia-oil':'<img src="assets/pantry-camellia-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   shrimp:'<img src="assets/market-shrimp.webp" style="width:100%;height:100%;object-fit:contain;background:#efe6dd">',
   egg:'<img src="assets/prod-egg.jpg" style="width:100%;height:100%;object-fit:cover">',
   oat:'<img src="assets/prod-oat.jpg" style="width:100%;height:100%;object-fit:cover">',
