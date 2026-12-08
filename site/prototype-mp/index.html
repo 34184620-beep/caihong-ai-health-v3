@@ -5231,6 +5231,20 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-demand-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 14px 8px}
 .v3-demand-heading h3{font-size:17px;color:#233B22}
 .v3-demand-heading button{font:inherit;font-size:12px;color:#426328;background:none;border:0;cursor:pointer}
+.v3-demand-list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px 8px;scroll-padding-inline:14px}
+.v3-demand-list .v3-grp-card{flex:0 0 94%;scroll-snap-align:start;cursor:default}
+.v3-demand-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 14px 6px}
+.v3-demand-nav button{width:36px;height:36px;border:1px solid #DFE9CA;border-radius:50%;background:white;color:#365823;font-size:21px;cursor:pointer}
+.v3-demand-nav button:disabled{opacity:.4;cursor:default}
+.v3-demand-nav output{font-size:12px;color:#595D50}
+.v3-demand-list img{width:100%;height:100%;object-fit:cover;display:block}
+.v3-demand-title,.v3-demand-counts{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.v3-demand-title span{background:#EDF4E4;color:#365823;border-radius:12px;padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+.v3-demand-counts{margin-top:10px;color:#595D50;font-size:12px;flex-wrap:wrap}
+.v3-demand-list progress{display:block;width:100%;height:8px;margin-top:8px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#E7EBDD}
+.v3-demand-list progress::-webkit-progress-bar{background:#E7EBDD}
+.v3-demand-list progress::-webkit-progress-value{background:#4F7C32}
+.v3-demand-list progress::-moz-progress-bar{background:#4F7C32}
 #s-coop-demand textarea{display:block;width:100%;margin:8px 0 12px;padding:10px;border:1px solid #DFE9CA;border-radius:8px;font:inherit;resize:vertical}
 #s-coop-demand .v3-box p{margin:6px 0 12px}
 .v3-coop-catalog button{display:block;text-align:left;width:100%;padding:9px 0;border-bottom:1px solid #EDF0E8;font-size:13px;color:#35551F}
@@ -5604,7 +5618,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="v3-mk-main">
     <div class="v3-mk-right">
       <section class="v3-market-banners" id="v3-market-banners" aria-label="市集推荐">
-        <button class="v3-market-banner" type="button" onclick="App.openProduct('p-shrimp')"><img src="assets/market-shrimp.webp" alt="彩虹有机熟冻盐田虾"></button>
+        <button class="v3-market-banner" type="button" onclick="App.openProduct('p-raw-shrimp')"><img src="assets/market-raw-shrimp.webp" alt="彩虹有机盐田生虾"></button>
         <button class="v3-market-banner" type="button" onclick="App.openProduct('p-turmeric')" hidden><img src="assets/market-turmeric.webp" alt="彩虹定制姜黄片"></button>
         <div class="v3-market-dots" aria-label="切换市集推荐">
           <button type="button" aria-label="盐田虾" aria-current="true">●</button>
@@ -5741,10 +5755,56 @@ document.addEventListener('DOMContentLoaded',()=>{
     </div>
     <section aria-labelledby="v3-demand-title">
       <div class="v3-demand-heading">
-        <h3 id="v3-demand-title">反向定制</h3>
+        <h3 id="v3-demand-title">定制专区</h3>
         <button type="button" onclick="App.go('s-coop-demand')">提出新需求 ›</button>
       </div>
-      <div class="v3-box">暂无开放认领的项目</div>
+      <div class="v3-demand-list" id="v3-demand-list" tabindex="0" aria-label="定制专区项目，可横滑切换">
+        <article class="v3-grp-card">
+          <div class="v3-grp-hero"><img src="assets/prod-oat.jpg" alt=""></div>
+          <div class="v3-grp-bd">
+            <div class="v3-demand-title"><h4 class="v3-grp-tt">小份装早餐燕麦</h4><span>征集中</span></div>
+            <div class="v3-demand-counts"><span>目标 <b>800 份</b></span><span>已认领 <b>320 份</b></span></div>
+            <progress value="320" max="800" aria-label="小份装早餐燕麦认领进度"></progress>
+          </div>
+        </article>
+        <article class="v3-grp-card">
+          <div class="v3-grp-hero"><img src="assets/prod-egg.jpg" alt=""></div>
+          <div class="v3-grp-bd">
+            <div class="v3-demand-title"><h4 class="v3-grp-tt">家庭装鸡蛋</h4><span>征集中</span></div>
+            <div class="v3-demand-counts"><span>目标 <b>1,200 份</b></span><span>已认领 <b>780 份</b></span></div>
+            <progress value="780" max="1200" aria-label="家庭装鸡蛋认领进度"></progress>
+          </div>
+        </article>
+        <article class="v3-grp-card">
+          <div class="v3-grp-hero"><img src="assets/prod-milk.jpg" alt=""></div>
+          <div class="v3-grp-bd">
+            <div class="v3-demand-title"><h4 class="v3-grp-tt">小包装纯牛奶</h4><span>待排产</span></div>
+            <div class="v3-demand-counts"><span>目标 <b>600 份</b></span><span>已认领 <b>600 份</b></span></div>
+            <progress value="600" max="600" aria-label="小包装纯牛奶认领进度"></progress>
+          </div>
+        </article>
+        <article class="v3-grp-card">
+          <div class="v3-grp-hero"><img src="assets/prod-spinach.jpg" alt=""></div>
+          <div class="v3-grp-bd">
+            <div class="v3-demand-title"><h4 class="v3-grp-tt">家庭装菠菜</h4><span>征集中</span></div>
+            <div class="v3-demand-counts"><span>目标 <b>500 份</b></span><span>已认领 <b>210 份</b></span></div>
+            <progress value="210" max="500" aria-label="家庭装菠菜认领进度"></progress>
+          </div>
+        </article>
+        <article class="v3-grp-card">
+          <div class="v3-grp-hero"><img src="assets/prod-breakfast.jpg" alt=""></div>
+          <div class="v3-grp-bd">
+            <div class="v3-demand-title"><h4 class="v3-grp-tt">独立装早餐组合</h4><span>征集中</span></div>
+            <div class="v3-demand-counts"><span>目标 <b>900 份</b></span><span>已认领 <b>560 份</b></span></div>
+            <progress value="560" max="900" aria-label="独立装早餐组合认领进度"></progress>
+          </div>
+        </article>
+      </div>
+      <div class="v3-demand-nav" aria-label="切换定制专区产品">
+        <button type="button" id="v3-demand-prev" aria-label="上一款" aria-controls="v3-demand-list" disabled>‹</button>
+        <output id="v3-demand-position" aria-live="polite">1 / 5</output>
+        <button type="button" id="v3-demand-next" aria-label="下一款" aria-controls="v3-demand-list">›</button>
+      </div>
     </section>
     <h3 class="v3-coop-feed-title">彩虹说</h3>
   <div class="v3-xhs-tabs" id="v3-xhs-tabs">
@@ -5758,9 +5818,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 </section>
 
 <!-- ============ 4. 彩虹说笔记详情（底部挂车直达商品） ============ -->
-<section class="screen" id="s-coop-demand" data-title="反向定制需求" data-group="V3 核心主流程">
+<section class="screen" id="s-coop-demand" data-title="定制需求" data-group="V3 核心主流程">
   <div class="status-bar" data-time="9:41"></div>
-  <div class="nav-bar" data-title="反向定制需求"></div>
+  <div class="nav-bar" data-title="定制需求"></div>
   <div class="scroll">
     <div class="v3-plan-hero"><h2>你提需求，合作社找产地</h2><p>合作社汇总相近需求，结合产地供应和起订量，评估能否打样。有了样品，再邀请大家试吃反馈。</p></div>
     <div class="v3-box">
@@ -6069,7 +6129,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   const CATALOG=[
     ...suppliedProducts,
     ...pantryProducts,
-    {id:'p-shrimp',mode:'spot',cat:'protein',categories:['protein'],name:'彩虹有机熟冻盐田虾（20头）',sku:'300g × 4 盒',mp:139,np:159.9,p:'shrimp',tagL:'自营',tagR:'彩虹星球',sub:'熟冻盐田虾 · 300g × 4 盒',reports:[],detail:'本规格为 300g × 4 盒。',askQ:'这款盐田虾是什么规格？',askA:'<p>这款熟冻盐田虾为 300g × 4 盒。</p>'},
     {id:'p-toast',mode:'spot',cat:'breakfast',categories:['breakfast','bakery'],name:'彩虹星球合作社高钙奶酪吐司',sku:'60g/袋 × 10 片',mp:43,np:49.9,p:'breakfast',tagL:'自营',tagR:'彩虹星球',sub:'原味高钙奶酪吐司 · 10 片装',reports:[],detail:'原味高钙奶酪吐司，每片独立包装。',askQ:'这款吐司是什么规格？',askA:'<p>每袋 60g，共 10 片。</p>'},
     {id:'p-egg',mode:'spot',cat:'breakfast',name:'彩虹星球合作社 十零鸡蛋',sku:'30 枚/盒 · 净重 1.5kg · 顺丰速递',mp:69,np:79,p:'egg',tagL:'自营',tagR:'彩虹星球',sub:'全自动化无抗笼养 · 吃有机玉米和有机豆饼口粮',
       reports:[{no:'第 12 次',date:'2026.11.27',res:'未检出产蛋期禁用抗生素与激素'},{no:'第 11 次',date:'2026.11.02',res:'通过农残、重金属及致病菌全项抽检'}],
@@ -6098,7 +6157,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       meals:[['午后','下午 2 点后停止摄入咖啡与浓茶，改喝温水或无咖啡因花草茶'],['晚餐','选择易消化的温热清炖原汤 + 焯水有机菠菜，七分饱不积食'],['睡前','若饥饿可喝半杯温鲜奶，睡前 1 小时远离强蓝光屏幕']],
       stages:[['第 4 天','入睡等待时间缩短，夜间胃部更轻松'],['第 7 天','手环深睡占比开始提升，夜醒减少'],['第 14 天','晨起精力恢复感增强，白天不易疲惫']],
       steps:[['吃','晚餐选易消化的温热清汤与绿叶菜，下午 2 点后少喝咖啡浓茶。'],['动','傍晚散步或拉伸 20 分钟，睡前 1 小时放下手机。'],['测','同步手环睡眠日报，连续 7 天看深睡时长变化。']],
-      items:['p-shrimp','p-millet']},
+      items:['p-raw-shrimp','p-millet']},
     'plan-kids':{cat:'family',rec:false,p:'egg',tag:'儿童成长',days:21,curDay:1,title:'宝妈儿童零添加餐桌方案',short:'告别代可可脂与防腐剂，补足钙与优质蛋白',foot:'21 天成长 · 零添加',desc:'围绕 3–12 岁成长期儿童的日常早餐与加餐，严选干净配料与当季鲜食。',
       meals:[['早餐','低温鲜奶 1 盒 + 水煮十零鸡蛋 1 个 + 清洁奶酪吐司 1–2 片'],['加餐','用纯可可脂黑巧高钙吐司或新鲜水果替代市售高糖零食'],['晚餐','清淡少盐家常菜 + 深色蔬菜，保证每日优质蛋白摄入']],
       stages:[['第 7 天','孩子逐步适应清淡天然原味，减少重口味零食'],['第 14 天','早餐蛋白与钙摄入达标率稳定提升'],['第 21 天','全家养成先看配料表再买零食的好习惯']],
@@ -6108,7 +6167,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       meals:[['早餐','温热燕麦糊或杂粮软粥 + 水煮蛋 1 个，避免单一白粥咸菜'],['午餐','低糖电饭煲杂粮软饭 + 清淡绿叶菜 + 易消化优质蛋白'],['晚餐','一碗配料干净的清炖羔羊原汤配焯水菠菜，暖胃不给血糖添负担']],
       stages:[['第 7 天','餐后腹胀与犯困减轻，消化更舒畅'],['第 14 天','每日饮食盐油与升糖主食比例更均衡'],['第 21 天','子女远程查看父母体重档案，养护可追踪']],
       steps:[['主','用低糖电饭煲煮杂粮软饭，既稳血糖又不伤胃。'],['汤','晚间喝一碗配料干净的清炖原汤配焯水绿叶菜。'],['测','帮父母建档并同步称重记录，子女随时远程查看。']],
-      items:['p-shrimp','p-grain-set']}
+      items:['p-raw-shrimp','p-grain-set']}
   };
 
   App.points = App.points ?? 650;
@@ -6157,6 +6216,32 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   /* ---------- 首页正在开团 ---------- */
   let grpTab='hot';
+  const demandList=$('v3-demand-list');
+  const demandCards=Array.from(demandList.children);
+  const demandPrev=$('v3-demand-prev');
+  const demandNext=$('v3-demand-next');
+  function demandCardLeft(card){
+    return card.offsetLeft-demandCards[0].offsetLeft;
+  }
+  function currentDemandCard(){
+    if(demandList.scrollLeft>=demandList.scrollWidth-demandList.clientWidth-1 && demandList.scrollLeft>0) return demandCards.length-1;
+    return demandCards.reduce((nearest,card,index)=>{
+      return Math.abs(demandCardLeft(card)-demandList.scrollLeft)<Math.abs(demandCardLeft(demandCards[nearest])-demandList.scrollLeft)?index:nearest;
+    },0);
+  }
+  function switchDemandCard(step){
+    const card=demandCards[currentDemandCard()+step];
+    if(card) demandList.scrollTo({left:demandCardLeft(card),behavior:'smooth'});
+  }
+  demandPrev.onclick=()=>switchDemandCard(-1);
+  demandNext.onclick=()=>switchDemandCard(1);
+  demandList.addEventListener('scroll',()=>{
+    const index=currentDemandCard();
+    demandPrev.disabled=index===0;
+    demandNext.disabled=index===demandCards.length-1;
+    $('v3-demand-position').value=(index+1)+' / '+demandCards.length;
+  },{passive:true});
+
   const groupReminders=new Set();
   function renderGroupCards(container, groups, stage="hot"){
     container.innerHTML=groups.map(g=>{
@@ -6174,7 +6259,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           <div class="v3-grp-tt"><span class="v3-grp-title-tag">${badge}</span>${title}</div>
           <div class="v3-grp-sub"><span class="s">${p.sub}</span></div>
           <div class="v3-grp-ft">
-            ${dualPriceHtml(p)}
+            ${dualPriceHtml(p)} ${priceNoteHtml(p)}
             <button style="height:32px;padding:0 16px;border-radius:16px;background:#2B1D17;color:#C6F34B;font-size:12.5px;font-weight:700;flex:none" ${stage==='soon'?`data-reminder="${p.id}" aria-pressed="${groupReminders.has(p.id)}"`:''}>${stage==='soon'?(groupReminders.has(p.id)?'已关注':'提醒我'):stage==='ending'?'去购买 ›':'去看看 ›'}</button>
           </div>
         </div>
@@ -6185,7 +6270,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   function renderHomeGroup(){
     const container=$('v3-home-group');
     const samples={
-      hot:[['p-shrimp','今日主推'],['p-millet','今日主推'],['p-grain-set','今日主推'],['p-sunflower-oil','今日主推']],
+      hot:[['p-raw-shrimp','今日主推'],['p-millet','今日主推'],['p-grain-set','今日主推'],['p-sunflower-oil','今日主推']],
       ending:[['p-vinegar','本期仅剩 04:30:00'],['p-perilla-oil','本期仅剩 08:00:00']],
       soon:[['p-olive-oil','后日 10:00 开启'],['p-camellia-oil','后日 20:00 开启']]
     };
@@ -6331,7 +6416,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       $('v3-category-count').textContent='共 '+list.length+' 件商品';
     }
     if(browsing){
-      const preferred=[...suppliedProducts.map(p=>p.id),'p-shrimp','p-millet','p-grain-set','p-sunflower-oil','p-egg','p-toast','p-oat',...pantryProducts.map(p=>p.id)];
+      const preferred=[...suppliedProducts.map(p=>p.id),'p-millet','p-grain-set','p-sunflower-oil','p-egg','p-toast','p-oat',...pantryProducts.map(p=>p.id)];
       list.sort((a,b)=>(preferred.includes(a.id)?preferred.indexOf(a.id):preferred.length)-(preferred.includes(b.id)?preferred.indexOf(b.id):preferred.length));
     }
     grid.innerHTML=list.map(x=>`<div class="v3-pcard" data-pid="${x.id}">
