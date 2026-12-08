@@ -5211,6 +5211,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-coop-scroll{background:#F6F5ED}
 .v3-coop-cover{position:relative;display:block;width:calc(100% - 28px);min-height:190px;margin:8px 14px 14px;padding:15px;text-align:left;border-radius:16px;overflow:hidden;color:#233B22;background:#EDECD7}
 .v3-coop-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#F6F1DC 0%,#F6F1DCE8 29%,#F6F1DC00 73%),url(assets/coop-field-cover.jpg) center right/cover no-repeat}
+ .v3-coop-cover.is-life{min-height:0;padding:0}
+.v3-coop-cover.is-life::before{content:none}
+.v3-coop-cover.is-life img,.v3-coop-about-art img{display:block;width:100%;height:auto}
+.v3-coop-about-art{position:relative}
+.v3-coop-about-art button{position:absolute;left:3.7%;width:94.9%;top:var(--top);height:5.1%;border:0;border-radius:40px;background:transparent;cursor:pointer}
+.v3-coop-about-art button:focus-visible{outline:3px solid white;outline-offset:-5px}
 .v3-coop-cover .copy{position:relative;display:grid;justify-items:start;gap:13px;max-width:76%}
 .v3-coop-cover h2{font-size:19px;line-height:1.38;letter-spacing:-.2px}
 .v3-coop-cover p{font-size:12px;color:#41503B}
@@ -5221,12 +5227,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-coop-dots{display:flex;justify-content:center;gap:4px;margin:-10px 0 6px}
 .v3-coop-dots button{width:22px;height:21px;color:#73766E;font-size:10px}
 .v3-coop-dots button[aria-current=true]{color:#35551F}
-.v3-coop-portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0 14px;border:1px solid #E8E9DC;border-radius:13px;overflow:hidden;background:#E8E9DC}
-.v3-coop-portals button{display:grid;gap:4px;padding:11px 10px;background:#FFFEF8;color:#2C492A;text-align:left}
-.v3-coop-portals strong{font-size:13px}
-.v3-coop-portals small{font-size:10.5px;color:#596553}
-.v3-coop-portals .v3-coop-project{grid-column:1/-1}
-body:not([data-role="user"]) .v3-coop-portals .v3-coop-project{grid-column:auto}
 .v3-coop-feed-title{margin:13px 14px 4px;font-size:17px;color:#233B22}
 #s-rainbow-say .v3-xhs-tabs{background:#F6F5ED}
 .v3-demand-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 14px 8px}
@@ -5732,11 +5732,8 @@ body:not([data-role="user"]) .v3-coop-portals .v3-coop-project{grid-column:auto}
   <div style="height:44px;display:flex;align-items:center;justify-content:center;background:#fff;flex:none;font-size:17px;font-weight:800;color:#2B1D17">合作社</div>
   <div class="scroll v3-coop-scroll">
     <div id="v3-coop-slides">
-      <button class="v3-coop-cover" onclick="App.go('s-coop-about')">
-        <span class="copy">
-          <h2>AI时代，与1亿社员<br>共有、共创、共享<br>有机健康生活社区</h2>
-          <span class="entry">了解合作社 ›</span>
-        </span>
+      <button class="v3-coop-cover is-life" type="button" aria-label="AI时代我们这样生活，了解彩虹星球合作社" onclick="App.go('s-coop-about')">
+        <img src="assets/coop-life-banner.webp" alt="" width="732" height="350">
       </button>
       <button class="v3-coop-cover is-letter" onclick="App.go('s-coop-letter')" hidden>
         <span class="copy"><h2>库子叔叔有话说</h2><p>给社员的一封信</p><span class="entry">读信 ›</span></span>
@@ -5746,11 +5743,6 @@ body:not([data-role="user"]) .v3-coop-portals .v3-coop-project{grid-column:auto}
       <button aria-label="合作社介绍" aria-current="true">●</button><button aria-label="库子叔叔有话说">●</button>
     </div>
     <div class="v3-coop-portals">
-      <button onclick="App.go('s-coop-bases')"><strong>彩虹十六大基地 ›</strong><small>看基地与食材来源</small></button>
-      <button onclick="App.go('s-coop-live')"><strong>产地实况 ›</strong><small>看基地摄像头</small></button>
-      <button class="v3-coop-project" onclick="App.go('s-coop-projects')"><strong>政企合作与共建 ›</strong><small>查看共建项目</small></button>
-      <button class="only-member" onclick="App.go('s-member-badge')"><strong>查看社员权益 ›</strong><small>了解身份与权益</small></button>
-    </div>
     <section aria-labelledby="v3-demand-title">
       <div class="v3-demand-heading">
         <h3 id="v3-demand-title">反向定制</h3>
@@ -5837,10 +5829,18 @@ body:not([data-role="user"]) .v3-coop-portals .v3-coop-project{grid-column:auto}
   <div class="status-bar" data-time="9:41"></div>
   <div class="nav-bar" data-title="了解合作社"></div>
   <div class="scroll">
-    <div class="v3-plan-hero"><h2>AI时代，与1亿社员共有、共创、共享有机健康生活社区</h2></div>
-    <div class="v3-box v3-coop-catalog"><h4>认识合作社</h4><button data-coop-entry="彩虹星球合作社是什么？">彩虹星球合作社是什么？ ›</button><button onclick="App.go('s-member-badge')">加入彩虹星球合作社 ›</button><button data-coop-entry="合作社的探索">合作社的探索 ›</button><button data-coop-entry="社会企业">社会企业 ›</button></div>
-    <div class="v3-box v3-coop-catalog"><h4>共建与参与</h4><button data-coop-entry="合作社通证">合作社通证 ›</button><button onclick="App.go('s-coop-bases')">彩虹星球自建共建基地 ›</button><button data-coop-entry="助农与公益">助农与公益 ›</button><button onclick="App.go('s-coop-projects')">政企合作与共建 ›</button></div>
-    <div class="v3-box v3-coop-catalog"><h4>有机生活实践</h4><button data-coop-entry="推动有机行业发展">推动有机行业发展 ›</button><button data-coop-entry="有机餐厅">有机餐厅 ›</button></div>
+    <div class="v3-coop-about-art">
+      <img src="assets/coop-life-about.webp" width="714" height="3023" alt="彩虹星球合作社，与一亿社员共有、共创、共享的有机健康生活社区">
+      <button type="button" data-coop-entry="彩虹星球合作社是什么？" aria-label="彩虹星球合作社是什么？" style="--top:36.718492%"></button>
+      <button type="button" onclick="App.go('s-member-badge')" aria-label="加入彩虹星球合作社" style="--top:43.268277%"></button>
+      <button type="button" data-coop-entry="彩虹星球合作社的探索" aria-label="彩虹星球合作社的探索" style="--top:49.851141%"></button>
+      <button type="button" data-coop-entry="社会企业" aria-label="社会企业" style="--top:56.434006%"></button>
+      <button type="button" data-coop-entry="彩虹星球合作社通证" aria-label="彩虹星球合作社通证" style="--top:62.983791%"></button>
+      <button type="button" onclick="App.go('s-coop-bases')" aria-label="彩虹星球自建共建基地" style="--top:69.566656%"></button>
+      <button type="button" data-coop-entry="推动有机行业发展" aria-label="推动有机行业发展" style="--top:76.149520%"></button>
+      <button type="button" data-coop-entry="助农与公益" aria-label="助农与公益" style="--top:82.699305%"></button>
+      <button type="button" data-coop-entry="有机餐厅" aria-label="有机餐厅" style="--top:89.249090%"></button>
+    </div>
   </div>
 </section>
 
