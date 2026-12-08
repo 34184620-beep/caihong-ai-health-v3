@@ -98,18 +98,9 @@ img{display:block}
 #v3-tabbar .tb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #v3-tabbar .tb.on{color:#3D6B15;font-weight:700}
 #v3-tabbar .tb.ai-center{flex:1.15;overflow:visible}
-#v3-tabbar .ai-orb{
-  position:absolute;top:-22px;width:54px;height:54px;border-radius:50%;
-  background:linear-gradient(135deg,#2B1D17 0%,#3D6B15 55%,#A6C462 100%);
-  padding:3px;box-shadow:0 6px 18px rgba(61,107,21,.34),0 0 0 3px #fff;
-  display:flex;align-items:center;justify-content:center;transition:transform .15s;
-}
+#v3-tabbar .ai-orb{position:absolute;top:-28px;width:68px;height:64px;display:grid;place-items:center;transition:transform .15s}
 #v3-tabbar .tb.ai-center:active .ai-orb{transform:scale(.93)}
-#v3-tabbar .ai-orb-in{
-  width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#F8FFE5,#E2F2B8);
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-}
-#v3-tabbar .ai-orb img{width:38px;height:38px;object-fit:contain}
+#v3-tabbar .ai-orb img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(61,68,35,.24))}
 #v3-tabbar .tb.ai-center span{margin-top:30px;color:#3D6B15;font-weight:700;font-size:10.5px}
 
 /* ================= 全平台统一双拼品牌胶囊（平等对待所有品牌） ================= */
@@ -253,7 +244,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
     <span>市集</span>
   </button>
   <button class="tb ai-center" data-tb="s-ai-chat" onclick="App.go('s-ai-chat')">
-    <div class="ai-orb"><div class="ai-orb-in"><img src="assets/xiaocaihong-mascot.webp" alt="小彩虹AI"></div></div>
+    <div class="ai-orb"><img src="assets/xiaocaihong-mascot.webp" alt=""></div>
     <span>小彩虹AI</span>
   </button>
   <button class="tb" data-tb="s-rainbow-say" onclick="App.tab('s-rainbow-say')">
@@ -5129,6 +5120,14 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-grp-list{display:flex;flex-direction:column;gap:12px;margin:0 14px}
 .v3-grp-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.05);border:1px solid #EFEFEA;cursor:pointer}
 .v3-grp-hero{height:142px;position:relative;overflow:hidden;background:#F5F6F4}
+.v3-market-banners{margin-bottom:12px}
+.v3-market-banner{display:block;width:100%;overflow:hidden;border-radius:13px;background:#eee}
+.v3-market-banner[hidden]{display:none}
+.v3-market-banner img{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.v3-market-dots{display:flex;gap:5px;justify-content:center}
+.v3-market-dots button{color:#A5A897;width:26px;height:26px;font-size:12px}
+.v3-market-dots button[aria-current="true"]{color:#3D6B15}
+.v3-market-promo-image{display:block;width:100%;height:auto}
 .v3-grp-hero .pic{width:100%;height:100%}
 .v3-grp-qc{position:absolute;right:10px;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;z-index:2}
 .v3-grp-qc .b1{background:rgba(43,76,19,.92);color:#C6F34B;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:10px}
@@ -5176,10 +5175,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 #v3-category-expand .category-all-icon{font-size:15px;line-height:1}
 .v3-market-shortcuts.is-expanded #v3-category-expand{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:29px}
 .v3-market-shortcuts.is-expanded #v3-category-expand .category-all-icon{order:1}
-.v3-market-feature{display:block;width:100%;min-height:144px;padding:15px 46% 15px 16px;border-radius:13px;text-align:left;color:#28441A;background:linear-gradient(90deg,#EDF4E4 0%,#EDF4E4 37%,transparent 75%),url(assets/prod-egg.jpg) right center/64% auto no-repeat #EDF4E4}
-.v3-market-feature strong{display:block;font-size:21px;margin-bottom:7px}
-.v3-market-feature span{font-size:12px}
-.v3-market-feature + .v3-mk-grid{margin-top:12px}
 .v3-category-body{display:grid;grid-template-columns:76px minmax(0,1fr);flex:1;min-height:0}
 .v3-category-nav{overflow:auto;background:#F2F4EF}
 .v3-category-nav button{display:block;width:100%;padding:14px 3px;font-size:12px;color:#555}
@@ -5616,9 +5611,25 @@ document.addEventListener('DOMContentLoaded',()=>{
   </div>
   <div class="v3-mk-main">
     <div class="v3-mk-right">
-      <button class="v3-market-feature" id="v3-market-origin"><strong>从产地到餐桌</strong><span>看基地溯源与选品故事 ›</span></button>
+      <section class="v3-market-banners" id="v3-market-banners" aria-label="市集推荐">
+        <button class="v3-market-banner" type="button" onclick="App.openProduct('p-shrimp')"><img src="assets/market-shrimp.webp" alt="彩虹有机熟冻盐田虾"></button>
+        <button class="v3-market-banner" type="button" onclick="App.go('s-market-turmeric')" hidden><img src="assets/market-turmeric.webp" alt="彩虹定制姜黄片"></button>
+        <div class="v3-market-dots" aria-label="切换市集推荐">
+          <button type="button" aria-label="盐田虾" aria-current="true">●</button>
+          <button type="button" aria-label="姜黄片" aria-current="false">●</button>
+        </div>
+      </section>
       <div class="v3-mk-grid" id="v3-mk-grid"></div>
     </div>
+  </div>
+</section>
+
+<section class="screen" id="s-market-turmeric" data-title="彩虹定制姜黄片" data-group="V3 核心主流程">
+  <div class="status-bar" data-time="9:41"></div>
+  <div class="nav-bar" data-title="彩虹定制姜黄片"></div>
+  <div class="scroll">
+    <img class="v3-market-promo-image" src="assets/market-turmeric.webp" alt="彩虹定制姜黄片商品图">
+    <div class="v3-box"><h4>彩虹定制姜黄片</h4><p>净含量 60g/瓶，每片 0.8g</p><p>价格待确认</p></div>
   </div>
 </section>
 
@@ -6111,6 +6122,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   }));
   const CATALOG=[
     ...marketDemoProducts,
+    {id:'p-shrimp',mode:'spot',cat:'protein',categories:['protein'],name:'彩虹有机熟冻盐田虾（20头）',sku:'300g × 4 盒',mp:139,np:159.9,p:'shrimp',tagL:'自营',tagR:'彩虹星球',sub:'熟冻盐田虾 · 300g × 4 盒',reports:[],detail:'本规格为 300g × 4 盒。',askQ:'这款盐田虾是什么规格？',askA:'<p>这款熟冻盐田虾为 300g × 4 盒。</p>'},
+    {id:'p-toast',mode:'spot',cat:'breakfast',categories:['breakfast','bakery'],name:'彩虹星球合作社高钙奶酪吐司',sku:'60g/袋 × 10 片',mp:43,np:49.9,p:'breakfast',tagL:'自营',tagR:'彩虹星球',sub:'原味高钙奶酪吐司 · 10 片装',reports:[],detail:'原味高钙奶酪吐司，每片独立包装。',askQ:'这款吐司是什么规格？',askA:'<p>每袋 60g，共 10 片。</p>'},
     {id:'p-scale',mode:'spot',cat:'hardware',name:'AI 健康教练 + 八电极智能体脂秤',sku:'体脂秤 + 1 年 AI 健康教练',mp:299,np:399,p:'scale',tagL:'自营',tagR:'彩虹星球',sub:'蓝牙直连小程序 · 28 项体成分精准测量',
       reports:[{no:'第 4 次',date:'2026.11.20',res:'通过国家计量器具精度复核'},{no:'第 3 次',date:'2026.10.15',res:'八电极电极片安全与稳定性合格'}],
       detail:'采用八电极手脚双回路测量技术，精准区分肌肉、脂肪与内脏脂肪等级。每次上秤自动同步至小程序健康档案，小彩虹根据你的变化趋势每天给出饮食建议。',
@@ -6119,10 +6132,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       reports:[{no:'第 12 次',date:'2026.11.27',res:'未检出产蛋期禁用抗生素与激素'},{no:'第 11 次',date:'2026.11.02',res:'通过农残、重金属及致病菌全项抽检'}],
       detail:'采用海拔 800 米太行山全自动化智能环控无抗笼养，喂食经转基因位点检测的有机玉米与有机豆饼口粮，搭配 3 次净化深井水。收蛋后经晾置及 15 道清洁、覆油、UV 杀菌、AI 光检与超声波裂纹筛查工序，48 小时内顺丰发出。',
       askQ:'减脂期每天吃几个十零鸡蛋合适？蛋黄要扔掉吗？',askA:'<p><b>食用建议：</b>结合你的减脂目标，早餐吃 <b>1–2 个水煮蛋</b>非常合适，优质蛋白充足且饱腹感强。</p><p><b>关于蛋黄：</b>建议连蛋黄一起吃，保留卵磷脂和维生素，普通健康人群每天 1–2 个无需担心。</p>'},
-    {id:'p-oat',mode:'spot',cat:'fat',name:'即食高纤有机燕麦片',sku:'1kg 罐装 · 0 添加蔗糖',mp:32.8,np:39.9,p:'oat',tagL:'自营',tagR:'彩虹星球',sub:'高膳食纤维 · 3 分钟冲泡即食',
-      reports:[{no:'第 8 次',date:'2026.11.18',res:'通过 308 项农残检测（未检出）'},{no:'第 7 次',date:'2026.09.25',res:'有机认证批次复核合格'}],
-      detail:'100% 有机燕麦片压制，无蔗糖、无香精、无麦芽糊精。富含可溶性膳食纤维，热水或热奶冲泡 3 分钟即可食用，适合替换精白米面。',
-      askQ:'内脏脂肪偏高，用这款燕麦替换白粥米饭合适吗？',askA:'<p><b>非常合适：</b>燕麦升糖速度远低于白粥和精白米面，能减少多余碳水向内脏脂肪转化。</p><p><b>推荐分量：</b>早餐 30–40g 燕麦，搭配 250ml 牛奶或无糖豆浆。</p>'},
+    {id:'p-oat',mode:'spot',cat:'fat',name:'彩虹星球合作社奇亚籽黑豆燕麦片',sku:'300g × 2 盒 · 每盒 30g × 10 袋',mp:65,np:74.9,p:'oat',tagL:'自营',tagR:'彩虹星球',sub:'奇亚籽黑豆燕麦片 · 独立分装',reports:[],detail:'每盒 10 袋，每袋 30g，两盒装。',askQ:'这款燕麦片是什么规格？',askA:'<p>每盒 300g，共 2 盒，每盒有 10 个独立小袋。</p>'},
     {id:'p-milk',mode:'spot',cat:'kids',name:'牧场直供 低温鲜牛奶',sku:'250ml × 10 盒 · 冷链直达',mp:45.0,np:52.0,p:'milk',tagL:'自营',tagR:'彩虹星球',sub:'3.6g 优质乳蛋白 · 配料只有生牛乳',
       reports:[{no:'第 9 次',date:'2026.11.25',res:'兽药残留与三聚氰胺未检出'},{no:'第 8 次',date:'2026.11.01',res:'乳蛋白含量 3.6g/100ml 抽检合格'}],
       detail:'配料表只有 100% 生牛乳，低温巴氏杀菌保留更多活性营养与清甜奶香。冷链直达，适合老人和孩子日常补钙。',
@@ -6238,7 +6248,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       {pid:'p-egg',qc:'无抗养殖 · 农兽残抽检合格',timer:'距本期结束 1天 06:56:22',desc:'自动化无抗笼养 · 有机玉米豆饼口粮 · 15 道清洁杀菌'}
     ],
     ending:[
-      {pid:'p-oat',qc:'通过 308 项农残检测',timer:'本期仅剩 02:15:40',desc:'0 蔗糖高纤有机燕麦 · 3 分钟冲泡稳血糖'}
+      {pid:'p-oat',qc:'奇亚籽黑豆燕麦片',timer:'本期仅剩 02:15:40',desc:'300g × 2 盒'}
     ],
     soon:[
       {pid:'p-milk',qc:'牧场直供 · 农兽残抽检合格',timer:'明日 10:00 开启',desc:'配料只有生牛乳 · 当日挤奶冷链灌装'}
@@ -6299,7 +6309,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   function renderHomeGroup(){
     const container=$('v3-home-group');
     const samples={
-      hot:[['p-oat','今日主推'],['p-hui','今日主推'],['p-dayu','今日主推']],
+      hot:[['p-shrimp','今日主推'],['p-toast','今日主推'],['p-oat','今日主推']],
       ending:[['p-egg','本期仅剩 04:30:00'],['p-hui','本期仅剩 08:00:00']],
       soon:[['p-dayu','后日 10:00 开启'],['p-scale','后日 20:00 开启']]
     };
@@ -6448,7 +6458,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       $('v3-category-count').textContent='共 '+list.length+' 件商品';
     }
     if(browsing){
-      const preferred=['p-milk','p-oat','p-egg','p-hui','p-dayu','p-scale'];
+      const preferred=['p-shrimp','p-egg','p-toast','p-oat','p-milk','p-hui','p-dayu','p-scale'];
       list.sort((a,b)=>(preferred.includes(a.id)?preferred.indexOf(a.id):preferred.length)-(preferred.includes(b.id)?preferred.indexOf(b.id):preferred.length));
     }
     grid.innerHTML=list.map(x=>`<div class="v3-pcard" data-pid="${x.id}">
@@ -6624,10 +6634,30 @@ document.addEventListener('DOMContentLoaded',()=>{
     const button=event.target.closest('[data-market-cat]');
     if(button) openMarketCategories(button.dataset.marketCat);
   };
-  $('v3-market-origin').onclick=()=>{
-    App.tab('s-rainbow-say');
-    $('v3-xhs-tabs').querySelector('[data-nt="origin"]').click();
-  };
+  const marketBanners=$('v3-market-banners');
+  const marketSlides=[...marketBanners.querySelectorAll('.v3-market-banner')];
+  const marketDots=[...marketBanners.querySelectorAll('.v3-market-dots button')];
+  let marketSlide=0;
+  let marketBannerTimer;
+  function showMarketSlide(index){
+    marketSlide=index;
+    marketSlides.forEach((slide,i)=>{slide.hidden=i!==index;});
+    marketDots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===index)));
+    clearTimeout(marketBannerTimer);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      marketBannerTimer=setTimeout(()=>{
+        if(!marketBanners.contains(document.activeElement) && $('s-market').classList.contains('active')) showMarketSlide(1-marketSlide);
+        else if($('s-market').classList.contains('active')) showMarketSlide(marketSlide);
+      },5500);
+    }
+  }
+  marketDots.forEach((dot,i)=>{dot.onclick=()=>showMarketSlide(i);});
+  let marketTouchStart;
+  marketBanners.addEventListener('touchstart',event=>{marketTouchStart=event.changedTouches[0].clientX;},{passive:true});
+  marketBanners.addEventListener('touchend',event=>{
+    if(Math.abs(event.changedTouches[0].clientX-marketTouchStart)>40) showMarketSlide(1-marketSlide);
+  },{passive:true});
+  App.on('s-market',()=>showMarketSlide(marketSlide));
   $('v3-market-search').onsubmit=event=>{
     event.preventDefault();
     openMarketCategories('all',$('v3-mk-q').value.trim());
@@ -7154,7 +7184,7 @@ const App={
   stack:[], hooks:{}, state:{loggedIn:true, role:'member'},
   cart:[
     {id:'p-egg',name:'彩虹星球合作社 十零鸡蛋',sku:'30枚/盒 · 净重1.5kg',mp:69,np:79,p:'egg',tagL:'自营',tagR:'彩虹星球',qty:1,checked:true},
-    {id:'p-toast',name:'高钙奶酪清洁吐司',sku:'500g/袋 · 0反式脂肪',mp:34.9,np:39.9,p:'breakfast',tagL:'定制',tagR:'彩虹星球',qty:1,checked:true}
+    {id:'p-toast',name:'彩虹星球合作社高钙奶酪吐司',sku:'60g/袋 × 10 片',mp:43,np:49.9,p:'breakfast',tagL:'定制',tagR:'彩虹星球',qty:1,checked:true}
   ],
   $(id){return document.getElementById(id)},
   on(id,fn){(this.hooks[id]=this.hooks[id]||[]).push(fn)},
@@ -7309,6 +7339,7 @@ const App={
 
 /* 商品实景图 */
 const PIMG={
+  shrimp:'<img src="assets/market-shrimp.webp" style="width:100%;height:100%;object-fit:contain;background:#efe6dd">',
   egg:'<img src="assets/prod-egg.jpg" style="width:100%;height:100%;object-fit:cover">',
   oat:'<img src="assets/prod-oat.jpg" style="width:100%;height:100%;object-fit:cover">',
   milk:'<img src="assets/prod-milk.jpg" style="width:100%;height:100%;object-fit:cover">',
