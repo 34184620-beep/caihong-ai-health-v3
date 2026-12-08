@@ -226,7 +226,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
 <div class="dialog" id="global-dialog"><div class="d-body"></div><div class="d-foot"><button data-act="cancel">取消</button><button data-act="ok">确定</button></div></div>
 <!-- 全局半屏「问小彩虹」弹层 -->
 <div class="sheet" id="v3-ask-sheet">
-  <div class="ask-hd"><img src="assets/xiaocaihong-mascot.webp" alt=""><b>小彩虹 AI · 一对一解读</b><button id="v3-ask-close">收起</button></div>
+  <div class="ask-hd"><img src="assets/xiaocaihong-mascot.webp" alt=""><b>小彩虹AI · 一对一解读</b><button id="v3-ask-close">收起</button></div>
   <div class="ask-body" id="v3-ask-body"></div>
   <div class="ask-ft">
     <button class="sec" id="v3-ask-more">进入完整对话追问</button>
@@ -5288,7 +5288,11 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-pd-pr{display:flex;align-items:baseline;gap:8px}
 .v3-pd-pr b{font-size:24px;color:#E5483B;font-weight:800}
 .v3-pd-pr .tg{font-size:11px;padding:2px 7px;border-radius:6px;background:#EEF8D4;color:#3D6B15;font-weight:700}
-.v3-pd-title{font-size:16.5px;font-weight:800;color:#2B1D17;margin-top:8px;line-height:1.4}
+.v3-pd-title{font-size:17px;font-weight:800;color:#2B1D17;margin:0;line-height:1.42;overflow-wrap:anywhere}
+.v3-pd-title .v3-product-spec{font-size:.9em;font-weight:700;color:#51463C}
+.v3-pd-selling-point{margin-top:8px;color:#68645C;font-size:13px;line-height:1.5}
+.v3-pd-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.v3-pd-tags span{padding:2px 7px;border:1px solid #D9E8C4;border-radius:5px;color:#49722B;background:#F8FBEF;font-size:11.5px;font-weight:600}
 .v3-pd-info .v3-pd-pr{margin-top:9px}
 .v3-share-points{display:flex;align-items:center;gap:8px;margin-top:8px;color:#35551F;font-size:12px;font-weight:700}
 .v3-share-points button{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;color:inherit}
@@ -5353,7 +5357,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-pd-bar .ic i{position:absolute;right:3px;top:-4px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#E5483B;color:#fff;font-size:9.5px;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:700}
 .v3-pd-bar .b1{flex:1;height:40px;border-radius:20px;background:#EEF8D4;color:#3D6B15;font-size:13.5px;font-weight:700;margin-left:4px}
 #v3-pd-bar-std{gap:7px;padding-top:8px}
-#v3-pd-bar-std .ic.gift{width:44px;min-height:42px;justify-content:center}
+#v3-pd-bar-std .ic{width:44px;min-height:43px;justify-content:center;white-space:nowrap}
 #v3-pd-bar-std .b1,#v3-pd-bar-std .b2{height:43px;border-radius:9px;margin:0;white-space:nowrap}
 #v3-pd-bar-std .b1{flex:1;background:#EFF7DA;color:#315321}
 #v3-pd-bar-std .b2{flex:1.18;background:#C6F34B;color:#253317}
@@ -5965,20 +5969,24 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="status-bar" data-time="9:41"></div>
   <div class="nav-bar" data-title="商品详情"></div>
   <div class="scroll" style="padding-bottom:52px" id="v3-pd-body"></div>
-  <button class="v3-float-ask" id="v3-pd-float">✦ 问小彩虹</button>
+  <button class="v3-float-ask" id="v3-pd-float">✦ 小彩虹AI</button>
   <div class="v3-pd-bar" id="v3-pd-bar-std">
     <button class="ic gift" id="v3-pd-giftbtn">
       <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13"/><path d="M12 8H8.5a2.2 2.2 0 1 1 0-4.4C10.8 3.6 12 8 12 8zm0 0h3.5a2.2 2.2 0 1 0 0-4.4C13.2 3.6 12 8 12 8z"/></svg>
       送礼
+    </button>
+    <button class="ic" id="v3-pd-customer" type="button" open-type="contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="3.5" height="6" rx="1.5"/><rect x="18" y="13" width="3.5" height="6" rx="1.5"/><path d="M18 19a3 3 0 0 1-3 3h-3"/></svg>
+      在线客服
     </button>
     <button class="b1" id="v3-pd-add">加入购物车</button>
     <button class="b2" id="v3-pd-buy">立即购买</button>
   </div>
   <!-- 社员好物馆专属底部栏（支持直接支付 + 积分兑换双通，不混入主站现金车） -->
   <div class="v3-pd-bar" id="v3-pd-bar-hall" style="display:none">
-    <button class="ic" id="v3-pd-askbtn-hall">
+    <button class="ic" id="v3-pd-customer-hall" type="button" open-type="contact">
       <svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="3.5" height="6" rx="1.5"/><rect x="18" y="13" width="3.5" height="6" rx="1.5"/><path d="M18 19a3 3 0 0 1-3 3h-3"/></svg>
-      客服
+      在线客服
     </button>
     <button class="b1" id="v3-pd-hall-pay">直接支付</button>
     <button class="b2" id="v3-pd-hall-redeem">积分兑换</button>
@@ -6149,7 +6157,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     ...featuredDemoProducts,
     ...suppliedProducts,
     ...pantryProducts,
-    {id:'p-toast',mode:'spot',cat:'breakfast',categories:['breakfast','bakery'],name:'彩虹星球合作社高钙奶酪吐司',sku:'60g/袋 × 10 片',mp:43,np:49.9,p:'breakfast',tagL:'自营',tagR:'彩虹星球',sub:'原味高钙奶酪吐司 · 10 片装',reports:[],detail:'原味高钙奶酪吐司，每片独立包装。',askQ:'这款吐司是什么规格？',askA:'<p>每袋 60g，共 10 片。</p>'},
+    {id:'p-toast',mode:'spot',cat:'breakfast',categories:['breakfast','bakery'],name:'彩虹星球合作社高钙奶酪吐司',sku:'60g/袋 × 10 片',mp:43,np:49.9,p:'breakfast',tagL:'自营',tagR:'彩虹星球',sub:'用奶酪给孩子做一片高钙吐司',detailTags:['彩虹定制','顺丰发货'],reports:[],detail:'原味高钙奶酪吐司，每片独立包装。',askQ:'这款吐司是什么规格？',askA:'<p>每袋 60g，共 10 片。</p>'},
     {id:'p-egg',mode:'spot',cat:'breakfast',name:'彩虹星球合作社 十零鸡蛋',sku:'30 枚/盒 · 净重 1.5kg · 顺丰速递',mp:69,np:79,p:'egg',tagL:'自营',tagR:'彩虹星球',sub:'全自动化无抗笼养 · 吃有机玉米和有机豆饼口粮',
       reports:[{no:'第 12 次',date:'2026.11.27',res:'未检出产蛋期禁用抗生素与激素'},{no:'第 11 次',date:'2026.11.02',res:'通过农残、重金属及致病菌全项抽检'}],
       detail:'采用海拔 800 米太行山全自动化智能环控无抗笼养，喂食经转基因位点检测的有机玉米与有机豆饼口粮，搭配 3 次净化深井水。收蛋后经晾置及 15 道清洁、覆油、UV 杀菌、AI 光检与超声波裂纹筛查工序，48 小时内顺丰发出。',
@@ -6885,6 +6893,10 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
       </div>`:'';
 
+    const productTags=p.detailTags||[
+      p.hallType==='trial'?'测款中':p.tagL,
+      p.sku.includes('顺丰')?'顺丰发货':''
+    ].filter(Boolean);
     $('v3-pd-body').innerHTML=`
       ${p.mainCount?`<div class="v3-pd-hero" id="v3-pd-gallery">
         <img src="${mainGalleryPath(p,1)}" width="800" height="800" alt="${p.name}主图 1">
@@ -6896,15 +6908,15 @@ document.addEventListener('DOMContentLoaded',()=>{
       </div>`:`<div class="v3-pd-hero" data-p="${p.p}"></div>`}
       ${isHall?`<div class="v3-pd-exbar"><span class="l"><i>社员专属</i>社员好物馆 · ${p.hallType==='trial'?'外部初选测款':'自营专属兑换'}</span><span class="r">可用 <b data-points>${App.points}</b> 积分</span></div>`:''}
       <div class="v3-pd-info">
-        <div class="v3-pd-title"><span class="v3-grp-title-tag">${p.hallType==='trial'?'测款中':p.tagL==='自营'?'自营':'精选'}</span>${p.id==='p-egg'?'十零鸡蛋':p.name}</div>
-        <div class="v3-pd-sub">${p.sku}</div>
+        <h2 class="v3-pd-title">${p.id==='p-egg'?'十零鸡蛋':p.name} <span class="v3-product-spec">${p.sku}</span></h2>
+        ${p.sub&&p.sub!==p.sku?`<p class="v3-pd-selling-point">${p.sub}</p>`:''}
+        ${productTags.length?`<div class="v3-pd-tags">${productTags.map(label=>`<span>${label}</span>`).join('')}</div>`:''}
         <div class="v3-pd-price-row">
           ${priceBlock}
           ${isHall?'':`<button class="v3-cart-btn" type="button" aria-label="购物车" onclick="App.go('s-cart')"><span data-icon="cart" aria-hidden="true"></span><i data-cart-badge></i></button>`}
         </div>
 
         ${sharePointsMarkup}
-        <div class="v3-pd-sub">${p.sub}</div>
       </div>
 
       ${storeName?`<div class="v3-pd-store">
@@ -6943,9 +6955,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       </div>
 
       <div class="v3-ask-card">
-        <h5>🦜 拿不准合不合自己吃？问问小彩虹</h5>
+        <h5>小彩虹AI · 商品解读</h5>
         <div class="qbox">“${p.askQ}”</div>
-        <button id="v3-pd-askcard">✨ 一键问小彩虹：看看合不合我</button>
+        <button id="v3-pd-askcard">✨ 小彩虹AI：看看合不合我</button>
         <div class="note">*以上科普来源于公开膳食文献，非疾病诊疗与功效宣传。点击直接在小程序内结合你的健康档案回答。</div>
       </div>`;
     fillP($('v3-pd-body'));
@@ -6999,7 +7011,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     const openAsk=()=>App.askXiaoCaiHong(p.askQ,p.askA);
     $('v3-pd-askcard').onclick=openAsk;
     $('v3-pd-float').onclick=openAsk;
-    $('v3-pd-askbtn-hall').onclick=openAsk;
+    const openCustomer=()=>App.confirm('<b>在线客服</b>请在微信小程序内联系在线客服。',null,'我知道了','');
+    $('v3-pd-customer').onclick=openCustomer;
+    $('v3-pd-customer-hall').onclick=openCustomer;
 
     /* 外部初选品投票互动 */
     if(isHall && p.trial){
