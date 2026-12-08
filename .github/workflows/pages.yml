@@ -31,7 +31,11 @@ jobs:
               const { data } = await github.rest.actions.listWorkflowRunArtifacts({
                 owner: context.repo.owner, repo: context.repo.repo, run_id: context.runId
               });
-              if (data.artifacts.some(a => a.name === 'github-pages' && !a.expired)) return;
+              if (data.artifacts.some(a => a.name === 'github-pages' && !a.expired)) {
+                // 下载接口可能比工件列表晚完成同步。
+                await new Promise(resolve => setTimeout(resolve, 20000));
+                return;
+              }
               await new Promise(resolve => setTimeout(resolve, 3000));
             }
             throw new Error('发布包尚未可读取，请重跑发布流程');
