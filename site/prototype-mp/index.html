@@ -4953,20 +4953,19 @@ document.addEventListener('DOMContentLoaded',()=>{
     radial-gradient(circle at 50% 62%, rgba(255,255,255,.72) 0%, transparent 56%),
     linear-gradient(180deg,#E6F2D4 0%,#F3F4E2 48%,#E9EEDB 82%,#F3F5EF 100%);
 }
-.v3-hero-top{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding-right:92px;position:relative;z-index:5}
+.v3-hero-top{display:flex;align-items:center;gap:8px;padding-right:92px;position:relative;z-index:5}
 .v3-user-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);padding:4px 11px 4px 5px;border-radius:20px;box-shadow:0 3px 10px rgba(43,29,23,.06);cursor:pointer}
 .v3-user-pill img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #fff}
 .v3-user-pill b{display:block;font-size:12.5px;color:#2B1D17;line-height:1.2}
 .v3-user-pill span{display:block;font-size:10px;color:#3D6B15;font-weight:700}
 
-/* 右侧悬浮轻图标列 */
-.v3-side-floats{position:absolute;right:12px;top:92px;z-index:8;display:flex;flex-direction:column;gap:10px;align-items:center}
-.v3-sf-btn{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative}
-.v3-sf-ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(43,29,23,.1),inset 0 0 0 1.5px rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#2B1D17;position:relative}
-.v3-sf-ic.rb{background:radial-gradient(circle at 30% 25%,#FFF7D4,#C6F34B 72%,#7FA82B 100%);color:#1F3610;font-size:13.5px}
-.v3-sf-ic img{width:28px;height:28px;object-fit:contain}
-.v3-sf-btn em{font-style:normal;font-size:10px;font-weight:700;color:#3A4628;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.v3-sf-ic i{position:absolute;right:-3px;top:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#E5483B;color:#fff;font-size:10px;font-weight:700;font-style:normal;display:flex;align-items:center;justify-content:center}
+.v3-home-search{display:inline-flex;flex:none;align-items:center;gap:5px;min-height:36px;padding:0 10px;border-radius:20px;background:rgba(255,255,255,.86);color:#35551F;font-size:12px;font-weight:700}
+.v3-home-search i{position:relative;display:block;width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;margin-right:2px}
+.v3-home-search i::after{content:"";position:absolute;width:5px;height:1.6px;background:currentColor;transform:rotate(45deg);right:-4px;bottom:-1px}
+.v3-shd.v3-home-shop-heading{align-items:center}
+.v3-home-shop-heading .v3-home-cart{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 9px;border-radius:17px;background:#fff;color:#35551F;font-weight:700}
+.v3-home-cart span{display:flex}
+.v3-home-cart i{display:flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#E5483B;color:#fff;font-size:10px;font-style:normal}
 
 /* 居中舞台：小彩虹 IP + 漂浮能量气泡 */
 .v3-stage-arena{position:relative;height:240px;margin-top:4px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -5490,7 +5489,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <section class="screen has-tabbar" id="s-home" data-title="首页（彩虹星球）" data-group="V3 核心主流程">
   <div class="status-bar" data-time="9:41" style="position:absolute;left:0;right:0;top:0;z-index:20"></div>
   <div class="scroll">
-    <!-- 第 1 层：沉浸式「小彩虹陪伴首屏」（自然光景 + 可点击能量气泡 + 右侧悬浮轻图标 + 5 枚高频金刚位） -->
+    <!-- 第 1 层：沉浸式「小彩虹陪伴首屏」（自然光景 + 可点击能量气泡 + 商品搜索 + 4 个健康快捷入口） -->
     <div class="v3-hero-stage">
       <div class="v3-hero-top">
         <div class="v3-user-pill" onclick="App.go('s-health')">
@@ -5502,13 +5501,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           </div>
         </div>
 
-      </div>
-
-      <div class="v3-side-floats">
-        <button class="v3-sf-btn" onclick="App.go('s-cart')">
-          <span class="v3-sf-ic"><span data-icon="cart"></span><i data-cart-badge>2</i></span>
-          <em>购物车</em>
-        </button>
+        <button class="v3-home-search" id="v3-home-search" type="button" aria-label="搜索商品"><i aria-hidden="true"></i>搜索</button>
       </div>
 
       <div class="v3-stage-arena" id="v3-bubble-arena">
@@ -5528,7 +5521,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
       </div>
 
-      <!-- 首屏底沿：5 枚高频金刚位 -->
+      <!-- 首屏底沿：4 个健康快捷入口 -->
       <div class="v3-king5">
         <button onclick="App.go('s-diet-add')"><span class="kic">📷</span><span>拍一餐</span></button>
         <button onclick="App.go('s-plan-hub')"><span class="kic">🍽️</span><span>搭配三餐</span></button>
@@ -5591,8 +5584,11 @@ document.addEventListener('DOMContentLoaded',()=>{
       </div>
 
       <!-- 第 5 层：正在开团（自然承接食材转化） -->
-      <div class="v3-shd">
+      <div class="v3-shd v3-home-shop-heading">
         <div class="lt"><h3>正在开团</h3></div>
+        <button class="v3-home-cart" type="button" onclick="App.go('s-cart')">
+          <span data-icon="cart" aria-hidden="true"></span>购物车<i data-cart-badge>2</i>
+        </button>
       </div>
       <div class="v3-grp-tabs" id="v3-grp-tabs">
         <button class="on" data-gt="hot">今日主推</button>
@@ -6594,6 +6590,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     renderMarket(false);
     App.go('s-market-categories');
   }
+  $('v3-home-search').onclick=()=>{
+    openMarketCategories();
+    $('v3-category-q').focus({preventScroll:true});
+  };
   App.on('s-market-categories',()=>renderMarket(false));
   App.onRole(()=>renderMarket(false));
   $('v3-market-shortcuts').onclick=event=>{
