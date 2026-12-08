@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>彩虹星球 · AI 健康电商小程序原型 V3.0</title>
+<title>彩虹星球 · AI 健康管家</title>
 <style>
 /* ================= 全局设计变量 ================= */
 :root{
@@ -215,10 +215,10 @@ body:not([data-role=leader]) .only-leader{display:none!important}
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
-<nav id="directory"><h1>彩虹星球 V3.0 原型</h1><p class="tip">原生 AI 电商小程序 · 点击左侧或手机内按钮直接交互。<br>切换身份查看不同视角：</p><div class="roles" id="dir-roles"><button data-r="user">普通用户</button><button data-r="member" class="on">社员</button><button data-r="leader">社长</button></div><div id="dir-list"></div></nav>
+<nav id="directory"><h1>彩虹星球 · AI 健康管家</h1><div class="roles" id="dir-roles"><button data-r="user">普通用户</button><button data-r="member" class="on">社员</button><button data-r="leader">社长</button></div><div id="dir-list"></div></nav>
 <div id="phone"><div id="viewport">
 <div id="home-indicator"></div>
-<div id="mp-capsule"><button onclick="App.shareMenu()" aria-label="更多"><svg width="20" height="6" viewBox="0 0 20 6"><circle cx="3" cy="3" r="2.2" fill="#111"/><circle cx="10" cy="3" r="3" fill="#111"/><circle cx="17" cy="3" r="2.2" fill="#111"/></svg></button><i></i><button onclick="App.toast('功能演示：关闭小程序（返回微信）')" aria-label="关闭"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#111" stroke-width="1.6"><circle cx="9" cy="9" r="7.5"/><circle cx="9" cy="9" r="2.6" fill="#111" stroke="none"/></svg></button></div>
+<div id="mp-capsule"><button onclick="App.shareMenu()" aria-label="更多"><svg width="20" height="6" viewBox="0 0 20 6"><circle cx="3" cy="3" r="2.2" fill="#111"/><circle cx="10" cy="3" r="3" fill="#111"/><circle cx="17" cy="3" r="2.2" fill="#111"/></svg></button><i></i><button onclick="App.toast('关闭小程序（返回微信）')" aria-label="关闭"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#111" stroke-width="1.6"><circle cx="9" cy="9" r="7.5"/><circle cx="9" cy="9" r="2.6" fill="#111" stroke="none"/></svg></button></div>
 <div id="mp-addtip">点击「···」<b>添加到我的小程序</b>，吃得对、买得明明白白</div>
 <div id="mp-toast"></div>
 <div id="toast"></div>
@@ -655,7 +655,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
       <div class="grpA-card" style="margin-top:10px">
         <div class="grpA-chd"><img class="blend" src="assets/a-box-icon.png" alt=""><b>物流动态</b><span>2026-10-16 19:45</span></div>
         <div class="grpA-lg-t">你买的有机菠菜已发货</div>
-        <div class="grpA-line"><i class="grpA-dot l on"></i><i class="grpA-dot r grpA-tap" data-sign title="模拟签收"></i></div>
+        <div class="grpA-line"><i class="grpA-dot l on"></i><i class="grpA-dot r grpA-tap" data-sign title="确认签收"></i></div>
         <div class="grpA-lbl"><span>已发货</span><span class="off grpA-tap" data-sign>已签收</span></div>
         <div class="grpA-gbox">商家已发货，冷链配送 · 包裹由【顺丰冷链】揽收，冷藏车全程2–8°C进行运输<br>快递单号：<em class="grpA-tap" data-copy>SF1428 7712 0396</em><br>预计<em>后天上午</em>送达，请尽快签收</div>
       </div>
@@ -772,7 +772,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="scroll grpA-scroll">
     <div class="grpA-wel">
       <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
-      <div class="grpA-tap" data-toast="功能演示：血糖记录详情">
+      <div class="grpA-tap" data-toast="血糖记录详情">
         <div class="grpA-h">血糖异常提醒</div>
         <ul class="grpA-ul">
           <li>凌晨出现了一次低血糖</li>
@@ -824,7 +824,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
       </div>
       <div class="grpA-ai only-user">
         <p>彩虹值是彩虹星球社员专属的权益。你可以继续使用健康对话、饮食记录、设备测量等全部健康功能。</p>
-        <p class="grpA-note">（原型说明：普通用户看不到任何彩虹值内容，且助手不得主动引导缴纳社员费）</p>
+
       </div>
       <div class="grpA-chips only-member" style="margin-top:20px">
         <button class="grpA-chip" data-qa="why">昨天买的鸡蛋，彩虹值怎么还没到账？<span data-icon="arrowUR"></span></button>
@@ -995,7 +995,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     sheet.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;App.closeSheet(sheet);
       if(b.dataset.t==='饮食打卡'){App.go('s-diet-add');}
       else if(b.dataset.t==='拍摄'||b.dataset.t==='相册'){App.authSheet('album',()=>{App.mpToast('识别中','loading',900);setTimeout(()=>swap('s-chat-diet'),900)})}
-      else App.toast('功能演示：'+b.dataset.t)});
+      else App.toast(''+b.dataset.t)});
 
     const setText=()=>bar.classList.toggle('grpA-hastext',!!inp.value.trim());
     kb.onclick=()=>{
@@ -1102,7 +1102,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   App.$('s-chat-logistics').querySelectorAll('[data-copy]').forEach(el=>el.addEventListener('click',e=>{
     e.stopPropagation(); navigator.clipboard&&navigator.clipboard.writeText('SF142877120396').catch(()=>{}); App.toast('快递单号已复制')}));
   App.$('s-chat-logistics').querySelectorAll('[data-sign]').forEach(el=>el.addEventListener('click',e=>{
-    e.stopPropagation(); App.toast('包裹已送达，模拟签收',1000); setTimeout(()=>swap('s-chat-logistics-signed'),500)}));
+    e.stopPropagation(); App.toast('包裹已送达，确认签收',1000); setTimeout(()=>swap('s-chat-logistics-signed'),500)}));
   App.$('s-chat-logistics').querySelector('.grpA-card').addEventListener('click',()=>App.go('s-order-detail'));
   App.$('s-chat-logistics-signed').querySelectorAll('[data-unsign]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();swap('s-chat-logistics')}));
   App.$('s-chat-logistics-signed').querySelector('.grpA-card').addEventListener('click',()=>App.go('s-order-detail'));
@@ -1475,7 +1475,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           <path d="M17 122h134" stroke="#CFCFCF" stroke-width="1"/>
           <path d="M20 128C30 118 36 106 44 106S60 130 70 130 92 106 105 106 120 128 130 130 145 129 148 129" fill="none" stroke="url(#grpB-wave)" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
-        <div class="grpB-note">低于基线数值<span data-k="hrvb">25</span>（示意）</div>
+        <div class="grpB-note">低于基线数值<span data-k="hrvb">25</span></div>
       </div>
       <!-- 血压 -->
       <div class="grpB-hc" data-toast="血压详情">
@@ -1811,8 +1811,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const moreSheet=App.$('grpB-more-sheet');bindSheet(moreSheet);
   App.$('grpB-more').onclick=()=>App.openSheet(moreSheet);
   qa(moreSheet,'.grpB-si').forEach(i=>i.onclick=()=>{App.closeSheet(moreSheet);
-    if(i.dataset.a==='sleep')App.go('s-sleep-month');else if(i.dataset.a==='share')App.shareMenu();else if(i.dataset.a==='member')App.go('s-member-list');else App.toast('功能演示：'+i.textContent)});
-  qa(H,'.grpB-hc').forEach(c=>c.onclick=()=>{if(c.dataset.go)App.go(c.dataset.go);else App.toast('功能演示：'+c.dataset.toast)});
+    if(i.dataset.a==='sleep')App.go('s-sleep-month');else if(i.dataset.a==='share')App.shareMenu();else if(i.dataset.a==='member')App.go('s-member-list');else App.toast(''+i.textContent)});
+  qa(H,'.grpB-hc').forEach(c=>c.onclick=()=>{if(c.dataset.go)App.go(c.dataset.go);else App.toast(''+c.dataset.toast)});
   /* 档案数据卡片点击 */
   App.$('grpB-archive').querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>App.go(el.dataset.go));
   /* 体检报告：趋势展开 */
@@ -2059,7 +2059,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     qa(list,'.grpB-si').forEach(i=>i.onclick=()=>{hoff=+i.dataset.o;App.closeSheet(dateSheet);drawHrv()});
     App.openSheet(dateSheet);
   };
-  App.$('grpB-hrv-set').onclick=()=>App.toast('功能演示：心率变异性设置');
+  App.$('grpB-hrv-set').onclick=()=>App.toast('心率变异性设置');
   App.$('grpB-sync').onclick=function(){
     if(this._busy)return;this._busy=1;this.textContent='同步中…';this.style.opacity=.8;
     setTimeout(()=>{this._busy=0;this.textContent='硬件同步';this.style.opacity=1;
@@ -2087,8 +2087,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   App.$('grpB-goal').onclick=()=>App.openSheet(goalSheet);
   qa(goalSheet,'.grpB-si').forEach(i=>i.onclick=()=>{qa(goalSheet,'.grpB-si').forEach(x=>x.classList.toggle('on',x===i));App.$('grpB-goal-v').innerHTML=`<b>${i.dataset.h}</b>小时 <b>0</b>分钟`;App.closeSheet(goalSheet);App.toast('目标时长已设为 '+i.textContent)});
   qa(SL,'.grpB-leg').forEach(l=>l.onclick=()=>App.toast(l.querySelector('b').textContent+'：暂无数据'));
-  qa(SL,'.grpB-lr').forEach(l=>l.onclick=()=>App.toast('功能演示：'+l.firstChild.textContent.trim()));
-  qa(SL,'.grpB-sg>div').forEach(c=>c.onclick=()=>App.toast('功能演示：'+c.dataset.t));
+  qa(SL,'.grpB-lr').forEach(l=>l.onclick=()=>App.toast(''+l.firstChild.textContent.trim()));
+  qa(SL,'.grpB-sg>div').forEach(c=>c.onclick=()=>App.toast(''+c.dataset.t));
   /* ================= 营养记录 天/周 ================= */
   (function(){
     const ND=App.$('grpBn-day'),NW=App.$('grpBn-week');if(!ND)return;
@@ -2165,7 +2165,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       const n=t.dataset.n;
       if(n==='prev'){dOff--;renderDay()}
       else if(n==='next'){if(!dOff){App.toast('已是今天');return}dOff++;renderDay()}
-      else App.toast('功能演示：选择日期');
+      else App.toast('选择日期');
     });
 
     let wOff=0;
@@ -2200,7 +2200,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
     qa(document,'.grpBn-seg button').forEach(b=>b.onclick=()=>{
       const t=b.dataset.nseg,cur=b.closest('.screen').id;
-      if(t==='month'){App.toast('功能演示：月视图');return}
+      if(t==='month'){App.toast('月视图');return}
       if(t===cur)return;
       App.stack[App.stack.length-1]=t;App._show(t,'fade');
     });
@@ -2296,13 +2296,13 @@ document.addEventListener('DOMContentLoaded',()=>{
 <!-- ================= 运动记录 总览 ================= -->
 <section class="screen grpC-page" id="s-sport" data-title="干预-运动记录" data-group="运动干预">
   <div class="status-bar" data-time="10:29"></div>
-  <div class="nav-bar" data-title="运动记录"><button class="grpC-tag" onclick="App.toast('功能演示：切换家庭成员')">本人</button></div>
+  <div class="nav-bar" data-title="运动记录"><button class="grpC-tag" onclick="App.toast('切换家庭成员')">本人</button></div>
   <div class="grpC-seg" id="grpC-seg"><div class="pill"></div><button data-i="0">天</button><button data-i="1">周</button><button data-i="2">月</button></div>
   <div class="scroll">
     <div class="grpC-ringcard">
       <div class="grpC-daterow">
         <button class="arr" data-d="-1"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M5.5 1L2.5 4l3 3" fill="none" stroke="#2B1D17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="d" onclick="App.toast('功能演示：选择日期')"><span id="grpC-date">1月30日</span><svg width="9" height="6" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="#2B1D17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="d" onclick="App.toast('选择日期')"><span id="grpC-date">1月30日</span><svg width="9" height="6" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="#2B1D17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="arr" data-d="1"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M2.5 1l3 3-3 3" fill="none" stroke="#2B1D17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <svg class="grpC-ring" id="grpC-ring" viewBox="-168 -168 336 336"></svg>
@@ -2455,12 +2455,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('DOMContentLoaded',()=>{
     const sp=App.$('s-sport');
     sp.querySelectorAll('.grpC-item').forEach(el=>el.onclick=()=>{
-      if(el.dataset.go) App.go(el.dataset.go); else App.toast('功能演示：'+el.dataset.name+'运动详情');
+      if(el.dataset.go) App.go(el.dataset.go); else App.toast(''+el.dataset.name+'运动详情');
     });
     const seg=App.$('grpC-seg');
     seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
       const i=+b.dataset.i;seg.querySelector('.pill').style.transform=`translateX(${i*100}%)`;
-      if(i) App.toast('功能演示：'+(i===1?'周':'月')+'维度运动统计');
+      if(i) App.toast(''+(i===1?'周':'月')+'维度运动统计');
     });
     let day=30;
     sp.querySelectorAll('.grpC-daterow .arr').forEach(b=>b.onclick=()=>{
@@ -2967,7 +2967,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   let timer;App.on('s-login',()=>{goSlide(0);$('grpD1-ck').classList.remove('on');clearInterval(timer);
     timer=setInterval(()=>{if(!$('s-login').classList.contains('active')){clearInterval(timer);return}goSlide(cur+1)},4000)})}
   $('grpD1-ck').onclick=()=>$('grpD1-ck').classList.toggle('on');
-  $('grpD1-agree').querySelectorAll('a').forEach(a=>a.onclick=()=>App.toast('功能演示：《'+a.dataset.doc+'》'));
+  $('grpD1-agree').querySelectorAll('a').forEach(a=>a.onclick=()=>App.toast('《'+a.dataset.doc+'》'));
   const doLogin=()=>{App.state.loggedIn=true;App.state.chatScreen='s-home';App.toast('登录成功');App.tab('s-home')};
   const needAgree=fn=>{
     if($('grpD1-ck').classList.contains('on'))return fn();
@@ -2997,11 +2997,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(k==='claw')App.go('s-claw-bind');
     else if(k==='sub')App.go('s-subscribe');
     else if(k==='role')App.go('s-member-badge');
-    else if(k==='mp')App.toast('（示意）打开微信小程序设置页 wx.openSetting',2000);
-    else if(k==='kf')App.toast('（示意）button open-type="contact" 进入微信客服会话',2000);
-    else if(k==='gzh')App.toast('（示意）打开公众号主页，关注后可接收设备提醒',2000);
-    else if(k==='about')App.toast('功能演示：关于我们');
-    else App.toast('功能演示：'+k);
+    else if(k==='mp')App.toast('打开微信小程序设置页 wx.openSetting',2000);
+    else if(k==='kf')App.toast('button open-type="contact" 进入微信客服会话',2000);
+    else if(k==='gzh')App.toast('打开公众号主页，关注后可接收设备提醒',2000);
+    else if(k==='about')App.toast('关于我们');
+    else App.toast(''+k);
   });
   $('grpD1-logout').onclick=()=>App.confirm('<b>切换账号</b>将退出当前登录，可用其他手机号重新登录。',()=>{
     App.state.loggedIn=false;App.toast('已退出登录');App.jump('s-login');},'确定','取消');
@@ -3021,7 +3021,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(k==='gender'){const g=$('grpD1-gender').textContent;gs.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));App.openSheet(gs)}
     if(k==='tel'){telShow=!telShow;$('grpD1-tel-v').textContent=telShow?'159 2836 9116':'159****9116';$('grpD1-eye').innerHTML=telShow?ICO.eyeOff:ICO.eye}
   });
-  avs.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{App.closeSheet(avs);App.toast('功能演示：'+b.dataset.av)});
+  avs.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{App.closeSheet(avs);App.toast(''+b.dataset.av)});
   gs.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{$('grpD1-gender').textContent=b.dataset.g;App.closeSheet(gs);App.toast('性别已修改')});
 
   /* ============ 闹钟 ============ */
@@ -3128,7 +3128,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     App.openSheet(mg);
   }
   const MG={
-    scale:[['查看身体成分',()=>App.go('s-body-week')],['称重提醒',()=>App.toast('功能演示：称重提醒')]],
+    scale:[['查看身体成分',()=>App.go('s-body-week')],['称重提醒',()=>App.toast('称重提醒')]],
     band:[['手环闹钟',()=>App.go('s-alarm-1')],['查看睡眠数据',()=>App.go('s-sleep-month')],['心率变异性',()=>App.go('s-hrv-day')]],
     cgm:[['查看血糖数据',()=>App.go('s-chat-glucose')]]
   };
@@ -3640,14 +3640,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     $$('[data-d2seg] button',sec).forEach(b=>b.onclick=()=>{
       if(b.classList.contains('on')) return;
       $$('[data-d2seg] button',sec).forEach(x=>x.classList.toggle('on',x===b));
-      if(b.dataset.to){ if(App.$(b.dataset.to)) replaceTo(b.dataset.to); else App.toast('功能演示：'+b.textContent+'趋势'); }
+      if(b.dataset.to){ if(App.$(b.dataset.to)) replaceTo(b.dataset.to); else App.toast(''+b.textContent+'趋势'); }
     });
     App.on(pid,()=>$$('[data-d2seg] button',sec).forEach((x,i)=>x.classList.toggle('on',i===0)));
     sec.addEventListener('click',e=>{
       const t=e.target.closest('[data-d2],[data-go]'); if(!t||!sec.contains(t)) return;
       if(t.dataset.go){App.go(t.dataset.go);return}
       const k=t.dataset.d2;
-      if(k==='chat'){e.stopPropagation();App.$('s-chat')?App.go('s-chat'):App.toast('功能演示：AI 对话');}
+      if(k==='chat'){e.stopPropagation();App.$('s-chat')?App.go('s-chat'):App.toast('AI 对话');}
       else if(k==='ai'){t.classList.toggle('open');}
       else if(k==='mgr'){App.confirm('<b>开启体重管理</b>将以当前体重 50.50kg 为初始体重，目标体重 48.50kg，开启后每周为你生成体重控制计划。',()=>App.toast('已开启体重管理'),'开启','取消');}
       else if(k==='q'){App.confirm('<b>初始体重</b>初始体重为开启体重管理时记录的第一次体重，用于计算体重控制进度。',null,'知道了','关闭');}
@@ -3896,7 +3896,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       const fr=t.closest('[data-f]'); if(!fr||t.matches('input')) return;
       const f=fr.dataset.f, x=d();
       if(f==='nick'||f==='name'){$('input',fr).focus();return}
-      if(f==='avatar'){picker(sec,'更换头像',[{opts:['拍照','从相册选择','使用默认头像'],val:''}],[],g=>{if(g[0])App.toast('功能演示：'+g[0])});return}
+      if(f==='avatar'){picker(sec,'更换头像',[{opts:['拍照','从相册选择','使用默认头像'],val:''}],[],g=>{if(g[0])App.toast(''+g[0])});return}
       const single=(title,key,opts)=>picker(sec,title,[{opts,val:x[key]}],[],g=>{x[key]=g[0];rerender()});
       if(f==='rel') single('与本人关系','rel',OPT.rel);
       else if(f==='sex') single('性别','sex',OPT.sex);
@@ -4676,7 +4676,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   cal();
   $('grpG-grid').onclick=e=>{const d=e.target.closest('[data-d]');if(!d)return;sel=+d.dataset.d;cal()};
-  $('s-task-calendar').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>App.toast(b.dataset.m<0?'功能演示：上个月':'没有更多数据了'));
+  $('s-task-calendar').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>App.toast(b.dataset.m<0?'上个月':'没有更多数据了'));
   App.on('s-task-calendar',()=>{sel=19;cal()});
 });
 </script>
@@ -5284,7 +5284,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-pd-gallery-nav{position:absolute;bottom:10px;right:12px;display:flex;align-items:center;gap:8px;padding:3px;background:#fff;border-radius:20px;font-size:12px;box-shadow:0 2px 8px #0002}
 .v3-pd-gallery-nav button{width:32px;height:32px;border-radius:50%;background:#F4F5EF;color:#325123;font-size:19px}
 .v3-pd-gallery-nav button:disabled{opacity:.35}
-.v3-price-note{display:inline-block;color:#6B5739;font-size:11px;font-weight:600}
 .v3-pd-info{background:#fff;padding:14px 16px;border-bottom:8px solid #F5F6F4}
 .v3-pd-pr{display:flex;align-items:baseline;gap:8px}
 .v3-pd-pr b{font-size:24px;color:#E5483B;font-weight:800}
@@ -5400,7 +5399,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-cart-item .v3-cart-spec{display:block;font-size:11px;color:#68635B;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .v3-cart-item .row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px}
 .v3-cart-item .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-size:15px;font-weight:800;color:#C74132}
-.v3-cart-item .v3-price-note{font-size:10px;font-weight:500}
 .v3-qty{display:flex;flex:none;align-items:center;border:1px solid #E5E5E0;border-radius:13px;overflow:hidden}
 .v3-qty button{width:25px;height:26px;font-size:15px;color:#333}
 .v3-qty span{min-width:20px;text-align:center;font-size:12px;font-weight:600}
@@ -5669,12 +5667,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     </div>
     <div id="v3-recovery-metrics" hidden>
       <div class="v3-box">
-        <h4>恢复指标 <small>演示数据</small></h4>
+        <h4>恢复指标</h4>
         <div class="v3-macro-row"><span>恢复</span><b>71</b><progress value="71" max="100" aria-label="恢复"></progress></div>
         <div class="v3-macro-row" style="margin-top:8px"><span>活力</span><b>60</b><progress value="60" max="100" aria-label="活力"></progress></div>
         <div class="v3-macro-row" style="margin-top:8px"><span>压力</span><b>46</b><progress value="46" max="100" aria-label="压力"></progress></div>
       </div>
-      <div class="v3-box"><h4>运动记录 <small>演示数据</small></h4><p>4,919 步 · 18 分钟 · 157 千卡</p></div>
+      <div class="v3-box"><h4>运动记录</h4><p>4,919 步 · 18 分钟 · 157 千卡</p></div>
     </div>
   </div>
 </section>
@@ -5825,8 +5823,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="v3-plan-hero"><h2>你提需求，合作社找产地</h2><p>合作社汇总相近需求，结合产地供应和起订量，评估能否打样。有了样品，再邀请大家试吃反馈。</p></div>
     <div class="v3-box">
       <h4>说说你想定制的食材</h4>
-      <p>当前为需求征集演示，提交无需付款。</p>
-      <form onsubmit="event.preventDefault(); if (!this.elements.demand.value.trim()) { App.toast('请填写食材需求'); return; } this.reset(); App.toast('已演示提交需求');">
+      <p>提交需求无需付款。</p>
+      <form onsubmit="event.preventDefault(); if (!this.elements.demand.value.trim()) { App.toast('请填写食材需求'); return; } this.reset(); App.toast('需求已填写');">
         <label for="coop-demand-text">你的需求</label>
         <textarea id="coop-demand-text" name="demand" rows="3" maxlength="300" required placeholder="比如：想要配料简单、独立小包装的早餐面包"></textarea>
         <button class="btn-light" type="submit">提交需求</button>
@@ -5858,7 +5856,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="status-bar" data-time="9:41"></div>
   <div class="nav-bar" data-title="给社员的一封信"></div>
   <div class="scroll">
-    <div class="v3-plan-hero"><h2>库子叔叔给社员的一封信</h2><p>置顶 · 信件正文待发布</p></div>
+    <div class="v3-plan-hero"><h2>库子叔叔给社员的一封信</h2></div>
     <div class="v3-box"><h4>一起把食材选明白</h4><p>了解食材从哪里来、怎么选，也把好用的吃法带回自家餐桌。</p><button class="btn-light" style="margin-top:10px" onclick="App.go('s-coop-about')">了解合作社 ›</button></div>
   </div>
 </section>
@@ -6077,7 +6075,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="status-bar" data-time="9:41"></div><div class="nav-bar" data-title="店铺海报"></div>
   <div class="scroll only-member">
     <div class="v3-box">
-      <div class="v3-shop-poster"><img src="assets/coop-field-cover.jpg" alt=""><h3>彩虹星球合作社</h3><p>来市集看看我们选的好食材</p><p>专属小程序码待接入</p></div>
+      <div class="v3-shop-poster"><img src="assets/coop-field-cover.jpg" alt=""><h3>彩虹星球合作社</h3><p>来市集看看我们选的好食材</p></div>
       <button class="btn-light" style="margin-top:10px" onclick="App.shareMenu()">分享店铺 ›</button>
     </div>
   </div>
@@ -6117,23 +6115,23 @@ document.addEventListener('DOMContentLoaded',()=>{
     detail:'规格：'+product.sku,askQ:'这款商品是什么规格？',askA:'<p>'+product.sku+'</p>'
   }));
   const suppliedProducts=[
-    {"id":"p-astragalus","name":"彩虹定制黄芪含片","sku":"22g（22片）/盒","mp":69,"np":79,"p":"astragalus","categories":[],"priceNote":"演示价","mainCount":7,"detailCount":10},
-    {"id":"p-raw-shrimp","name":"彩虹有机盐田生虾","sku":"300g/盒","mp":49,"np":59,"p":"raw-shrimp","categories":["protein"],"priceNote":"演示价","mainCount":7,"detailCount":16},
-    {"id":"p-turmeric","name":"彩虹定制姜黄片","sku":"60g/瓶 · 0.8g/片","mp":119,"np":139,"p":"turmeric","categories":[],"priceNote":"演示价","mainCount":6,"detailCount":14},
-    {"id":"p-krill-oil","name":"彩虹定制南极磷虾油凝胶糖果","sku":"42g（60粒）/盒","mp":201,"np":229,"p":"krill-oil","categories":[],"priceNote":"参考价","mainCount":6,"detailCount":13},
-    {"id":"p-scale","name":"彩虹星球合作社八电极 AI 体脂秤","sku":"1 台 · 含 1 年 AI 健康教练","mp":399,"np":399,"p":"scale","categories":["lifestyle"],"priceNote":"","mainCount":7,"detailCount":10},
-    {"id":"p-face-cleanser","name":"彩虹星球合作社氨基酸净润洁面乳","sku":"100g/支","mp":103.0,"np":119.0,"p":"face-cleanser","categories":["beauty"],"priceNote":"参考价","mainCount":7,"detailCount":14},
-    {"id":"p-gloss-shampoo","name":"彩虹星球合作社臻护莹润洗发露","sku":"360g/瓶","mp":78.0,"np":89.0,"p":"gloss-shampoo","categories":["beauty"],"priceNote":"参考价","mainCount":7,"detailCount":6},
-    {"id":"p-body-wash","name":"彩虹星球合作社氨基酸净柔沐浴乳","sku":"360g/瓶","mp":69.0,"np":79.0,"p":"body-wash","categories":["beauty"],"priceNote":"参考价","mainCount":6,"detailCount":12},
-    {"id":"p-rose-mist","name":"彩虹星球合作社云雾玫瑰纯露喷雾","sku":"100mL/瓶","mp":61.0,"np":69.9,"p":"rose-mist","categories":["beauty"],"priceNote":"参考价","mainCount":5,"detailCount":9},
-    {"id":"p-kids-shampoo-mousse","name":"彩虹星球合作社儿童舒柔云朵洁发慕斯","sku":"320g/瓶","mp":87.0,"np":99.0,"p":"kids-shampoo-mousse","categories":["beauty"],"priceNote":"参考价","mainCount":7,"detailCount":7},
-    {"id":"p-rainbow-peanuts","name":"彩虹星球合作社有机七彩花生","sku":"400g/袋","mp":37.0,"np":39.0,"p":"rainbow-peanuts","categories":["drinks"],"priceNote":"","mainCount":6,"detailCount":8},
-    {"id":"p-organic-potato","name":"彩虹星球合作社有机土豆","sku":"2.5kg/份","mp":51.0,"np":59.0,"p":"organic-potato","categories":["produce"],"priceNote":"参考价","mainCount":7,"detailCount":12},
-    {"id":"p-hebei-tomato","name":"彩虹星球合作社有机西红柿（河北）","sku":"2.5kg/份","mp":82.0,"np":88.0,"p":"hebei-tomato","categories":["produce"],"priceNote":"参考价","mainCount":6,"detailCount":11},
-    {"id":"p-air-dried-jujube","name":"彩虹星球合作社有机吊干枣（C款）","sku":"500g × 2 袋","mp":62.0,"np":70.0,"p":"air-dried-jujube","categories":["drinks"],"priceNote":"","mainCount":9,"detailCount":7},
-    {"id":"p-organic-dragon-fruit","name":"彩虹星球合作社有机火龙果","sku":"2.5kg/箱","mp":77.0,"np":88.0,"p":"organic-dragon-fruit","categories":["produce"],"priceNote":"参考价","mainCount":6,"detailCount":6},
-    {"id":"p-eco-plum","name":"彩虹星球合作社生态李子","sku":"1.5kg/箱","mp":62.0,"np":69.0,"p":"eco-plum","categories":["produce"],"priceNote":"参考价","mainCount":7,"detailCount":13},
-    {"id":"p-eco-banana","name":"彩虹星球合作社生态芭蕉","sku":"2.4kg/份","mp":60.0,"np":68.0,"p":"eco-banana","categories":["produce"],"priceNote":"参考价","mainCount":6,"detailCount":6},
+    {"id":"p-astragalus","name":"彩虹定制黄芪含片","sku":"22g（22片）/盒","mp":69,"np":79,"p":"astragalus","categories":[],"mainCount":7,"detailCount":10},
+    {"id":"p-raw-shrimp","name":"彩虹有机盐田生虾","sku":"300g/盒","mp":49,"np":59,"p":"raw-shrimp","categories":["protein"],"mainCount":7,"detailCount":16},
+    {"id":"p-turmeric","name":"彩虹定制姜黄片","sku":"60g/瓶 · 0.8g/片","mp":119,"np":139,"p":"turmeric","categories":[],"mainCount":6,"detailCount":14},
+    {"id":"p-krill-oil","name":"彩虹定制南极磷虾油凝胶糖果","sku":"42g（60粒）/盒","mp":201,"np":229,"p":"krill-oil","categories":[],"mainCount":6,"detailCount":13},
+    {"id":"p-scale","name":"彩虹星球合作社八电极 AI 体脂秤","sku":"1 台 · 含 1 年 AI 健康教练","mp":399,"np":399,"p":"scale","categories":["lifestyle"],"mainCount":7,"detailCount":10},
+    {"id":"p-face-cleanser","name":"彩虹星球合作社氨基酸净润洁面乳","sku":"100g/支","mp":103.0,"np":119.0,"p":"face-cleanser","categories":["beauty"],"mainCount":7,"detailCount":14},
+    {"id":"p-gloss-shampoo","name":"彩虹星球合作社臻护莹润洗发露","sku":"360g/瓶","mp":78.0,"np":89.0,"p":"gloss-shampoo","categories":["beauty"],"mainCount":7,"detailCount":6},
+    {"id":"p-body-wash","name":"彩虹星球合作社氨基酸净柔沐浴乳","sku":"360g/瓶","mp":69.0,"np":79.0,"p":"body-wash","categories":["beauty"],"mainCount":6,"detailCount":12},
+    {"id":"p-rose-mist","name":"彩虹星球合作社云雾玫瑰纯露喷雾","sku":"100mL/瓶","mp":61.0,"np":69.9,"p":"rose-mist","categories":["beauty"],"mainCount":5,"detailCount":9},
+    {"id":"p-kids-shampoo-mousse","name":"彩虹星球合作社儿童舒柔云朵洁发慕斯","sku":"320g/瓶","mp":87.0,"np":99.0,"p":"kids-shampoo-mousse","categories":["beauty"],"mainCount":7,"detailCount":7},
+    {"id":"p-rainbow-peanuts","name":"彩虹星球合作社有机七彩花生","sku":"400g/袋","mp":37.0,"np":39.0,"p":"rainbow-peanuts","categories":["drinks"],"mainCount":6,"detailCount":8},
+    {"id":"p-organic-potato","name":"彩虹星球合作社有机土豆","sku":"2.5kg/份","mp":51.0,"np":59.0,"p":"organic-potato","categories":["produce"],"mainCount":7,"detailCount":12},
+    {"id":"p-hebei-tomato","name":"彩虹星球合作社有机西红柿（河北）","sku":"2.5kg/份","mp":82.0,"np":88.0,"p":"hebei-tomato","categories":["produce"],"mainCount":6,"detailCount":11},
+    {"id":"p-air-dried-jujube","name":"彩虹星球合作社有机吊干枣（C款）","sku":"500g × 2 袋","mp":62.0,"np":70.0,"p":"air-dried-jujube","categories":["drinks"],"mainCount":9,"detailCount":7},
+    {"id":"p-organic-dragon-fruit","name":"彩虹星球合作社有机火龙果","sku":"2.5kg/箱","mp":77.0,"np":88.0,"p":"organic-dragon-fruit","categories":["produce"],"mainCount":6,"detailCount":6},
+    {"id":"p-eco-plum","name":"彩虹星球合作社生态李子","sku":"1.5kg/箱","mp":62.0,"np":69.0,"p":"eco-plum","categories":["produce"],"mainCount":7,"detailCount":13},
+    {"id":"p-eco-banana","name":"彩虹星球合作社生态芭蕉","sku":"2.4kg/份","mp":60.0,"np":68.0,"p":"eco-banana","categories":["produce"],"mainCount":6,"detailCount":6},
   ].map(product=>({
     ...product,mode:'spot',tagL:'自营',tagR:'彩虹星球',sub:'',reports:[],
     detail:'规格：'+product.sku,askQ:'这款商品是什么规格？',askA:'<p>'+product.sku+'</p>'
@@ -6144,9 +6142,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     ['p-featured-hand-wash','无香泡沫洗手液','300mL/瓶',24,29,'demo-beauty',['beauty']],
     ['p-featured-mug','原色陶瓷马克杯','320mL/只',29,39,'demo-lifestyle',['lifestyle']]
   ].map(([id,name,sku,mp,np,p,categories])=>({
-    id,name,sku,mp,np,p,categories,mode:'spot',tagL:'精选',tagR:'演示商品',priceNote:'演示价',
-    sub:'演示商品',reports:[],detail:'图片、规格与价格用于商品展示演示。',
-    askQ:'这款商品是什么规格？',askA:'<p>演示规格为 '+sku+'。</p>'
+    id,name,sku,mp,np,p,categories,mode:'spot',tagL:'精选',tagR:'',
+    sub:'',reports:[],detail:'规格：'+sku,
+    askQ:'这款商品是什么规格？',askA:'<p>规格为 '+sku+'。</p>'
   }));
   const CATALOG=[
     ...featuredDemoProducts,
@@ -6211,7 +6209,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   const btagHtml=p=>`<span class="v3-btag"><span class="l">${p.tagL}</span><span class="r">${p.tagR}</span></span>`;
   const priceOf=p=>App.isMember()?p.mp:p.np;
-  const priceNoteHtml=p=>p.priceNote?`<span class="v3-price-note">${p.priceNote}</span>`:'';
   const mainGalleryPath=(product,index)=>index===1
     ? `assets/product-main/${product.p}.webp`
     : `assets/product-gallery/${product.p}/${String(index).padStart(2,'0')}.webp`;
@@ -6282,7 +6279,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           <div class="v3-grp-tt"><span class="v3-grp-title-tag">${badge}</span>${title}</div>
           <div class="v3-grp-sub"><span class="s">${p.sub}</span></div>
           <div class="v3-grp-ft">
-            ${dualPriceHtml(p)} ${priceNoteHtml(p)}
+            ${dualPriceHtml(p)}
             <button style="height:32px;padding:0 16px;border-radius:16px;background:#2B1D17;color:#C6F34B;font-size:12.5px;font-weight:700;flex:none" ${stage==='soon'?`data-reminder="${p.id}" aria-pressed="${groupReminders.has(p.id)}"`:''}>${stage==='soon'?(groupReminders.has(p.id)?'已关注':'提醒我'):stage==='ending'?'去购买 ›':'去看看 ›'}</button>
           </div>
         </div>
@@ -6446,7 +6443,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="im" data-p="${x.p}"></div>
         <div class="bd">
           <div class="nm"><span class="v3-grp-title-tag">${x.tagL==='自营'?'自营':'精选'}</span>${x.id==='p-egg'?'十零鸡蛋':x.name}</div>
-          <div class="sub">${x.sku.split(' · ')[0]} ${priceNoteHtml(x)}</div>
+          <div class="sub">${x.sku.split(' · ')[0]}</div>
           <div class="ft">
             <div>
               ${mem
@@ -6553,10 +6550,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   const recoveryButton=$('v3-recovery-action');
   function updateRecoveryStage(stage){
     recoveryStage=stage;
-    $('v3-recovery-detail-status').textContent={disconnected:'未连接',waiting:'等待同步',ready:'已同步 · 演示'}[stage];
-    $('v3-recovery-home-status').textContent={disconnected:'昨晚睡眠 · 手环未连接',waiting:'昨晚睡眠 · 等待手环同步',ready:'恢复 71 · 演示数据'}[stage];
-    $('v3-recovery-note').textContent={disconnected:'连接手环后可查看恢复数据。',waiting:'正在等待手环上传数据。',ready:'刚刚完成模拟同步。'}[stage];
-    recoveryButton.textContent=stage==='disconnected'?'连接手环':'模拟同步数据';
+    $('v3-recovery-detail-status').textContent={disconnected:'未连接',waiting:'等待同步',ready:'已同步'}[stage];
+    $('v3-recovery-home-status').textContent={disconnected:'昨晚睡眠 · 手环未连接',waiting:'昨晚睡眠 · 等待手环同步',ready:'恢复 71'}[stage];
+    $('v3-recovery-note').textContent={disconnected:'连接手环后可查看恢复数据。',waiting:'正在等待手环上传数据。',ready:'已更新恢复数据。'}[stage];
+    recoveryButton.textContent=stage==='disconnected'?'连接手环':'同步数据';
     recoveryButton.hidden=stage==='ready';
     $('v3-home-band').textContent=stage==='disconnected'?'连接手环':'查看手环数据';
     $('v3-recovery-metrics').hidden=stage!=='ready';
@@ -6666,7 +6663,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(add){
       e.stopPropagation();
       const p=CATALOG.find(x=>x.id===add.dataset.add);
-      if(p) App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR,priceNote:p.priceNote});
+      if(p) App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR});
       return;
     }
     const card=e.target.closest('[data-pid]');
@@ -6798,7 +6795,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     $('v3-plan-add').onclick=()=>{
       const chosen=prods.filter(p=>planSel[p.id]);
       if(!chosen.length){App.toast('请至少勾选 1 件食材');return}
-      chosen.forEach(p=>App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR,priceNote:p.priceNote},true));
+      chosen.forEach(p=>App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR},true));
       App.mpToast('已加入购物车 '+chosen.length+' 件');
     };
     const startBtn=$('v3-plan-start');
@@ -6856,7 +6853,7 @@ document.addEventListener('DOMContentLoaded',()=>{
          </div>
          <div style="margin-top:6px;font-size:12.5px;color:#5A534E;display:flex;align-items:center;gap:10px">
            <span>也可直接支付 <b style="color:#2B1D17">¥${p.directPrice}</b></span>
-           <span style="color:#999;text-decoration:line-through">参考价 ¥${p.np}</span>
+           <span>售价 ¥${p.np}</span>
          </div>`
       : `<div class="v3-pd-pr">
            ${mem && p.mp<p.np
@@ -6903,7 +6900,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="v3-pd-title"><span class="v3-grp-title-tag">${p.hallType==='trial'?'测款中':p.tagL==='自营'?'自营':'精选'}</span>${p.id==='p-egg'?'十零鸡蛋':p.name}</div>
         <div class="v3-pd-sub">${p.sku}</div>
         ${priceBlock}
-        ${priceNoteHtml(p)}
+
         ${sharePointsMarkup}
         <div class="v3-pd-sub">${p.sub}</div>
       </div>
@@ -6990,7 +6987,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       $('v3-store-name').textContent=storeName;
       $('v3-store-count').textContent='在售 '+storeProducts.length+' 件商品';
       const grid=$('v3-store-products');
-      grid.innerHTML=storeProducts.map(item=>`<button class="v3-pcard" onclick="App.openProduct('${item.id}')"><div class="im" data-p="${item.p}"></div><div class="bd"><div class="nm">${item.name}</div><div class="pr">¥${priceOf(item)} ${priceNoteHtml(item)}</div></div></button>`).join('')||'<p>暂无公开在售商品</p>';
+      grid.innerHTML=storeProducts.map(item=>`<button class="v3-pcard" onclick="App.openProduct('${item.id}')"><div class="im" data-p="${item.p}"></div><div class="bd"><div class="nm">${item.name}</div><div class="pr">¥${priceOf(item)}</div></div></button>`).join('')||'<p>暂无公开在售商品</p>';
       fillP(grid);
       App.go('s-v3-store');
     };
@@ -7094,10 +7091,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       App.closeSheet(giftSh);
       App.authSheet('pay',()=>{
         App.mpToast('礼盒已包好','success',1200);
-        setTimeout(()=>App.toast('（示意）已调起微信选择好友发送礼物卡片，好友填写地址后即刻发货',2400),1200);
+        setTimeout(()=>App.toast('请在微信内选择收礼人',2400),1200);
       },{desc:`微信送礼：${p.name} · 实付 ¥${priceOf(p)}`});
     };
-    $('v3-pd-add').onclick=()=>App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR,priceNote:p.priceNote});
+    $('v3-pd-add').onclick=()=>App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR});
     $('v3-pd-buy').onclick=()=>{
       App.authSheet('pay',()=>{
         App.mpToast('支付成功','success',1200);
@@ -7123,7 +7120,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           <b>${x.name.replace(/^彩虹星球合作社\s*/, '')}</b>
           <span class="v3-cart-spec">${x.sku}</span>
           <div class="row">
-            <div class="pr">¥${priceOf(x).toFixed(2).replace(/\.00$/, '')} ${priceNoteHtml(x)}</div>
+            <div class="pr">¥${priceOf(x).toFixed(2).replace(/\.00$/, '')}</div>
             <div class="v3-qty"><button type="button" data-sub="${i}" aria-label="减少数量">−</button><span>${x.qty}</span><button type="button" data-plus="${i}" aria-label="增加数量">+</button></div>
           </div>
         </div>
@@ -7343,7 +7340,7 @@ const App={
     const close=()=>{el.classList.remove('show');m.classList.remove('show');m.style.zIndex=''};
     el.querySelectorAll('[data-sw]').forEach(o=>o.onclick=()=>o.classList.toggle('on'));
     const k=el.querySelector('[data-keep]');if(k)k.onclick=()=>k.classList.toggle('on');
-    const oth=el.querySelector('.other');if(oth)oth.onclick=()=>App.toast('功能演示：输入其他手机号并短信验证');
+    const oth=el.querySelector('.other');if(oth)oth.onclick=()=>App.toast('输入其他手机号并短信验证');
     el.querySelector('[data-a=no]').onclick=()=>{close();opt.onCancel?opt.onCancel():App.toast('已取消')};
     el.querySelector('[data-a=ok]').onclick=()=>{close();this.granted[type]=true;onOk&&onOk([...el.querySelectorAll('[data-sw].on')].length)};
     m.onclick=()=>{close()};
@@ -7359,7 +7356,7 @@ const App={
       if(t==='添加到我的小程序'){this.$('mp-addtip').classList.remove('show');this.mpToast('已添加')}
       else if(t==='发送给朋友')this.toast('已复制小程序卡片「彩虹星球 · 吃得对，比吃得好更重要」',2200);
       else if(t==='重新进入小程序')this.jump('s-home');
-      else this.toast('功能演示：'+t)});
+      else this.toast(''+t)});
   }
 };
 
