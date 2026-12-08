@@ -1068,13 +1068,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   const PRODUCTS=[
     {p:'egg',n:'彩虹星球合作社 十零鸡蛋',sku:'30 枚/盒 · 净重 1.5kg',mp:'69.00',np:'79.00',why:'适合你说的快手早餐：水煮 8 分钟即可，无抗养殖、1 枚约含 6g 蛋白质'},
     {p:'oat',n:'彩虹星球合作社奇亚籽黑豆燕麦片',sku:'300g × 2 盒',mp:'65',np:'74.90',why:'每盒 10 袋，早餐按袋取用'},
-    {p:'milk',n:'牧场直供 低温鲜牛奶',sku:'250ml × 10 盒',mp:'45.00',np:'52.00',why:'配料只有生牛乳，冷藏即饮，适合和燕麦一起冲泡'}
   ];
   const pcard=x=>`<div class="grpA-pc" data-mall="${x.n}"><div class="hd"><div class="im" data-p="${x.p}"></div><div class="m"><div class="n">${x.n}</div><div style="margin-top:2px"><span class="v3-btag"><span class="l">自营</span><span class="r">彩虹星球</span></span></div><div class="sku">${x.sku}${x.low?`<span class="low">${x.low}</span>`:''}</div></div></div>
     <div class="why">${x.why}</div><div class="ft">${App.isMember()?`<span class="tg">社员价</span><span class="pr"><small>¥</small>${x.mp}</span><span class="ori">¥${x.np}</span>`:`<span class="pr"><small>¥</small>${x.np}</span>`}<button class="go">去看看</button></div></div>`;
   window.grpAPcard=pcard;
   const recOut=App.$('grpA-recout');
-  function showRec(){recOut.innerHTML=`<div class="grpA-ai" style="margin-top:14px"><p>根据你说的“早上来不及”，挑了 3 款准备时间不超过 5 分钟的：</p><div class="grpA-pcrow">${PRODUCTS.map(pcard).join('')}</div>
+  function showRec(){recOut.innerHTML=`<div class="grpA-ai" style="margin-top:14px"><p>根据你说的“早上来不及”，挑了两款适合快手早餐的商品：</p><div class="grpA-pcrow">${PRODUCTS.map(pcard).join('')}</div>
     <p class="grpA-note">推荐理由仅来自经审核的商品资料，不涉及功效宣传 · ${App.isMember()?'社员下单享社员价，计入本人消费彩虹值':'通过此链接下单，订单将归属你的推荐社员'} · 左右滑动查看更多</p></div>`;fillP(recOut);setTimeout(toBottom,30)}
   App.on('s-chat-recommend',()=>{recOut.innerHTML='';setTimeout(showRec,200)});App.onRole(()=>{if(recOut.innerHTML)showRec()});
   document.getElementById('viewport').addEventListener('click',e=>{const c=e.target.closest('[data-mall]');if(!c)return;
@@ -4914,10 +4913,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(x){e.stopPropagation();if(x.dataset.x==='again')App.toMall('将打开商城商品页，可再次下单');else if(x.dataset.x==='remind')App.mpToast('已提醒商家');else App.go('s-order-detail');return}
     if(e.target.closest('[data-od]'))App.go('s-order-detail')};
   /* ---------- 商品卡三态 ---------- */
-  const P={p:'egg',n:'彩虹农场 散养土鸡蛋',sku:'推荐规格：30 枚装',mp:'49.90',np:'59.90',why:'水煮 8 分钟即可，1 枚约含 6g 蛋白质'};
+  const P={p:'egg',n:'彩虹星球合作社十零鸡蛋',sku:'30 枚/盒',mp:'69.00',np:'79.00',why:'水煮 8 分钟即可，1 枚约含 6g 蛋白质'};
   const card=(x,mem)=>`<div class="grpA-pc" data-mall="${x.n}"><div class="im" data-p="${x.p}"></div><div class="m"><div class="n">${x.n}</div><div class="sku">${x.sku}</div><div class="why">${x.why}</div>${x.low?`<div class="low">${x.low}</div>`:''}<div class="ft">${mem?`<span class="tg">社员价</span><span class="pr"><small>¥</small>${x.mp}</span><span class="ori">¥${x.np}</span>`:`<span class="pr"><small>¥</small>${x.np}</span>`}<button class="go">去看看</button></div></div></div>`;
   $('grpH-pc1').innerHTML=card(P,1);$('grpH-pc2').innerHTML=card(P,0);
-  $('grpH-pc3').innerHTML=card({p:'oat',n:'彩虹星球合作社奇亚籽黑豆燕麦片',sku:'300g × 2 盒',mp:'65',np:'74.90',why:'每盒 10 袋，早餐按袋取用',low:'库存紧张，仅剩 12 件'},1);
+  $('grpH-pc3').innerHTML=card({p:'oat',n:'彩虹星球合作社奇亚籽黑豆燕麦片',sku:'300g × 2 盒',mp:'65',np:'74.90',why:'每盒 10 袋，早餐按袋取用'},1);
   /* ---------- 身份 ---------- */
   const markRole=r=>document.querySelectorAll('.grpH-role').forEach(x=>x.classList.toggle('cur',x.dataset.r===r));
   App.onRole(markRole);App.on('s-member-badge',()=>markRole(App.state.role));
@@ -5235,20 +5234,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-demand-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 14px 8px}
 .v3-demand-heading h3{font-size:17px;color:#233B22}
 .v3-demand-heading button{font:inherit;font-size:12px;color:#426328;background:none;border:0;cursor:pointer}
-.v3-demand-list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px 8px;scroll-padding-inline:14px}
-.v3-demand-list .v3-grp-card{flex:0 0 94%;scroll-snap-align:start;cursor:default}
-.v3-demand-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 14px 6px}
-.v3-demand-nav button{width:36px;height:36px;border:1px solid #DFE9CA;border-radius:50%;background:white;color:#365823;font-size:21px;cursor:pointer}
-.v3-demand-nav button:disabled{opacity:.4;cursor:default}
-.v3-demand-nav output{font-size:12px;color:#595D50}
-.v3-demand-list img{width:100%;height:100%;object-fit:cover;display:block}
-.v3-demand-title,.v3-demand-counts{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.v3-demand-title span{background:#EDF4E4;color:#365823;border-radius:12px;padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap}
-.v3-demand-counts{margin-top:10px;color:#595D50;font-size:12px;flex-wrap:wrap}
-.v3-demand-list progress{display:block;width:100%;height:8px;margin-top:8px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#E7EBDD}
-.v3-demand-list progress::-webkit-progress-bar{background:#E7EBDD}
-.v3-demand-list progress::-webkit-progress-value{background:#4F7C32}
-.v3-demand-list progress::-moz-progress-bar{background:#4F7C32}
 #s-coop-demand textarea{display:block;width:100%;margin:8px 0 12px;padding:10px;border:1px solid #DFE9CA;border-radius:8px;font:inherit;resize:vertical}
 #s-coop-demand .v3-box p{margin:6px 0 12px}
 .v3-coop-catalog button{display:block;text-align:left;width:100%;padding:9px 0;border-bottom:1px solid #EDF0E8;font-size:13px;color:#35551F}
@@ -5633,7 +5618,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="status-bar" data-time="9:41"></div>
   <div class="nav-bar" data-title="彩虹定制姜黄片"></div>
   <div class="scroll">
-    <img class="v3-market-promo-image" src="assets/market-turmeric.webp" alt="彩虹定制姜黄片商品图">
+    <img class="v3-market-promo-image" src="assets/product-main/turmeric.webp" width="800" height="800" alt="彩虹定制姜黄片商品主图">
     <div class="v3-box"><h4>彩虹定制姜黄片</h4><p>净含量 60g/瓶，每片 0.8g</p><p>价格待确认</p></div>
   </div>
 </section>
@@ -5766,53 +5751,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <h3 id="v3-demand-title">反向定制</h3>
         <button type="button" onclick="App.go('s-coop-demand')">提出新需求 ›</button>
       </div>
-      <div class="v3-demand-list" id="v3-demand-list" tabindex="0" aria-label="反向定制项目，可横滑切换">
-        <article class="v3-grp-card">
-          <div class="v3-grp-hero"><img src="assets/prod-oat.jpg" alt=""></div>
-          <div class="v3-grp-bd">
-            <div class="v3-demand-title"><h4 class="v3-grp-tt">小份装早餐燕麦</h4><span>征集中</span></div>
-            <div class="v3-demand-counts"><span>目标 <b>800 份</b></span><span>已认领 <b>320 份</b></span></div>
-            <progress value="320" max="800" aria-label="小份装早餐燕麦认领进度"></progress>
-          </div>
-        </article>
-        <article class="v3-grp-card">
-          <div class="v3-grp-hero"><img src="assets/prod-egg.jpg" alt=""></div>
-          <div class="v3-grp-bd">
-            <div class="v3-demand-title"><h4 class="v3-grp-tt">家庭装鸡蛋</h4><span>征集中</span></div>
-            <div class="v3-demand-counts"><span>目标 <b>1,200 份</b></span><span>已认领 <b>780 份</b></span></div>
-            <progress value="780" max="1200" aria-label="家庭装鸡蛋认领进度"></progress>
-          </div>
-        </article>
-        <article class="v3-grp-card">
-          <div class="v3-grp-hero"><img src="assets/prod-milk.jpg" alt=""></div>
-          <div class="v3-grp-bd">
-            <div class="v3-demand-title"><h4 class="v3-grp-tt">小包装纯牛奶</h4><span>待排产</span></div>
-            <div class="v3-demand-counts"><span>目标 <b>600 份</b></span><span>已认领 <b>600 份</b></span></div>
-            <progress value="600" max="600" aria-label="小包装纯牛奶认领进度"></progress>
-          </div>
-        </article>
-        <article class="v3-grp-card">
-          <div class="v3-grp-hero"><img src="assets/prod-spinach.jpg" alt=""></div>
-          <div class="v3-grp-bd">
-            <div class="v3-demand-title"><h4 class="v3-grp-tt">家庭装菠菜</h4><span>征集中</span></div>
-            <div class="v3-demand-counts"><span>目标 <b>500 份</b></span><span>已认领 <b>210 份</b></span></div>
-            <progress value="210" max="500" aria-label="家庭装菠菜认领进度"></progress>
-          </div>
-        </article>
-        <article class="v3-grp-card">
-          <div class="v3-grp-hero"><img src="assets/prod-breakfast.jpg" alt=""></div>
-          <div class="v3-grp-bd">
-            <div class="v3-demand-title"><h4 class="v3-grp-tt">独立装早餐组合</h4><span>征集中</span></div>
-            <div class="v3-demand-counts"><span>目标 <b>900 份</b></span><span>已认领 <b>560 份</b></span></div>
-            <progress value="560" max="900" aria-label="独立装早餐组合认领进度"></progress>
-          </div>
-        </article>
-      </div>
-      <div class="v3-demand-nav" aria-label="切换反向定制产品">
-        <button type="button" id="v3-demand-prev" aria-label="上一款" aria-controls="v3-demand-list" disabled>‹</button>
-        <output id="v3-demand-position" aria-live="polite">1 / 5</output>
-        <button type="button" id="v3-demand-next" aria-label="下一款" aria-controls="v3-demand-list">›</button>
-      </div>
+      <div class="v3-box">暂无开放认领的项目</div>
     </section>
     <h3 class="v3-coop-feed-title">彩虹说</h3>
   <div class="v3-xhs-tabs" id="v3-xhs-tabs">
@@ -6104,25 +6043,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     {id:'n-spinach-1',type:'origin',prodId:null,h:146,p:'spinach',tag:'视频 01:15',title:'霜打后的有机菠菜有多甜？基地现摘直发全记录',author:'彩虹寻源官',av:'assets/b-av-dad.png',likes:341,body:'经过早晚温差霜打的当季菠菜，茎叶脆甜不涩口。我们采用 308 项农残抽检合格后再采收，冷链直达，收到后沸水焯烫 30 秒去草酸，清炒就很好吃。'},
     {id:'n-oat-1',type:'eat',prodId:null,h:136,p:'oat',tag:'图文',title:'把白粥换成有机燕麦 2 周，午饭后不再犯困了',author:'社员陈先生',av:'assets/b-av-me.png',likes:264,body:'以前早餐喝白粥配油条，十点就饿、下午犯困。换成 0 蔗糖有机燕麦冲泡鲜奶，膳食纤维够足，血糖稳了很多。'},
     {id:'n-choc-1',type:'craft',prodId:null,h:148,p:'breakfast',tag:'图文',title:'6 轮盲测去掉代可可脂和香精：一块真正能给娃吃的黑巧吐司',author:'选品手记',av:'assets/b-av-mom.png',likes:388,body:'很多巧克力面包香得发腻是因为加了香精和代可可脂。我们直接用 70% 纯可可脂黑巧配四重乳品，微苦回甘、钙含量 287mg/100g，大人孩子都抢着吃。'},
-    {id:'n-milk-1',type:'origin',prodId:'p-milk',h:134,p:'milk',tag:'视频 01:08',title:'牧场直击：从挤奶到冷链灌装，配料表只有生牛乳',author:'彩虹寻源官',av:'assets/b-av-dad.png',likes:312,body:'低温巴氏杀菌保留了更多天然乳蛋白和清甜奶香，每批次都做兽残抽检，老人孩子每天一杯很省心。'},
+    {id:'n-milk-1',type:'origin',prodId:null,h:134,p:'milk',tag:'视频 01:08',title:'牧场直击：从挤奶到冷链灌装，配料表只有生牛乳',author:'彩虹寻源官',av:'assets/b-av-dad.png',likes:312,body:'低温巴氏杀菌保留了更多天然乳蛋白和清甜奶香，每批次都做兽残抽检，老人孩子每天一杯很省心。'},
     {id:'n-life-1',type:'origin',prodId:null,h:140,p:'snack',tag:'图文',title:'什么是消费者合作社？彩虹星球这十年的选品底线',author:'彩虹星球',av:'assets/logo-bird.png',likes:892,body:'这篇文章没有挂具体商品，单纯和大家聊聊：从 2015 年起，我们为什么坚持“吃得对，比吃得好更重要”，以及遇到指标波动时宁可停售退款的真实案例。'}
   ];
 
   /* ================= 全量商品库（已清理内部用语；带彩虹标准检测报告） ================= */
-  const marketDemoProducts=[
-    ['p-leafy-demo','鲜嫩菠菜','500 g / 袋',12.9,16.9,'spinach',['produce']],
-    ['p-veg-demo','时令蔬菜组合','约 1.5 kg / 份',32.9,39.9,'demo-produce',['produce']],
-    ['p-bread-demo','全麦早餐面包','450 g / 袋',24.9,29.9,'demo-bakery',['bakery','breakfast']],
-    ['p-nut-demo','每日混合坚果','25 g × 7 袋',32.9,39.9,'demo-drinks',['drinks']],
-    ['p-drink-demo','坚果植物饮','250 mL × 6 瓶',29.9,35.9,'demo-drinks',['drinks','breakfast']],
-    ['p-wash-demo','日常洁面乳','120 mL / 瓶',39,49,'demo-beauty',['beauty']],
-    ['p-cream-demo','日常保湿霜','50 g / 罐',49,59,'demo-beauty',['beauty']],
-    ['p-cup-demo','原色陶瓷杯','320 mL / 只',29,39,'demo-lifestyle',['lifestyle']]
-  ].map(([id,name,sku,mp,np,p,categories])=>({
-    id,name,sku,mp,np,p,categories,mode:'spot',tagL:'精选',tagR:'',prototype:true,sub:'',reports:[],
-    detail:'商品规格、价格及图片用于页面演示，正式货品信息待提供。',
-    askQ:'这款商品有哪些规格？',askA:'<p>当前仅展示商品规格，正式资料待提供。</p>'
-  }));
   const pantryDetailCounts={'millet':12, 'grain-set':15, 'flour':8, 'soy-sauce':15, 'vinegar':6, 'perilla-oil':6, 'sunflower-oil':6, 'olive-oil':14};
   const pantryProducts=[
     {"id":"p-millet","name":"彩虹星球合作社有机小米","sku":"500g × 5 袋","mp":42.0,"np":44.5,"p":"millet","categories":["pantry","breakfast"]},
@@ -6140,10 +6065,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   }));
   const CATALOG=[
     ...pantryProducts,
-    ...marketDemoProducts,
     {id:'p-shrimp',mode:'spot',cat:'protein',categories:['protein'],name:'彩虹有机熟冻盐田虾（20头）',sku:'300g × 4 盒',mp:139,np:159.9,p:'shrimp',tagL:'自营',tagR:'彩虹星球',sub:'熟冻盐田虾 · 300g × 4 盒',reports:[],detail:'本规格为 300g × 4 盒。',askQ:'这款盐田虾是什么规格？',askA:'<p>这款熟冻盐田虾为 300g × 4 盒。</p>'},
     {id:'p-toast',mode:'spot',cat:'breakfast',categories:['breakfast','bakery'],name:'彩虹星球合作社高钙奶酪吐司',sku:'60g/袋 × 10 片',mp:43,np:49.9,p:'breakfast',tagL:'自营',tagR:'彩虹星球',sub:'原味高钙奶酪吐司 · 10 片装',reports:[],detail:'原味高钙奶酪吐司，每片独立包装。',askQ:'这款吐司是什么规格？',askA:'<p>每袋 60g，共 10 片。</p>'},
-    {id:'p-scale',mode:'spot',cat:'hardware',name:'AI 健康教练 + 八电极智能体脂秤',sku:'体脂秤 + 1 年 AI 健康教练',mp:299,np:399,p:'scale',tagL:'自营',tagR:'彩虹星球',sub:'蓝牙直连小程序 · 28 项体成分精准测量',
+    {id:'p-scale',mode:'spot',cat:'hardware',name:'AI 健康教练 + 八电极智能体脂秤',sku:'体脂秤 + 1 年 AI 健康教练',mp:399,np:399,p:'scale',tagL:'自营',tagR:'彩虹星球',sub:'蓝牙直连小程序 · 28 项体成分精准测量',
       reports:[{no:'第 4 次',date:'2026.11.20',res:'通过国家计量器具精度复核'},{no:'第 3 次',date:'2026.10.15',res:'八电极电极片安全与稳定性合格'}],
       detail:'采用八电极手脚双回路测量技术，精准区分肌肉、脂肪与内脏脂肪等级。每次上秤自动同步至小程序健康档案，小彩虹根据你的变化趋势每天给出饮食建议。',
       askQ:'这台八电极体脂秤和普通体重秤有什么区别？适合全家一起用吗？',askA:'<p><b>主要区别：</b>普通秤只能估算下肢脂肪，八电极通过手脚双回路测量全身肌肉与内脏脂肪，能看清减下去的是脂肪还是肌肉。</p><p><b>全家共用：</b>支持添加本人、父母与孩子多成员档案，各自数据分开记录。</p>'},
@@ -6152,41 +6076,6 @@ document.addEventListener('DOMContentLoaded',()=>{
       detail:'采用海拔 800 米太行山全自动化智能环控无抗笼养，喂食经转基因位点检测的有机玉米与有机豆饼口粮，搭配 3 次净化深井水。收蛋后经晾置及 15 道清洁、覆油、UV 杀菌、AI 光检与超声波裂纹筛查工序，48 小时内顺丰发出。',
       askQ:'减脂期每天吃几个十零鸡蛋合适？蛋黄要扔掉吗？',askA:'<p><b>食用建议：</b>结合你的减脂目标，早餐吃 <b>1–2 个水煮蛋</b>非常合适，优质蛋白充足且饱腹感强。</p><p><b>关于蛋黄：</b>建议连蛋黄一起吃，保留卵磷脂和维生素，普通健康人群每天 1–2 个无需担心。</p>'},
     {id:'p-oat',mode:'spot',cat:'fat',name:'彩虹星球合作社奇亚籽黑豆燕麦片',sku:'300g × 2 盒 · 每盒 30g × 10 袋',mp:65,np:74.9,p:'oat',tagL:'自营',tagR:'彩虹星球',sub:'奇亚籽黑豆燕麦片 · 独立分装',reports:[],detail:'每盒 10 袋，每袋 30g，两盒装。',askQ:'这款燕麦片是什么规格？',askA:'<p>每盒 300g，共 2 盒，每盒有 10 个独立小袋。</p>'},
-    {id:'p-milk',mode:'spot',cat:'kids',name:'牧场直供 低温鲜牛奶',sku:'250ml × 10 盒 · 冷链直达',mp:45.0,np:52.0,p:'milk',tagL:'自营',tagR:'彩虹星球',sub:'3.6g 优质乳蛋白 · 配料只有生牛乳',
-      reports:[{no:'第 9 次',date:'2026.11.25',res:'兽药残留与三聚氰胺未检出'},{no:'第 8 次',date:'2026.11.01',res:'乳蛋白含量 3.6g/100ml 抽检合格'}],
-      detail:'配料表只有 100% 生牛乳，低温巴氏杀菌保留更多活性营养与清甜奶香。冷链直达，适合老人和孩子日常补钙。',
-      askQ:'孩子和老人喝低温鲜奶，和常温奶有什么区别？',askA:'<p><b>主要区别：</b>低温杀菌温度更温和，保留了更多天然活性蛋白和清甜口感。若本人乳糖不耐受，建议改喝无糖豆浆或酸奶。</p>'},
-    {id:'p-dayu',mode:'spot',cat:'kitchen',name:'大宇 低糖蒸汽电饭煲',sku:'3L 家用款 · 304 不锈钢内胆',mp:299,np:399,p:'snack',tagL:'精选',tagR:'大宇',sub:'控糖家庭好帮手 · 杂粮糙米一键软糯',
-      reports:[{no:'第 2 次',date:'2026.11.12',res:'食品接触级 304 不锈钢材质检测合格'}],
-      detail:'食品级 304 不锈钢沥糖釜内胆，自带杂粮饭、糙米饭、低糖饭多档模式，让粗粮吃起来更软糯，更容易坚持健康主食习惯。',
-      askQ:'控糖家庭有必要买低糖电饭煲吗？',askA:'<p><b>客观说明：</b>电饭煲的米汤分离只能辅助减少部分淀粉，核心还是搭配杂粮并控制每餐一拳主食。它的杂粮模式能让糙米藜麦口感更好，帮你坚持下来。</p>'},
-    {id:'p-hui',mode:'spot',cat:'elder',name:'汇柒鲜 草原羔羊清炖原汤包',sku:'3 盒装 · 0 味精 0 防腐剂',mp:106,np:135,p:'meal',tagL:'精选',tagR:'汇柒鲜',sub:'配料干净 · 加热 8 分钟全家喝暖汤',
-      reports:[{no:'第 3 次',date:'2026.11.19',res:'未检出防腐剂与人工增味剂'}],
-      detail:'内蒙古草饲羔羊肉清炖原汤，配料表只有羊肉、饮用水、生姜、大葱与食用盐，回家加热 8 分钟就能喝上热乎原汤。',
-      askQ:'晚上回家晚，喝这款羊肉汤会不会热量超标？',askA:'<p><b>晚餐建议：</b>这款配料很干净、蛋白质充足。减脂期建议<b>撇掉表面浮油，配半盘焯水绿叶菜</b>一起吃，暖身又不怕热量超标。</p>'},
-    {id:'p-hall-oat',mode:'hall',hallOnly:true,hallType:'self',cat:'fat',name:'有机即食燕麦片 · 社员尝鲜装',sku:'300g 体验袋 · 0 添加蔗糖',mp:18.0,np:22.0,pts:180,ptCash:0,directPrice:18.0,p:'oat',tagL:'自营',tagR:'彩虹星球',sub:'社员积分全额兑 · 也支持直接支付体验',
-      reports:[{no:'第 8 次',date:'2026.11.18',res:'通过 308 项农残检测（未检出）'}],
-      detail:'社员专属的小规格尝鲜装。可用 180 购物积分全额兑换，也支持直接微信支付购买。',
-      askQ:'这款燕麦尝鲜装和主站正装品质一样吗？',askA:'<p><b>同源同标：</b>完全采用同一批次有机燕麦与 308 项农残检测标准，小包装适合先尝鲜或出差随身带。</p>'},
-    {id:'p-hall-egg',mode:'hall',hallOnly:true,hallType:'self',cat:'breakfast',name:'十零鸡蛋 · 10 枚社员体验装',sku:'10 枚/盒 · 顺丰速递',mp:26.9,np:29.9,pts:100,ptCash:16.9,directPrice:26.9,p:'egg',tagL:'自营',tagR:'彩虹星球',sub:'100 积分抵扣 10 元 · 小家庭新鲜吃不囤货',
-      reports:[{no:'第 12 次',date:'2026.11.27',res:'未检出产蛋期禁用抗生素与激素'}],
-      detail:'太行山无抗合作基地同款十零鸡蛋，10 枚小盒装适合单身或小家庭周度鲜吃。社员可用 100 积分 + ¥16.9 兑换，也可直接支付 ¥26.9 购买。',
-      askQ:'10 枚装和 30 枚装怎么选更划算？',askA:'<p><b>选购建议：</b>家里 1–2 人或想用积分轻体验，选好物馆 10 枚装更灵活；全家日常复购建议去主站「彩虹严选」买 30 枚装。</p>'},
-    {id:'p-hall-oil',mode:'hall',hallOnly:true,hallType:'trial',cat:'kitchen',name:'低温冷榨山野山茶油试吃装',sku:'250ml 玻璃瓶 · 物理头道初榨',mp:41.9,np:59.0,pts:120,ptCash:29.9,directPrice:41.9,p:'spinach',tagL:'初选',tagR:'青溪山房',sub:'外部初选测款品 · 单不饱和脂肪酸 ≥80%',
-      trial:{tested:92,target:100,rate:95,voted:null},
-      reports:[{no:'初检 1 次',date:'2026.11.28',res:'苯并芘与黄曲霉毒素未检出，酸价合格'}],
-      detail:'精选高山野生油茶籽低温物理压榨，烟点高少油烟，适合凉拌与家常清炒。本品当前处于「社员好物馆」初选测款阶段，待社员实测好评达标后方可晋级主站「彩虹严选」。',
-      askQ:'这款外部初选山茶油适合减脂期炒菜吗？',askA:'<p><b>营养特点：</b>山茶油富含单不饱和脂肪酸且耐热性好，减脂期每天控制烹调油 20–25g 左右，搭配清炒绿叶菜很合适。</p><p><b>共测提示：</b>吃过记得在详情页投票，你的反馈将决定它能否进入主站精选。</p>'},
-    {id:'p-hall-noodle',mode:'hall',hallOnly:true,hallType:'trial',cat:'fat',name:'0 添加有机苦荞全麦挂面',sku:'400g × 2 袋 · 无精白粉无食用盐',mp:23.9,np:32.0,pts:80,ptCash:15.9,directPrice:23.9,p:'meal',tagL:'初选',tagR:'禾丰源',sub:'外部初选测款品 · 控糖期替代精面条',
-      trial:{tested:64,target:100,rate:91,voted:null},
-      reports:[{no:'初检 1 次',date:'2026.11.25',res:'重金属与 308 项农残抽检合格'}],
-      detail:'配料表只有有机全麦粉、有机苦荞粉和饮用水，不额外加盐与增筋剂，久煮不易糊汤。作为外部初选品先供社员积分兑换或直购实测，达标后择优进主站。',
-      askQ:'控糖期中午吃这款苦荞挂面，一次吃多少合适？',askA:'<p><b>分量建议：</b>干面 50–70g 即可，煮面时搭配 1 个鸡蛋和一把焯水菠菜，餐后血糖波动比普通白挂面平稳得多。</p>'},
-    {id:'p-hall-yogurt',mode:'hall',hallOnly:true,hallType:'trial',cat:'kids',name:'草原无糖益生菌冻干酸奶块',sku:'60g × 2 袋 · 配料仅生牛乳与菌种',mp:34.9,np:45.0,pts:150,ptCash:19.9,directPrice:34.9,p:'milk',tagL:'初选',tagR:'牧云集',sub:'外部初选测款品 · 0 蔗糖 0 香精孩子解馋',
-      trial:{tested:48,target:100,rate:88,voted:null},
-      reports:[{no:'初检 1 次',date:'2026.11.29',res:'未检出防腐剂与人工甜味剂，菌落指标合格'}],
-      detail:'牧场生牛乳发酵后低温冻干，不加白砂糖、麦芽糊精与香精，入口即化带自然奶香。本品正在社员好物馆进行首批社员实测，欢迎兑换或直购后留下真实评价。',
-      askQ:'家里 4 岁宝宝能吃这款冻干酸奶块吗？',askA:'<p><b>配料评估：</b>配料干净无精制糖与添加剂，适合作为孩子偶尔解馋的小零食；注意乳蛋白过敏宝宝不宜食用。</p>'}
   ];
 
   const PLANS={
@@ -6199,27 +6088,27 @@ document.addEventListener('DOMContentLoaded',()=>{
       meals:[['早餐','即食有机燕麦 40g + 温鲜奶 + 水煮蛋 1 个，告别白粥油条'],['午餐','严格按「蔬菜 → 蛋白 → 粗粮主食」顺序进餐，细嚼慢咽'],['晚餐','焯水深色绿叶菜 + 清蒸蛋/豆腐，不喝含糖饮品与高糖水果']],
       stages:[['第 3 天','午后犯困与嗜睡感明显缓解'],['第 7 天','对甜食与精制碳水的渴望下降'],['第 14 天','全天精力曲线更稳，皮肤出油炎症减少']],
       steps:[['吃','先吃半盘深色绿叶菜，再吃一掌心优质蛋白，最后吃一拳粗粮主食。'],['换','减少白米饭、白粥与含反式脂肪糕点，换成有机燕麦与清洁吐司。'],['测','每餐随手拍给小彩虹，自动给出抗炎控糖评分与改进提醒。']],
-      items:['p-oat','p-dayu']},
+      items:['p-oat','p-grain-set']},
     'plan-breakfast':{cat:'family',rec:true,p:'breakfast',tag:'5 分钟快手',days:7,curDay:1,title:'全家清洁早餐组合方案',short:'高钙奶酪吐司 + 十零鸡蛋，告别外卖油腻',foot:'7 天打卡 · 5分钟出餐',desc:'专为没时间做早饭的上班族和宝妈准备，配料干净，5 分钟端上桌。',
       meals:[['主食','高钙奶酪清洁吐司 2 片（0 反式脂肪、无防腐剂，轻烤更香）'],['蛋白','十零鸡蛋 1–2 个，水煮 8 分钟蛋白紧实 Q 弹，连蛋黄一起吃'],['饮品','牧场低温鲜牛奶 250ml，补足全家钙质与优质乳蛋白']],
       stages:[['第 1 天','5 分钟端上桌，不再手忙脚乱买路边摊'],['第 3 天','孩子与大人上午都顶饱，不急着找零食'],['第 7 天','彻底告别起酥油、防腐剂早餐习惯']],
       steps:[['主','高钙奶酪清洁吐司 2 片（0 反式脂肪、无防腐剂）。'],['蛋','彩虹星球合作社十零鸡蛋 1–2 个，水煮 8 分钟蛋白紧实 Q 弹。'],['奶','低温鲜牛奶 1 盒（250ml），补足全天钙与蛋白。']],
-      items:['p-egg','p-milk']},
+      items:['p-egg','p-millet']},
     'plan-sleep':{cat:'sleep',rec:true,p:'milk',tag:'深睡恢复',days:14,curDay:1,title:'改善深睡与精力恢复方案',short:'手环睡眠记录 + 晚间轻食与舒缓作息打卡',foot:'14 天周期 · 吃动睡',desc:'针对深睡偏少与夜间易醒，从晚餐轻食与睡前作息节律入手调整。',
       meals:[['午后','下午 2 点后停止摄入咖啡与浓茶，改喝温水或无咖啡因花草茶'],['晚餐','选择易消化的温热清炖原汤 + 焯水有机菠菜，七分饱不积食'],['睡前','若饥饿可喝半杯温鲜奶，睡前 1 小时远离强蓝光屏幕']],
       stages:[['第 4 天','入睡等待时间缩短，夜间胃部更轻松'],['第 7 天','手环深睡占比开始提升，夜醒减少'],['第 14 天','晨起精力恢复感增强，白天不易疲惫']],
       steps:[['吃','晚餐选易消化的温热清汤与绿叶菜，下午 2 点后少喝咖啡浓茶。'],['动','傍晚散步或拉伸 20 分钟，睡前 1 小时放下手机。'],['测','同步手环睡眠日报，连续 7 天看深睡时长变化。']],
-      items:['p-hui','p-milk']},
+      items:['p-shrimp','p-millet']},
     'plan-kids':{cat:'family',rec:false,p:'egg',tag:'儿童成长',days:21,curDay:1,title:'宝妈儿童零添加餐桌方案',short:'告别代可可脂与防腐剂，补足钙与优质蛋白',foot:'21 天成长 · 零添加',desc:'围绕 3–12 岁成长期儿童的日常早餐与加餐，严选干净配料与当季鲜食。',
       meals:[['早餐','低温鲜奶 1 盒 + 水煮十零鸡蛋 1 个 + 清洁奶酪吐司 1–2 片'],['加餐','用纯可可脂黑巧高钙吐司或新鲜水果替代市售高糖零食'],['晚餐','清淡少盐家常菜 + 深色蔬菜，保证每日优质蛋白摄入']],
       stages:[['第 7 天','孩子逐步适应清淡天然原味，减少重口味零食'],['第 14 天','早餐蛋白与钙摄入达标率稳定提升'],['第 21 天','全家养成先看配料表再买零食的好习惯']],
       steps:[['早','低温鲜牛奶配十零鸡蛋与清洁吐司，打好每天蛋白基础。'],['加','用纯可可脂黑巧高钙吐司替代市售高糖零食。'],['记','给孩子建立独立家庭健康档案，追踪身高体重变化。']],
-      items:['p-milk','p-egg']},
+      items:['p-millet','p-egg']},
     'plan-elder':{cat:'sleep',rec:false,p:'spinach',tag:'老人养护',days:21,curDay:1,title:'中老年控糖轻盐养护方案',short:'粗细搭配、暖胃好消化，陪爸妈吃得舒心',foot:'21 天养护 · 适合父母',desc:'针对中老年血糖波动与消化偏弱，优先选择易消化蛋白与低升糖主食。',
       meals:[['早餐','温热燕麦糊或杂粮软粥 + 水煮蛋 1 个，避免单一白粥咸菜'],['午餐','低糖电饭煲杂粮软饭 + 清淡绿叶菜 + 易消化优质蛋白'],['晚餐','一碗配料干净的清炖羔羊原汤配焯水菠菜，暖胃不给血糖添负担']],
       stages:[['第 7 天','餐后腹胀与犯困减轻，消化更舒畅'],['第 14 天','每日饮食盐油与升糖主食比例更均衡'],['第 21 天','子女远程查看父母体重档案，养护可追踪']],
       steps:[['主','用低糖电饭煲煮杂粮软饭，既稳血糖又不伤胃。'],['汤','晚间喝一碗配料干净的清炖原汤配焯水绿叶菜。'],['测','帮父母建档并同步称重记录，子女随时远程查看。']],
-      items:['p-dayu','p-hui']}
+      items:['p-shrimp','p-grain-set']}
   };
 
   App.points = App.points ?? 650;
@@ -6263,32 +6152,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   /* ---------- 首页正在开团 ---------- */
   let grpTab='hot';
-  const demandList=$('v3-demand-list');
-  const demandCards=Array.from(demandList.children);
-  const demandPrev=$('v3-demand-prev');
-  const demandNext=$('v3-demand-next');
-  function demandCardLeft(card){
-    return card.offsetLeft-demandCards[0].offsetLeft;
-  }
-  function currentDemandCard(){
-    if(demandList.scrollLeft>=demandList.scrollWidth-demandList.clientWidth-1 && demandList.scrollLeft>0) return demandCards.length-1;
-    return demandCards.reduce((nearest,card,index)=>{
-      return Math.abs(demandCardLeft(card)-demandList.scrollLeft)<Math.abs(demandCardLeft(demandCards[nearest])-demandList.scrollLeft)?index:nearest;
-    },0);
-  }
-  function switchDemandCard(step){
-    const card=demandCards[currentDemandCard()+step];
-    if(card) demandList.scrollTo({left:demandCardLeft(card),behavior:'smooth'});
-  }
-  demandPrev.onclick=()=>switchDemandCard(-1);
-  demandNext.onclick=()=>switchDemandCard(1);
-  demandList.addEventListener('scroll',()=>{
-    const index=currentDemandCard();
-    demandPrev.disabled=index===0;
-    demandNext.disabled=index===demandCards.length-1;
-    $('v3-demand-position').value=(index+1)+' / '+demandCards.length;
-  },{passive:true});
-
   const groupReminders=new Set();
   function renderGroupCards(container, groups, stage="hot"){
     container.innerHTML=groups.map(g=>{
@@ -6317,9 +6180,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   function renderHomeGroup(){
     const container=$('v3-home-group');
     const samples={
-      hot:[['p-shrimp','今日主推'],['p-millet','今日主推'],['p-grain-set','今日主推'],['p-sunflower-oil','今日主推'],['p-olive-oil','今日主推'],['p-camellia-oil','今日主推']],
-      ending:[['p-flour','本期仅剩 04:30:00'],['p-soy-sauce','本期仅剩 08:00:00']],
-      soon:[['p-vinegar','后日 10:00 开启'],['p-perilla-oil','后日 20:00 开启']]
+      hot:[['p-shrimp','今日主推'],['p-millet','今日主推'],['p-grain-set','今日主推'],['p-sunflower-oil','今日主推']],
+      ending:[['p-vinegar','本期仅剩 04:30:00'],['p-perilla-oil','本期仅剩 08:00:00']],
+      soon:[['p-olive-oil','后日 10:00 开启'],['p-camellia-oil','后日 20:00 开启']]
     };
     const groups=samples[grpTab].map(([pid,timer])=>({pid,timer}));
     renderGroupCards(container,groups,grpTab);
@@ -6425,10 +6288,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   const CATS=[['all','全部商品'],['breakfast','营养早餐'],['produce','水果蔬菜'],['protein','优质蛋白'],['pantry','米面粮油'],['bakery','面点烘焙'],['drinks','坚果饮品'],['beauty','纯净美妆'],['lifestyle','生活好物']];
   const marketCategoriesByProduct={
     'p-egg':['breakfast','protein'],
-    'p-milk':['breakfast','protein','drinks'],
+
     'p-oat':['breakfast','pantry'],
-    'p-hui':['protein'],
-    'p-dayu':['lifestyle'],
+
+
     'p-scale':['lifestyle']
   };
   const marketShortcuts=$('v3-market-shortcuts');
@@ -6454,7 +6317,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const grid=$(browsing?'v3-mk-grid':'v3-category-grid');
     const list=CATALOG.filter(x=>{
       if(x.hallOnly||x.mode!=='spot') return false;
-      if(browsing) return !['p-scale','p-dayu'].includes(x.id);
+      if(browsing) return x.id!=='p-scale';
       if(mkCat!=='all' && !(x.categories||marketCategoriesByProduct[x.id])?.includes(mkCat)) return false;
       return !mkQ||[x.name,x.sku,x.sub,x.tagR].join(' ').toLowerCase().includes(mkQ.toLowerCase());
     });
@@ -6515,7 +6378,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
         ${trialHtml}
       </div>`;
-    }).join('');
+    }).join('')||'<div class="v3-box">暂无可兑换商品</div>';
     fillP($('v3-hall-list'));
   }
   $('v3-hall-tabs').onclick=e=>{
@@ -6834,7 +6697,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   /* ---------- 商品详情页（严格顺序：主图 → 彩虹标准 → [外部初选测款看板] → 彩虹说[按挂车条件] → 详情与问AI） ---------- */
   function renderProduct(){
-    const p=CATALOG.find(x=>x.id===(App.state.curProductId||'p-egg'))||CATALOG[0];
+    const p=CATALOG.find(x=>x.id===(App.state.curProductId||'p-egg'));
+    if(!p){App.toast('该商品暂未上架');App.tab('s-market');return;}
     const mem=App.isMember();
     if(p.hallOnly && !mem){
       App.toast('该商品仅对社员展示');
@@ -7288,7 +7152,7 @@ const App={
     if(after){after();return}
     if(desc && desc.includes('蛋')) this.openProduct('p-egg');
     else if(desc && desc.includes('燕麦')) this.openProduct('p-oat');
-    else if(desc && desc.includes('奶')) this.openProduct('p-milk');
+    else if(desc && desc.includes('吐司')) this.openProduct('p-toast');
     else if(desc && desc.includes('售后')) this.toast('已进入原生订单售后申请页');
     else this.tab('s-market');
   },
