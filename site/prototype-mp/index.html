@@ -6129,6 +6129,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     {"id":"p-rainbow-peanuts","name":"彩虹星球合作社有机七彩花生","sku":"400g/袋","mp":37.0,"np":39.0,"p":"rainbow-peanuts","categories":["drinks"],"priceNote":"","mainCount":6,"detailCount":8},
     {"id":"p-organic-potato","name":"彩虹星球合作社有机土豆","sku":"2.5kg/份","mp":51.0,"np":59.0,"p":"organic-potato","categories":["produce"],"priceNote":"参考价","mainCount":7,"detailCount":12},
     {"id":"p-hebei-tomato","name":"彩虹星球合作社有机西红柿（河北）","sku":"2.5kg/份","mp":82.0,"np":88.0,"p":"hebei-tomato","categories":["produce"],"priceNote":"参考价","mainCount":6,"detailCount":11},
+    {"id":"p-air-dried-jujube","name":"彩虹星球合作社有机吊干枣（C款）","sku":"500g × 2 袋","mp":62.0,"np":70.0,"p":"air-dried-jujube","categories":["drinks"],"priceNote":"","mainCount":9,"detailCount":7},
+    {"id":"p-organic-dragon-fruit","name":"彩虹星球合作社有机火龙果","sku":"2.5kg/箱","mp":77.0,"np":88.0,"p":"organic-dragon-fruit","categories":["produce"],"priceNote":"参考价","mainCount":6,"detailCount":6},
+    {"id":"p-eco-plum","name":"彩虹星球合作社生态李子","sku":"1.5kg/箱","mp":62.0,"np":69.0,"p":"eco-plum","categories":["produce"],"priceNote":"参考价","mainCount":7,"detailCount":13},
+    {"id":"p-eco-banana","name":"彩虹星球合作社生态芭蕉","sku":"2.4kg/份","mp":60.0,"np":68.0,"p":"eco-banana","categories":["produce"],"priceNote":"参考价","mainCount":6,"detailCount":6},
   ].map(product=>({
     ...product,mode:'spot',tagL:'自营',tagR:'彩虹星球',sub:'',reports:[],
     detail:'规格：'+product.sku,askQ:'这款商品是什么规格？',askA:'<p>'+product.sku+'</p>'
@@ -7350,6 +7354,10 @@ const App={
 
 /* 商品实景图 */
 const PIMG={
+  'air-dried-jujube':'<img src="assets/product-main/air-dried-jujube.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'organic-dragon-fruit':'<img src="assets/product-main/organic-dragon-fruit.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'eco-plum':'<img src="assets/product-main/eco-plum.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'eco-banana':'<img src="assets/product-main/eco-banana.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   'rainbow-peanuts':'<img src="assets/product-main/rainbow-peanuts.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   'organic-potato':'<img src="assets/product-main/organic-potato.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   'hebei-tomato':'<img src="assets/product-main/hebei-tomato.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
