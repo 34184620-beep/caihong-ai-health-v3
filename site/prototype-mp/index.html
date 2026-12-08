@@ -5295,7 +5295,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-share-points button{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;color:inherit}
 .v3-share-points svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
 .v3-share-points .eye-slash{display:none}
-.v3-share-points button[aria-pressed=false] .eye-slash{display:block}
+.v3-share-points button[aria-expanded=false] .eye-slash{display:block}
+.v3-share-details{display:inline-flex;align-items:center;gap:5px}
+.v3-share-details[hidden]{display:none}
 .v3-share-points .share-rule svg{width:16px;height:16px}
 .v3-pd-store{display:flex;align-items:center;gap:11px;margin:10px 0;padding:12px 16px;background:#fff}
 .v3-pd-store img,.v3-pd-store .store-mark{width:42px;height:42px;border-radius:8px;background:#EDF3E4}
@@ -6849,9 +6851,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     const estimatedPoints=Math.max(0,Math.round((p.np-p.mp)*100)/100);
     const sharePointsMarkup=mem&&!isHall?`
       <div class="v3-share-points">
-        <span>分享预计得 <span id="v3-share-amount">••</span> 积分</span>
-        <button id="v3-share-toggle" aria-label="显示预计积分" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="M3 3l18 18"/></svg></button>
-        <button id="v3-share-rule" class="share-rule" aria-label="查看分享积分规则"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3h.01" stroke-linecap="round"/></svg></button>
+        <button id="v3-share-toggle" type="button" aria-label="显示分享预计积分" aria-expanded="false" aria-controls="v3-share-details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="M3 3l18 18"/></svg></button>
+        <div class="v3-share-details" id="v3-share-details" hidden>
+          <span>分享预计得 ${estimatedPoints} 积分</span>
+          <button id="v3-share-rule" class="share-rule" aria-label="查看分享积分规则"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3h.01" stroke-linecap="round"/></svg></button>
+        </div>
       </div>`:'';
 
     const trialBlock=(isHall && p.trial)?`
@@ -6957,10 +6961,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     const shareToggle=$('v3-share-toggle');
     if(shareToggle){
       shareToggle.onclick=()=>{
-        const show=shareToggle.getAttribute('aria-pressed')!=='true';
-        shareToggle.setAttribute('aria-pressed',String(show));
-        shareToggle.setAttribute('aria-label',show?'隐藏预计积分':'显示预计积分');
-        $('v3-share-amount').textContent=show?estimatedPoints:'••';
+        const details=$('v3-share-details');
+        const show=details.hidden;
+        details.hidden=!show;
+        shareToggle.setAttribute('aria-expanded',String(show));
+        shareToggle.setAttribute('aria-label',show?'隐藏分享预计积分':'显示分享预计积分');
       };
       $('v3-share-rule').onclick=()=>App.confirm('<b>分享积分规则</b>非社员通过你的分享链接购买，成交价高于社员价，每 1 元差价奖励你 1 积分。社员自购或无差价，不奖励。',null,'我知道了','');
     }
