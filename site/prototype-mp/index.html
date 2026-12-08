@@ -6121,7 +6121,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     {"id":"p-raw-shrimp","name":"彩虹有机盐田生虾","sku":"300g/盒","mp":49,"np":59,"p":"raw-shrimp","categories":["protein"],"priceNote":"演示价","mainCount":7,"detailCount":16},
     {"id":"p-turmeric","name":"彩虹定制姜黄片","sku":"60g/瓶 · 0.8g/片","mp":119,"np":139,"p":"turmeric","categories":[],"priceNote":"演示价","mainCount":6,"detailCount":14},
     {"id":"p-krill-oil","name":"彩虹定制南极磷虾油凝胶糖果","sku":"42g（60粒）/盒","mp":201,"np":229,"p":"krill-oil","categories":[],"priceNote":"参考价","mainCount":6,"detailCount":13},
-    {"id":"p-scale","name":"彩虹星球合作社八电极 AI 体脂秤","sku":"1 台 · 含 1 年 AI 健康教练","mp":399,"np":399,"p":"scale","categories":["lifestyle"],"priceNote":"","mainCount":7,"detailCount":10}
+    {"id":"p-scale","name":"彩虹星球合作社八电极 AI 体脂秤","sku":"1 台 · 含 1 年 AI 健康教练","mp":399,"np":399,"p":"scale","categories":["lifestyle"],"priceNote":"","mainCount":7,"detailCount":10},
+    {"id":"p-face-cleanser","name":"彩虹星球合作社氨基酸净润洁面乳","sku":"100g/支","mp":103.0,"np":119.0,"p":"face-cleanser","categories":["beauty"],"priceNote":"参考价","mainCount":7,"detailCount":14},
+    {"id":"p-gloss-shampoo","name":"彩虹星球合作社臻护莹润洗发露","sku":"360g/瓶","mp":78.0,"np":89.0,"p":"gloss-shampoo","categories":["beauty"],"priceNote":"参考价","mainCount":7,"detailCount":6},
+    {"id":"p-body-wash","name":"彩虹星球合作社氨基酸净柔沐浴乳","sku":"360g/瓶","mp":69.0,"np":79.0,"p":"body-wash","categories":["beauty"],"priceNote":"参考价","mainCount":6,"detailCount":12},
+    {"id":"p-rose-mist","name":"彩虹星球合作社云雾玫瑰纯露喷雾","sku":"100mL/瓶","mp":61.0,"np":69.9,"p":"rose-mist","categories":["beauty"],"priceNote":"参考价","mainCount":5,"detailCount":9},
+    {"id":"p-kids-shampoo-mousse","name":"彩虹星球合作社儿童舒柔云朵洁发慕斯","sku":"320g/瓶","mp":87.0,"np":99.0,"p":"kids-shampoo-mousse","categories":["beauty"],"priceNote":"参考价","mainCount":7,"detailCount":7},
   ].map(product=>({
     ...product,mode:'spot',tagL:'自营',tagR:'彩虹星球',sub:'',reports:[],
     detail:'规格：'+product.sku,askQ:'这款商品是什么规格？',askA:'<p>'+product.sku+'</p>'
@@ -7336,6 +7341,11 @@ const App={
 
 /* 商品实景图 */
 const PIMG={
+  'face-cleanser':'<img src="assets/product-main/face-cleanser.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'gloss-shampoo':'<img src="assets/product-main/gloss-shampoo.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'body-wash':'<img src="assets/product-main/body-wash.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'rose-mist':'<img src="assets/product-main/rose-mist.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'kids-shampoo-mousse':'<img src="assets/product-main/kids-shampoo-mousse.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   'astragalus':'<img src="assets/product-main/astragalus.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   'raw-shrimp':'<img src="assets/product-main/raw-shrimp.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   'turmeric':'<img src="assets/product-main/turmeric.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
