@@ -965,17 +965,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   const ICO_SEND='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
   function bindInputBar(sec){
     const bar=sec.querySelector('.grpA-bar'); if(!bar) return;
-    /* V3 输入框上方常驻 3 个高频技能胶囊 */
+    /* V3 输入框上方常驻快捷入口 */
     const caps=document.createElement('div');
     caps.style.cssText='display:flex;gap:8px;padding:0 16px 8px;flex:none;overflow-x:auto;scrollbar-width:none';
-    caps.innerHTML=`<button class="grpA-entry" style="margin:0;flex:none" data-cap="diet">📷 拍餐识热量</button>
+    caps.innerHTML=`<button class="grpA-entry" style="margin:0;flex:none" data-cap="health">我的健康档案</button>
+      <button class="grpA-entry" style="margin:0;flex:none" data-cap="diet">📷 拍餐识热量</button>
       <button class="grpA-entry" style="margin:0;flex:none" data-cap="ing">🔍 拍配料查添加</button>
       <button class="grpA-entry" style="margin:0;flex:none" data-cap="rep">📄 AI 读报告</button>
       <button class="grpA-entry" style="margin:0;flex:none" data-cap="task">✅ 健康任务</button>`;
     caps.addEventListener('click',e=>{
       const b=e.target.closest('[data-cap]'); if(!b) return;
       const c=b.dataset.cap;
-      if(c==='diet') App.authSheet('album',()=>{App.mpToast('识别餐食中','loading',800);setTimeout(()=>swap('s-chat-diet'),800)});
+      if(c==='health') App.go('s-health');
+      else if(c==='diet') App.authSheet('album',()=>{App.mpToast('识别餐食中','loading',800);setTimeout(()=>swap('s-chat-diet'),800)});
       else if(c==='ing') App.authSheet('album',()=>{App.mpToast('解析配料表中','loading',800);setTimeout(()=>App.askXiaoCaiHong('帮我看看这袋吐司的配料表有没有反式脂肪和防腐剂？','<p><b>配料扫描结论：</b>检测到人造奶油（含反式脂肪酸风险）及丙酸钙防腐剂，不太适合减脂控糖与儿童长期食用。</p><p><b>彩虹清洁替代：</b>建议换成<b>「高钙奶酪清洁吐司」</b>，仅 12 种清洁配料、0 反式脂肪、高钙高蛋白，市集现货可直购。</p>'),800)});
       else if(c==='rep') App.askXiaoCaiHong('帮我解读最新的体检报告异常指标','<p>已关联你的健康档案，重点关注 2 项趋势：</p><p>1. <b>甘油三酯偏高（1.95 mmol/L）</b>：建议把精白米面替换为全谷物，晚餐主食减半；</p><p>2. <b>内脏脂肪指数 13</b>：建议配合「21 天科学减脂与降内脂」饮食方案与每日称重追踪。</p>');
       else App.go('s-task-today');
@@ -7337,7 +7339,6 @@ function renderChrome(root=document){
         <span class="mh-title">智能设备</span>`;
     } else {
       h.innerHTML=`<button class="menu" onclick="App.back()">${ICON.back}</button>
-        <button class="mh-devbtn" style="left:48px;right:auto" onclick="App.go('s-drawer')">记录</button>
         <span class="mh-title">小彩虹 AI</span>`;
     }
   });
