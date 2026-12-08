@@ -5393,16 +5393,17 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-nd-prod .go{height:30px;padding:0 12px;border-radius:15px;background:#2B1D17;color:#C6F34B;font-size:12px;font-weight:700;flex:none}
 
 /* ================= 购物车 & 我的 ================= */
-.v3-cart-item{background:#fff;border-radius:14px;margin:10px 14px 0;padding:12px;display:flex;align-items:center;gap:10px}
-.v3-cart-item .im{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none}
+.v3-cart-item{background:#fff;border-radius:12px;margin:8px 12px 0;padding:10px;display:flex;align-items:center;gap:9px}
+.v3-cart-item .im{width:62px;height:62px;border-radius:8px;overflow:hidden;flex:none;cursor:pointer}
 .v3-cart-item .m{flex:1;min-width:0}
-.v3-cart-item .m b{display:block;font-size:13.5px;color:#2B1D17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v3-cart-item .m span{display:block;font-size:11px;color:#888;margin:3px 0}
-.v3-cart-item .row{display:flex;align-items:center;justify-content:space-between;margin-top:5px}
-.v3-cart-item .pr{font-size:15px;font-weight:800;color:#E5483B}
-.v3-qty{display:flex;align-items:center;border:1px solid #E5E5E0;border-radius:12px;overflow:hidden}
-.v3-qty button{width:24px;height:22px;font-size:14px;color:#333}
-.v3-qty span{width:24px;text-align:center;font-size:12px;font-weight:600}
+.v3-cart-item .m>b{display:block;font-size:13.5px;line-height:1.35;color:#2B1D17;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3-cart-item .v3-cart-spec{display:block;font-size:11px;color:#68635B;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3-cart-item .row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px}
+.v3-cart-item .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-size:15px;font-weight:800;color:#C74132}
+.v3-cart-item .v3-price-note{font-size:10px;font-weight:500}
+.v3-qty{display:flex;flex:none;align-items:center;border:1px solid #E5E5E0;border-radius:13px;overflow:hidden}
+.v3-qty button{width:25px;height:26px;font-size:15px;color:#333}
+.v3-qty span{min-width:20px;text-align:center;font-size:12px;font-weight:600}
 #s-mine{background:linear-gradient(180deg,#E8F4CE 0%,#F5F6F4 200px)}
 .v3-mine-hd{display:flex;align-items:center;gap:12px;padding:12px 16px 10px}
 .v3-mine-hd img{width:54px;height:54px;border-radius:50%;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.08)}
@@ -6137,7 +6138,18 @@ document.addEventListener('DOMContentLoaded',()=>{
     ...product,mode:'spot',tagL:'自营',tagR:'彩虹星球',sub:'',reports:[],
     detail:'规格：'+product.sku,askQ:'这款商品是什么规格？',askA:'<p>'+product.sku+'</p>'
   }));
+  const featuredDemoProducts=[
+    ['p-featured-crisp','全麦坚果脆饼','180g/盒',29,35,'demo-bakery',['bakery','breakfast']],
+    ['p-featured-nuts','每日混合坚果','25g × 7 袋',32,39,'demo-drinks',['drinks']],
+    ['p-featured-hand-wash','无香泡沫洗手液','300mL/瓶',24,29,'demo-beauty',['beauty']],
+    ['p-featured-mug','原色陶瓷马克杯','320mL/只',29,39,'demo-lifestyle',['lifestyle']]
+  ].map(([id,name,sku,mp,np,p,categories])=>({
+    id,name,sku,mp,np,p,categories,mode:'spot',tagL:'精选',tagR:'演示商品',priceNote:'演示价',
+    sub:'演示商品',reports:[],detail:'图片、规格与价格用于商品展示演示。',
+    askQ:'这款商品是什么规格？',askA:'<p>演示规格为 '+sku+'。</p>'
+  }));
   const CATALOG=[
+    ...featuredDemoProducts,
     ...suppliedProducts,
     ...pantryProducts,
     {id:'p-toast',mode:'spot',cat:'breakfast',categories:['breakfast','bakery'],name:'彩虹星球合作社高钙奶酪吐司',sku:'60g/袋 × 10 片',mp:43,np:49.9,p:'breakfast',tagL:'自营',tagR:'彩虹星球',sub:'原味高钙奶酪吐司 · 10 片装',reports:[],detail:'原味高钙奶酪吐司，每片独立包装。',askQ:'这款吐司是什么规格？',askA:'<p>每袋 60g，共 10 片。</p>'},
@@ -6427,7 +6439,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       $('v3-category-count').textContent='共 '+list.length+' 件商品';
     }
     if(browsing){
-      const preferred=[...suppliedProducts.map(p=>p.id),'p-millet','p-grain-set','p-sunflower-oil','p-egg','p-toast','p-oat',...pantryProducts.map(p=>p.id)];
+      const preferred=[...suppliedProducts.slice(0,4).map(p=>p.id),...featuredDemoProducts.map(p=>p.id),...suppliedProducts.slice(4).map(p=>p.id),'p-millet','p-grain-set','p-sunflower-oil','p-egg','p-toast','p-oat',...pantryProducts.map(p=>p.id)];
       list.sort((a,b)=>(preferred.includes(a.id)?preferred.indexOf(a.id):preferred.length)-(preferred.includes(b.id)?preferred.indexOf(b.id):preferred.length));
     }
     grid.innerHTML=list.map(x=>`<div class="v3-pcard" data-pid="${x.id}">
@@ -7105,15 +7117,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
     $('v3-cart-list').innerHTML=list.map((x,i)=>`
       <div class="v3-cart-item">
-        <i class="v3-ck ${x.checked?'on':''}" data-cck="${i}"></i>
-        <div class="im" data-p="${x.p}" onclick="App.openProduct('${x.id}')"></div>
+        <button type="button" class="v3-ck ${x.checked?'on':''}" data-cck="${i}" aria-label="选择${x.name}" aria-pressed="${x.checked}"></button>
+        <button type="button" class="im" data-p="${x.p}" onclick="App.openProduct('${x.id}')" aria-label="查看${x.name}"></button>
         <div class="m">
-          <b>${x.name}</b>
-          <div style="margin-top:2px"><span class="v3-btag"><span class="l">${x.tagL}</span><span class="r">${x.tagR}</span></span></div>
-          <span>${x.sku}</span>
+          <b>${x.name.replace(/^彩虹星球合作社\s*/, '')}</b>
+          <span class="v3-cart-spec">${x.sku}</span>
           <div class="row">
-            <div class="pr">¥${priceOf(x).toFixed(1)} ${priceNoteHtml(x)}</div>
-            <div class="v3-qty"><button data-sub="${i}">-</button><span>${x.qty}</span><button data-plus="${i}">+</button></div>
+            <div class="pr">¥${priceOf(x).toFixed(2).replace(/\.00$/, '')} ${priceNoteHtml(x)}</div>
+            <div class="v3-qty"><button type="button" data-sub="${i}" aria-label="减少数量">−</button><span>${x.qty}</span><button type="button" data-plus="${i}" aria-label="增加数量">+</button></div>
           </div>
         </div>
       </div>`).join('');
