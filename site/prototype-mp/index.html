@@ -1067,7 +1067,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   /* 商品推荐：先征得同意 */
   const PRODUCTS=[
     {p:'egg',n:'彩虹星球合作社 十零鸡蛋',sku:'30 枚/盒 · 净重 1.5kg',mp:'69.00',np:'79.00',why:'适合你说的快手早餐：水煮 8 分钟即可，无抗养殖、1 枚约含 6g 蛋白质'},
-    {p:'oat',n:'即食高纤有机燕麦片',sku:'1kg 罐装 · 0 蔗糖',mp:'32.80',np:'39.90',why:'开水冲泡 3 分钟即食，高膳食纤维，配牛奶或鸡蛋都方便'},
+    {p:'oat',n:'彩虹星球合作社奇亚籽黑豆燕麦片',sku:'300g × 2 盒',mp:'65',np:'74.90',why:'每盒 10 袋，早餐按袋取用'},
     {p:'milk',n:'牧场直供 低温鲜牛奶',sku:'250ml × 10 盒',mp:'45.00',np:'52.00',why:'配料只有生牛乳，冷藏即饮，适合和燕麦一起冲泡'}
   ];
   const pcard=x=>`<div class="grpA-pc" data-mall="${x.n}"><div class="hd"><div class="im" data-p="${x.p}"></div><div class="m"><div class="n">${x.n}</div><div style="margin-top:2px"><span class="v3-btag"><span class="l">自营</span><span class="r">彩虹星球</span></span></div><div class="sku">${x.sku}${x.low?`<span class="low">${x.low}</span>`:''}</div></div></div>
@@ -4897,7 +4897,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   /* ---------- 订单 ---------- */
   const ORDERS=[
     {s:'ship',st:'运输中',c:'#7FA03A',p:'egg',n:'彩虹农场 散养土鸡蛋',sku:'30 枚装 × 1',pr:'49.90',no:'2026111509321',rec:1,rb:'+50 彩虹值 · 确认收货 7 天后到账'},
-    {s:'pay',st:'待发货',c:'#E08A00',p:'oat',n:'即食高纤燕麦片',sku:'1kg 罐装 × 2',pr:'65.60',no:'2026111814207',rec:1},
+    {s:'pay',st:'待发货',c:'#E08A00',p:'oat',n:'彩虹星球合作社奇亚籽黑豆燕麦片',sku:'300g × 2 盒',pr:'65.00',no:'2026111814207',rec:1},
     {s:'done',st:'已完成',c:'#999',p:'spinach',n:'有机菠菜',sku:'500g × 2',pr:'36.00',no:'2026101608812',rb:'+20 彩虹值 · 已到账'},
     {s:'done',st:'已退款',c:'#999',p:'milk',n:'低温鲜牛奶 250ml',sku:'10 盒装 × 1',pr:'45.00',no:'2026110510233',rb:'-45 彩虹值 · 已扣回'}
   ];
@@ -4917,7 +4917,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const P={p:'egg',n:'彩虹农场 散养土鸡蛋',sku:'推荐规格：30 枚装',mp:'49.90',np:'59.90',why:'水煮 8 分钟即可，1 枚约含 6g 蛋白质'};
   const card=(x,mem)=>`<div class="grpA-pc" data-mall="${x.n}"><div class="im" data-p="${x.p}"></div><div class="m"><div class="n">${x.n}</div><div class="sku">${x.sku}</div><div class="why">${x.why}</div>${x.low?`<div class="low">${x.low}</div>`:''}<div class="ft">${mem?`<span class="tg">社员价</span><span class="pr"><small>¥</small>${x.mp}</span><span class="ori">¥${x.np}</span>`:`<span class="pr"><small>¥</small>${x.np}</span>`}<button class="go">去看看</button></div></div></div>`;
   $('grpH-pc1').innerHTML=card(P,1);$('grpH-pc2').innerHTML=card(P,0);
-  $('grpH-pc3').innerHTML=card({p:'oat',n:'即食高纤燕麦片',sku:'推荐规格：1kg 罐装',mp:'32.80',np:'39.90',why:'开水冲泡 3 分钟即食，无添加蔗糖',low:'库存紧张，仅剩 12 件'},1);
+  $('grpH-pc3').innerHTML=card({p:'oat',n:'彩虹星球合作社奇亚籽黑豆燕麦片',sku:'300g × 2 盒',mp:'65',np:'74.90',why:'每盒 10 袋，早餐按袋取用',low:'库存紧张，仅剩 12 件'},1);
   /* ---------- 身份 ---------- */
   const markRole=r=>document.querySelectorAll('.grpH-role').forEach(x=>x.classList.toggle('cur',x.dataset.r===r));
   App.onRole(markRole);App.on('s-member-badge',()=>markRole(App.state.role));
@@ -6097,7 +6097,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     {id:'n-scale-1',type:'eat',prodId:'p-scale',h:150,p:'scale',tag:'图文',title:'同样掉了 3 斤，为什么有人显瘦有人显垮？八电极体脂秤实测对比',author:'小彩虹教练笔记',av:'assets/xiaocaihong-mascot.webp',likes:519,body:'普通体重秤只看总重量，节食掉水分和肌肉也会变轻。用八电极体脂秤看五节段肌肉与内脏脂肪，再配合每天晚餐主食减半，21 天就能明显感觉到腰围松了。'},
     {id:'n-egg-2',type:'eat',prodId:'p-egg',h:126,p:'meal',tag:'图文',title:'5 分钟快手减脂早餐：水煮十零鸡蛋配吐司，一上午都不饿',author:'社员林女士',av:'assets/b-av-fam.png',likes:295,body:'早上赶着送娃上班，水煮 2 个十零鸡蛋 + 2 片高钙奶酪吐司，蛋黄很香没有腥味，蛋白质和碳水比例刚好，比吃包子顶饱太多。'},
     {id:'n-spinach-1',type:'origin',prodId:null,h:146,p:'spinach',tag:'视频 01:15',title:'霜打后的有机菠菜有多甜？基地现摘直发全记录',author:'彩虹寻源官',av:'assets/b-av-dad.png',likes:341,body:'经过早晚温差霜打的当季菠菜，茎叶脆甜不涩口。我们采用 308 项农残抽检合格后再采收，冷链直达，收到后沸水焯烫 30 秒去草酸，清炒就很好吃。'},
-    {id:'n-oat-1',type:'eat',prodId:'p-oat',h:136,p:'oat',tag:'图文',title:'把白粥换成有机燕麦 2 周，午饭后不再犯困了',author:'社员陈先生',av:'assets/b-av-me.png',likes:264,body:'以前早餐喝白粥配油条，十点就饿、下午犯困。换成 0 蔗糖有机燕麦冲泡鲜奶，膳食纤维够足，血糖稳了很多。'},
+    {id:'n-oat-1',type:'eat',prodId:null,h:136,p:'oat',tag:'图文',title:'把白粥换成有机燕麦 2 周，午饭后不再犯困了',author:'社员陈先生',av:'assets/b-av-me.png',likes:264,body:'以前早餐喝白粥配油条，十点就饿、下午犯困。换成 0 蔗糖有机燕麦冲泡鲜奶，膳食纤维够足，血糖稳了很多。'},
     {id:'n-choc-1',type:'craft',prodId:null,h:148,p:'breakfast',tag:'图文',title:'6 轮盲测去掉代可可脂和香精：一块真正能给娃吃的黑巧吐司',author:'选品手记',av:'assets/b-av-mom.png',likes:388,body:'很多巧克力面包香得发腻是因为加了香精和代可可脂。我们直接用 70% 纯可可脂黑巧配四重乳品，微苦回甘、钙含量 287mg/100g，大人孩子都抢着吃。'},
     {id:'n-milk-1',type:'origin',prodId:'p-milk',h:134,p:'milk',tag:'视频 01:08',title:'牧场直击：从挤奶到冷链灌装，配料表只有生牛乳',author:'彩虹寻源官',av:'assets/b-av-dad.png',likes:312,body:'低温巴氏杀菌保留了更多天然乳蛋白和清甜奶香，每批次都做兽残抽检，老人孩子每天一杯很省心。'},
     {id:'n-life-1',type:'origin',prodId:null,h:140,p:'snack',tag:'图文',title:'什么是消费者合作社？彩虹星球这十年的选品底线',author:'彩虹星球',av:'assets/logo-bird.png',likes:892,body:'这篇文章没有挂具体商品，单纯和大家聊聊：从 2015 年起，我们为什么坚持“吃得对，比吃得好更重要”，以及遇到指标波动时宁可停售退款的真实案例。'}
@@ -6147,7 +6147,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       askQ:'晚上回家晚，喝这款羊肉汤会不会热量超标？',askA:'<p><b>晚餐建议：</b>这款配料很干净、蛋白质充足。减脂期建议<b>撇掉表面浮油，配半盘焯水绿叶菜</b>一起吃，暖身又不怕热量超标。</p>'},
     {id:'p-hall-oat',mode:'hall',hallOnly:true,hallType:'self',cat:'fat',name:'有机即食燕麦片 · 社员尝鲜装',sku:'300g 体验袋 · 0 添加蔗糖',mp:18.0,np:22.0,pts:180,ptCash:0,directPrice:18.0,p:'oat',tagL:'自营',tagR:'彩虹星球',sub:'社员积分全额兑 · 也支持直接支付体验',
       reports:[{no:'第 8 次',date:'2026.11.18',res:'通过 308 项农残检测（未检出）'}],
-      detail:'与主站 1kg 罐装同源有机燕麦片，专为社员定制的小规格尝鲜装。可用 180 购物积分全额兑换，也支持直接微信支付购买。',
+      detail:'社员专属的小规格尝鲜装。可用 180 购物积分全额兑换，也支持直接微信支付购买。',
       askQ:'这款燕麦尝鲜装和主站正装品质一样吗？',askA:'<p><b>同源同标：</b>完全采用同一批次有机燕麦与 308 项农残检测标准，小包装适合先尝鲜或出差随身带。</p>'},
     {id:'p-hall-egg',mode:'hall',hallOnly:true,hallType:'self',cat:'breakfast',name:'十零鸡蛋 · 10 枚社员体验装',sku:'10 枚/盒 · 顺丰速递',mp:26.9,np:29.9,pts:100,ptCash:16.9,directPrice:26.9,p:'egg',tagL:'自营',tagR:'彩虹星球',sub:'100 积分抵扣 10 元 · 小家庭新鲜吃不囤货',
       reports:[{no:'第 12 次',date:'2026.11.27',res:'未检出产蛋期禁用抗生素与激素'}],
