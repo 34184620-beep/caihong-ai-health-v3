@@ -98,7 +98,7 @@ img{display:block}
 #v3-tabbar .tb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #v3-tabbar .tb.on{color:#3D6B15;font-weight:700}
 #v3-tabbar .tb.ai-center{flex:1.15;overflow:visible}
-#v3-tabbar .ai-orb{position:absolute;top:-28px;width:68px;height:64px;display:grid;place-items:center;transition:transform .15s}
+#v3-tabbar .ai-orb{position:absolute;top:-34px;width:68px;height:62px;display:grid;place-items:center;transition:transform .15s}
 #v3-tabbar .tb.ai-center:active .ai-orb{transform:scale(.93)}
 #v3-tabbar .ai-orb img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(61,68,35,.24))}
 #v3-tabbar .tb.ai-center span{margin-top:30px;color:#3D6B15;font-weight:700;font-size:10.5px}
@@ -5129,6 +5129,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-market-dots button[aria-current="true"]{color:#3D6B15}
 .v3-market-promo-image{display:block;width:100%;height:auto}
 .v3-grp-hero .pic{width:100%;height:100%}
+#v3-home-group .v3-grp-card .v3-grp-hero{height:auto;background:white}
+#v3-home-group .v3-grp-hero .pic{height:auto}
+#v3-home-group .v3-grp-hero .pic img{display:block;width:100%!important;height:auto!important}
+.v3-pd-detail-gallery{margin-top:12px}
+.v3-pd-detail-gallery img{display:block;width:100%;height:auto}
+
 .v3-grp-qc{position:absolute;right:10px;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;z-index:2}
 .v3-grp-qc .b1{background:rgba(43,76,19,.92);color:#C6F34B;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:10px}
 .v3-grp-qc .b2{background:rgba(255,255,255,.94);color:#1A1A1A;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
@@ -6118,6 +6124,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     detail:'商品规格、价格及图片用于页面演示，正式货品信息待提供。',
     askQ:'这款商品有哪些规格？',askA:'<p>当前仅展示商品规格，正式资料待提供。</p>'
   }));
+  const pantryDetailCounts={'millet':12, 'grain-set':15, 'flour':8, 'soy-sauce':15, 'vinegar':6, 'perilla-oil':6, 'sunflower-oil':6, 'olive-oil':14};
   const pantryProducts=[
     {"id":"p-millet","name":"彩虹星球合作社有机小米","sku":"500g × 5 袋","mp":42.0,"np":44.5,"p":"millet","categories":["pantry","breakfast"]},
     {"id":"p-grain-set","name":"彩虹星球合作社有机杂粮组合","sku":"共 2,620g","mp":96.0,"np":109.0,"p":"grain-set","categories":["pantry"]},
@@ -6255,18 +6262,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   function renderHomePlans(){}
 
-  /* ---------- 首页：正在开团（克制版：每栏只展 1 张精选主推，去促销焦虑词） ---------- */
-  const GROUP_BUYS={
-    hot:[
-      {pid:'p-egg',qc:'无抗养殖 · 农兽残抽检合格',timer:'距本期结束 1天 06:56:22',desc:'自动化无抗笼养 · 有机玉米豆饼口粮 · 15 道清洁杀菌'}
-    ],
-    ending:[
-      {pid:'p-oat',qc:'奇亚籽黑豆燕麦片',timer:'本期仅剩 02:15:40',desc:'300g × 2 盒'}
-    ],
-    soon:[
-      {pid:'p-milk',qc:'牧场直供 · 农兽残抽检合格',timer:'明日 10:00 开启',desc:'配料只有生牛乳 · 当日挤奶冷链灌装'}
-    ]
-  };
+  /* ---------- 首页正在开团 ---------- */
   let grpTab='hot';
   const demandList=$('v3-demand-list');
   const demandCards=Array.from(demandList.children);
@@ -6322,14 +6318,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   function renderHomeGroup(){
     const container=$('v3-home-group');
     const samples={
-      hot:[['p-shrimp','今日主推'],['p-millet','今日主推'],['p-grain-set','今日主推'],['p-sunflower-oil','今日主推'],['p-toast','今日主推'],['p-oat','今日主推']],
-      ending:[['p-egg','本期仅剩 04:30:00'],['p-hui','本期仅剩 08:00:00']],
-      soon:[['p-dayu','后日 10:00 开启'],['p-scale','后日 20:00 开启']]
+      hot:[['p-shrimp','今日主推'],['p-millet','今日主推'],['p-grain-set','今日主推'],['p-sunflower-oil','今日主推'],['p-olive-oil','今日主推'],['p-camellia-oil','今日主推']],
+      ending:[['p-flour','本期仅剩 04:30:00'],['p-soy-sauce','本期仅剩 08:00:00']],
+      soon:[['p-vinegar','后日 10:00 开启'],['p-perilla-oil','后日 20:00 开启']]
     };
-    const groups=[...GROUP_BUYS[grpTab],...samples[grpTab].map(([pid,timer])=>{
-      const product=CATALOG.find(item=>item.id===pid);
-      return {pid,timer,qc:product.tagR,desc:product.sub};
-    })];
+    const groups=samples[grpTab].map(([pid,timer])=>({pid,timer}));
     renderGroupCards(container,groups,grpTab);
   }
   $('v3-home-group').addEventListener('click',event=>{
@@ -6952,6 +6945,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="v3-box">
         <h4>商品详情 <small>配料与说明</small></h4>
         <p style="font-size:13.5px;line-height:1.7;color:#444">${p.detail}</p>
+        ${pantryDetailCounts[p.p]?'<div class="v3-pd-detail-gallery">'+Array.from({length:pantryDetailCounts[p.p]},(_,index)=>{
+          const page=String(index+1).padStart(2,'0');
+          return `<img loading="lazy" decoding="async" src="assets/pantry-detail/${p.p}/${page}.webp" alt="${p.name}详情第 ${index+1} 段">`;
+        }).join('')+'</div>':''}
       </div>
 
       <div class="v3-ask-card">

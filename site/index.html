@@ -17,14 +17,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);display:flex;
 .topbar{flex:none;height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:14px}
 .topbar .rainbow{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#e74c3c,#e67e22,#f1c40f,#2ecc71,#3498db,#9b59b6)}
 .topbar h1{font-size:17px;font-weight:800;letter-spacing:.3px}
-.topbar .badge{font-size:12px;font-weight:700;padding:5px 12px;border-radius:13px;background:#1A1A1A;color:#C6F34B}
-.topbar .desc{font-size:13px;color:var(--sub);margin-left:4px}
 .main{flex:1;display:flex;overflow:hidden}
 .sidebar{width:308px;flex:none;border-right:1px solid var(--line);background:#fff;overflow-y:auto;padding:0 0 32px}
 .sidebar::-webkit-scrollbar{width:4px}
 .sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
-.sidebar .total{padding:14px 20px 12px;font-size:12px;color:var(--sub);border-bottom:1px solid var(--line);line-height:1.5}
-.sidebar .total b{color:var(--accent);font-size:13.5px}
 .grp-head{padding:14px 20px 6px;font-size:11px;font-weight:700;letter-spacing:1px;color:#6E5F54;display:flex;align-items:center;gap:8px}
 .grp-head .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
 .page-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;font-size:13.5px;color:var(--ink);transition:background .12s;position:relative}
@@ -46,22 +42,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);display:flex;
 .phone-shell{width:calc(var(--phone-w) + 20px);height:calc(var(--phone-h) + 20px);background:#111;border-radius:50px;padding:10px;box-shadow:0 32px 80px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.06) inset}
 .phone-iframe{width:var(--phone-w);height:var(--phone-h);border:none;border-radius:40px;display:block;background:#F5F5F5}
 .home-bar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#222;pointer-events:none}
-.panel{width:296px;flex:none;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:100%}
-.panel::-webkit-scrollbar{width:4px}
-.panel::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
-.panel .p-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.panel .p-card h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--accent)}
-.panel .p-card p{font-size:13px;line-height:1.65;color:var(--sub)}
-.panel .p-card .feat{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.panel .p-card .f{font-size:12.5px;color:var(--ink);line-height:1.55;padding:9px 12px;background:var(--bg);border-radius:6px}
-.panel .p-card .f b{display:block;font-size:12px;color:var(--accent);margin-bottom:2px}
-.panel .p-card .f.demo-link{color:var(--accent);border:1px solid #DCECC0;background:#F9FDEF;cursor:pointer;font-weight:600}
-.panel .p-card .f.demo-link:hover{background:var(--accent-bg)}
 /* 分享版：手机保留页面切换与交互原型 */
 .mobile-pages{display:none}
 @media(max-width:760px){
- .topbar{height:48px;padding:0 12px;gap:8px}.topbar h1{font-size:13px}.topbar .rainbow{width:22px;height:22px;flex:none}.topbar .badge,.topbar .desc{display:none}
- .sidebar,.panel{display:none}.info-bar{height:48px;padding:0 10px;gap:6px}.info-bar .pg-name,.info-bar .pg-id,.info-bar .pg-grp{display:none}
+ .topbar{height:48px;padding:0 12px;gap:8px}.topbar h1{font-size:13px}.topbar .rainbow{width:22px;height:22px;flex:none}
+ .sidebar{display:none}.info-bar{height:48px;padding:0 10px;gap:6px}.info-bar .pg-name,.info-bar .pg-id,.info-bar .pg-grp{display:none}
  .mobile-pages{display:block;width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;background:white;padding:6px;color:var(--ink)}
  .stage{padding:8px;gap:0}.content{min-width:0}.phone-shell{box-shadow:none}
 }
@@ -72,12 +57,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);display:flex;
 <div class="topbar">
   <div class="rainbow"></div>
   <h1>彩虹星球 · V3.0 原生 AI 电商小程序产品方案</h1>
-  <span class="badge">吃得对，比吃得好更重要</span>
-  <span class="desc">共 <b id="total-count">—</b> 个核心页面 · 手机内所有按钮均可真实交互</span>
 </div>
 <div class="main">
   <nav class="sidebar">
-    <div class="total"><b>V3.0 升级亮点</b>：底部 5 导航（居中凸起小彩虹 AI）、彩虹市集（搜索、横向商品分类与严选货架）、仅社员可见的「社员好物馆」（积分兑换/直购 + 外部初选测款晋级）、详情页「问小彩虹」与原生交易闭环。</div>
     <div id="page-list"></div>
   </nav>
   <div class="content">
@@ -94,7 +76,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);display:flex;
         </div>
         <div class="home-bar"></div>
       </div></div>
-      <div class="panel" id="side-panel"></div>
     </div>
   </div>
 </div>
@@ -202,7 +183,6 @@ GROUPS.forEach(g=>{
     list.appendChild(item);
   });
 });
-document.getElementById('total-count').textContent=allPages.length;
 const mobilePages=document.getElementById('mobile-pages');
 GROUPS.forEach(g=>{const group=document.createElement('optgroup');group.label=g.label;g.pages.forEach(p=>{const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.n+' · '+p.title;group.appendChild(opt)});mobilePages.appendChild(group)});
 mobilePages.onchange=()=>{const p=allPages.find(p=>p.id===mobilePages.value);if(p)goPage(p)};
@@ -215,38 +195,6 @@ function goPage(p){
   document.getElementById('pg-grp').textContent=p.group;
   frame.src=`prototype-mp/index.html?p=${p.id}&v=${Date.now()}#${p.id}`;
   history.replaceState(null,'','#'+p.id);
-  renderPanel(p);
-}
-function renderPanel(p){
-  const quickCard=p.id==='s-home'?`
-    <div class="p-card">
-      <h3>快速体验 V3 核心链路</h3>
-      <div class="feat">
-        <div class="f demo-link" data-go="s-market">逛彩虹市集（彩虹严选）→</div>
-        <div class="f demo-link" data-go="s-member-hall">进社员好物馆（社员专属 · 积分兑换与测款）→</div>
-        <div class="f demo-link" data-go="s-plan-hub">进 AI 健康方案中心（今日打卡 + 6 套方案）→</div>
-        <div class="f demo-link" data-go="s-product-detail">体验商品详情「问小彩虹」半屏解读 →</div>
-        <div class="f demo-link" data-go="s-ai-chat">打开居中凸起「小彩虹 AI」全屏对话 →</div>
-      </div>
-    </div>`:'';
-  document.getElementById('side-panel').innerHTML=`
-    <div class="p-card">
-      <h3>页面说明</h3>
-      <p>${p.desc}</p>
-      <div class="feat">${(p.feats||[]).map(f=>`<div class="f"><b>${f.h}</b>${f.b}</div>`).join('')}</div>
-    </div>
-    ${quickCard}
-    <div class="p-card">
-      <h3>对应核心能力</h3>
-      <div class="feat"><div class="f">${p.fn}</div></div>
-    </div>
-    <div class="p-card">
-      <h3>翻页导航</h3>
-      <div class="feat"><div class="f">第 ${p.n} 页 · 共 ${allPages.length} 页（支持键盘 ← → 翻页）</div></div>
-    </div>`;
-  document.querySelectorAll('#side-panel .demo-link').forEach(el=>{
-    el.onclick=()=>{const id=el.dataset.go;const target=allPages.find(x=>x.id===id);if(target)goPage(target)};
-  });
 }
 cur=allPages.find(p=>p.id===location.hash.slice(1))||allPages[0];
 document.addEventListener('keydown',e=>{
