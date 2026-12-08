@@ -77,8 +77,11 @@ img{display:block}
 /* 兼容旧页面顶部头（V3 已改为底部5导航） */
 .main-header{height:44px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;padding:0 96px}
 .main-header .menu{position:absolute;left:12px;width:34px;height:44px;display:flex;align-items:center;justify-content:center}
-.main-header .mh-title{font-size:17px;font-weight:700;color:var(--c-text)}
-.main-header .mh-devbtn{position:absolute;right:102px;height:28px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.85);color:#3D6B15;font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.main-header .ai-tabs{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.main-header .ai-tabs button{position:relative;padding:5px 2px;font-size:15px;color:#615D50}
+.main-header .ai-tabs button[aria-current="page"]{font-size:17px;font-weight:700;color:var(--c-text)}
+.main-header .ai-tabs button[aria-current="page"]::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:3px;border-radius:3px;background:#94BD51}
+
 
 /* ================= V3 底部 5 导航栏（正中凸起小彩虹 AI） ================= */
 #v3-tabbar{
@@ -232,7 +235,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
 <div class="dialog" id="global-dialog"><div class="d-body"></div><div class="d-foot"><button data-act="cancel">取消</button><button data-act="ok">确定</button></div></div>
 <!-- 全局半屏「问小彩虹」弹层 -->
 <div class="sheet" id="v3-ask-sheet">
-  <div class="ask-hd"><img src="assets/a-bird.png" alt=""><b>小彩虹 AI · 一对一解读</b><button id="v3-ask-close">收起</button></div>
+  <div class="ask-hd"><img src="assets/xiaocaihong-mascot.webp" alt=""><b>小彩虹 AI · 一对一解读</b><button id="v3-ask-close">收起</button></div>
   <div class="ask-body" id="v3-ask-body"></div>
   <div class="ask-ft">
     <button class="sec" id="v3-ask-more">进入完整对话追问</button>
@@ -250,7 +253,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
     <span>市集</span>
   </button>
   <button class="tb ai-center" data-tb="s-ai-chat" onclick="App.go('s-ai-chat')">
-    <div class="ai-orb"><div class="ai-orb-in"><img src="assets/a-bird.png" alt="小彩虹AI"></div></div>
+    <div class="ai-orb"><div class="ai-orb-in"><img src="assets/xiaocaihong-mascot.webp" alt="小彩虹AI"></div></div>
     <span>小彩虹AI</span>
   </button>
   <button class="tb" data-tb="s-rainbow-say" onclick="App.tab('s-rainbow-say')">
@@ -268,7 +271,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
 .grpA-scroll{padding:0 0 16px;position:relative}
 .grpA-wel{padding:91px 24px 0}
 .grpA-wel.grpA-high{padding-top:52px}
-.grpA-bird{width:92px;height:69px;object-fit:contain}
+.grpA-bird{width:100px;height:94px;object-fit:contain}
 .grpA-h{font-size:20px;line-height:28px;font-weight:700;color:#311E1A;margin-top:29px;letter-spacing:.2px}
 .grpA-high .grpA-h{margin-top:24px}
 .grpA-sub{font-size:16px;line-height:24px;color:#404040;margin-top:9px;padding-right:50px}
@@ -469,7 +472,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel" style="padding-top:34px">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="小彩虹AI">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="小彩虹AI">
       <div class="grpA-h" style="margin-top:16px">我是小彩虹，你的 1 对 1 健康教练</div>
       <div class="grpA-sub" style="padding-right:12px">吃得对，比吃得好更重要。结合你的体脂秤与饮食记录，随时为你定制方案、查配料、挑好物。</div>
       <div style="margin-top:18px;background:rgba(255,255,255,.88);border-radius:18px;padding:14px 14px 12px;box-shadow:0 2px 12px rgba(61,107,21,.06)">
@@ -522,7 +525,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-meal grpA-tap">
         <div class="grpA-h">早餐得吃好，唤醒全天精力</div>
         <ul class="grpA-ul">
@@ -548,7 +551,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-meal grpA-tap">
         <div class="grpA-h">午餐吃均衡，下午不犯困</div>
         <ul class="grpA-ul">
@@ -574,7 +577,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-meal grpA-tap">
         <div class="grpA-h">晚餐吃轻一点，睡的更舒服</div>
         <ul class="grpA-ul">
@@ -600,7 +603,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-h">早间睡眠报告来啦～</div>
       <div class="grpA-card grpA-sleep" data-go="s-sleep-month">
         <div class="grpA-chd"><img class="blend" src="assets/a-sleep-icon.png" alt=""><b>睡眠日报</b><span>2026-10-16 19:45</span></div>
@@ -633,7 +636,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-h">脂肪肝高发！碳水才是关键～</div>
       <ul class="grpA-ul">
         <li>我国脂肪肝患病率 43.7%，近 9 成属于代谢相关脂肪肝，喝酒仅占少数。很多不胖人群也会中招。</li>
@@ -656,7 +659,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel grpA-high">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-h">您的订单已发货</div>
       <div class="grpA-card" style="margin-top:10px">
         <div class="grpA-chd"><img class="blend" src="assets/a-box-icon.png" alt=""><b>物流动态</b><span>2026-10-16 19:45</span></div>
@@ -681,7 +684,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel grpA-high" style="padding-top:48px">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-h" style="margin-top:28px">您的订单已签收</div>
       <div class="grpA-card" style="margin-top:10px">
         <div class="grpA-chd"><img class="blend" src="assets/a-box-icon.png" alt=""><b>物流动态</b><span>2026-10-16 19:45</span></div>
@@ -706,7 +709,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-tap" data-go="s-hrv-day">
         <div class="grpA-h">心率异常提醒</div>
         <ul class="grpA-ul">
@@ -731,7 +734,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-tap" data-go="s-body-week">
         <div class="grpA-h">体脂秤测量完成</div>
         <ul class="grpA-ul">
@@ -777,7 +780,7 @@ body:not([data-role=leader]) .only-leader{display:none!important}
   <div class="main-header" data-tab="chat"></div>
   <div class="scroll grpA-scroll">
     <div class="grpA-wel">
-      <img class="grpA-bird" src="assets/a-bird.png" alt="">
+      <img class="grpA-bird" src="assets/xiaocaihong-mascot.webp" alt="">
       <div class="grpA-tap" data-toast="功能演示：血糖记录详情">
         <div class="grpA-h">血糖异常提醒</div>
         <ul class="grpA-ul">
@@ -1441,7 +1444,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="scroll">
     <!-- AI 健康数据总结 -->
     <div class="grpB-ai" id="grpB-ai">
-      <div class="grpB-ai-hd"><img src="assets/a-bird.png" alt=""><b>AI 健康数据总结</b><em>今日 13:47 更新</em></div>
+      <div class="grpB-ai-hd"><img src="assets/xiaocaihong-mascot.webp" alt=""><b>AI 健康数据总结</b><em>今日 13:47 更新</em></div>
       <div class="grpB-ai-txt" id="grpB-ai-txt"></div>
       <div class="grpB-ai-tags" id="grpB-ai-tags"></div>
       <div class="grpB-ai-ft"><span>内容由AI生成，仅供参考</span><button id="grpB-ai-ask">问问小彩虹 <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#7FA03A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2l4 4-4 4"/></svg></button></div>
@@ -2123,7 +2126,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       [AIC('<path d="M1.5 8.5h3l1.5-4 2.5 8 2-6 1 2h3"/>'),'抗炎控糖分析','','本次食用的披萨属于高精制碳水、高钠的加工食品，升糖负荷表现不佳，且属于促炎类食物，既不利于血糖平稳控制，也容易加重身体炎症反应，不符合抗炎控糖的要求。'],
       [AIC('<path d="M4 1.5c0 4 8 5 8 13M12 1.5c0 4-8 5-8 13M5 4.5h6M5 11.5h6"/>'),'抗衰营养分析','','今日摄入的食物中几乎没有具备抗衰作用的相关营养成分，无法为身体提供抗氧化、助力细胞修护的抗衰营养素，抗衰营养完全缺失。']
     ];
-    const aiCard=on=>`<div class="grpB-card grpBn-ai"><div class="grpBn-ai-hd"><img src="assets/a-bird.png" alt="">AI 营养分析<em>内容由AI生成，仅供参考</em></div>
+    const aiCard=on=>`<div class="grpB-card grpBn-ai"><div class="grpBn-ai-hd"><img src="assets/xiaocaihong-mascot.webp" alt="">AI 营养分析<em>内容由AI生成，仅供参考</em></div>
       ${on?AIN.map(a=>`<div class="grpBn-ai-it"><span class="ic">${a[0]}</span><div class="tx"><h5>${a[1]}${a[2]?`<span>${a[2]}</span>`:''}</h5><p>${a[3]}</p></div></div>`).join(''):'<div class="grpBn-empty">暂无饮食记录，记录后 AI 将为你生成营养分析</div>'}</div>`;
     const dayLabel=off=>{if(off===0)return'今天';if(off===-1)return'昨天';const d=new Date(TODAY);d.setDate(d.getDate()+off);return`${d.getMonth()+1}月${d.getDate()}日`};
     const macCard=(ic,name,v,goal,unit,c1,c2)=>`<div class="grpBn-mc"><div class="t">${ic}${name}</div><div class="v"><b>${fmt(v)}</b> / ${fmt(goal)} ${unit}</div><div class="bar" style="background:${c2}"><i style="width:${Math.min(100,v/goal*100)}%;background:${c1}"></i></div></div>`;
@@ -3465,7 +3468,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="grpD2-tile" data-go="s-profile-2"><div class="l">体脂率（%）</div><div class="d"></div><div class="v" style="letter-spacing:3px">--</div></div>
         <div class="grpD2-tile" data-go="s-profile-2"><div class="l" style="margin-top:2px">BMI</div><div class="d dn" style="margin-top:16px"><svg width="8" height="10" viewBox="0 0 8 10"><path d="M4 10L8 5.5H5.2V0H2.8V5.5H0z" fill="currentColor"/></svg>0.6</div><div class="v">18.1</div></div>
       </div>
-      <div class="grpD2-ai" data-d2="ai"><div class="hd"><img src="assets/d2-ai-mascot.png" alt=""><b>AI解读</b><button data-d2="chat">聊一聊 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="#C1E07A" stroke-width="1.4" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg></button></div>
+      <div class="grpD2-ai" data-d2="ai"><div class="hd"><img src="assets/xiaocaihong-mascot.webp" alt=""><b>AI解读</b><button data-d2="chat">聊一聊 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="#C1E07A" stroke-width="1.4" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg></button></div>
         <p>算法判定「偏瘦型」，BMI 18.1 偏低但体脂率 26.2%在标准范围内。代谢年龄23岁优于实际年龄算法判定「偏瘦型」，BMI 18.1 偏低但体脂率 26.2%在标准范围内，建议适度增加力量训练与优质蛋白摄入。</p></div>
     </div>
     <div class="grpD2-card" style="padding:16px 12px 22px">
@@ -3496,7 +3499,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="grpD2-tile"><div class="l">体脂率</div><div class="v">--</div></div>
         <div class="grpD2-tile"><div class="l">BMI</div><div class="v">--</div></div>
       </div>
-      <div class="grpD2-ai" data-d2="ai"><div class="hd"><img src="assets/d2-ai-mascot.png" alt=""><b>AI解读</b><button data-d2="chat">聊一聊 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="#C1E07A" stroke-width="1.4" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg></button></div>
+      <div class="grpD2-ai" data-d2="ai"><div class="hd"><img src="assets/xiaocaihong-mascot.webp" alt=""><b>AI解读</b><button data-d2="chat">聊一聊 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="#C1E07A" stroke-width="1.4" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg></button></div>
         <p>算法判定「偏瘦型」，BMI 18.1 偏低但体脂率 26.2%在标准范围内。代谢年龄23岁优于实际年龄算法判定「偏瘦型」，BMI 18.1 偏低但体脂率 26.2%在标准范围内，建议适度增加力量训练与优质蛋白摄入。</p></div>
     </div>
     <div class="grpD2-card" style="padding:16px 12px 22px">
@@ -3535,7 +3538,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="grpD2-tile"><div class="l">体脂率（%）</div><div class="d up"><svg width="8" height="10" viewBox="0 0 8 10"><path d="M4 0L8 4.5H5.2V10H2.8V4.5H0z" fill="currentColor"/></svg>0.6</div><div class="v">26.2</div></div>
         <div class="grpD2-tile"><div class="l" style="margin-top:2px">BMI</div><div class="d dn" style="margin-top:16px"><svg width="8" height="10" viewBox="0 0 8 10"><path d="M4 10L8 5.5H5.2V0H2.8V5.5H0z" fill="currentColor"/></svg>0.6</div><div class="v">18.1</div></div>
       </div>
-      <div class="grpD2-ai" data-d2="ai"><div class="hd"><img src="assets/d2-ai-mascot.png" alt=""><b>AI解读</b><button data-d2="chat">聊一聊 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="#C1E07A" stroke-width="1.4" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg></button></div>
+      <div class="grpD2-ai" data-d2="ai"><div class="hd"><img src="assets/xiaocaihong-mascot.webp" alt=""><b>AI解读</b><button data-d2="chat">聊一聊 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="#C1E07A" stroke-width="1.4" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg></button></div>
         <p>算法判定「偏瘦型」，BMI 18.1 偏低但体脂率 26.2%在标准范围内。代谢年龄23岁优于实际年龄算法判定「偏瘦型」，BMI 18.1 偏低但体脂率 26.2%在标准范围内，建议适度增加力量训练与优质蛋白摄入。</p></div>
     </div>
     <div class="grpD2-card" style="padding:19px 12px 22px">
@@ -5516,7 +5519,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <button class="v3-bubble v3-b6" aria-label="收集分享能量"><b>+1</b><span>分享</span></button>
 
         <div class="v3-mascot-halo" onclick="App.go('s-ai-chat')">
-          <img src="assets/home-digital-avatar.png" alt="彩虹健康伙伴">
+          <img src="assets/xiaocaihong-mascot.webp" alt="彩虹健康伙伴">
         </div>
         <div class="v3-mascot-shadow"></div>
         <div class="v3-mascot-say" id="v3-mascot-say" onclick="App.go('s-ai-chat')">
@@ -6080,7 +6083,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const NOTES=[
     {id:'n-egg-1',type:'origin',prodId:'p-egg',h:158,p:'egg',tag:'视频 01:42',title:'实拍太行山顶十零蛋场：自动化无抗笼舍与有机口粮长什么样？',author:'彩虹寻源官',av:'assets/b-av-me.png',likes:428,body:'很多社员好奇“十零鸡蛋”是怎么养出来的。这次我们深入太行山合作基地，实拍了全自动化智能环控笼舍、非转基因有机玉米和豆饼口粮以及 15 道清洁杀菌分级线，严控禁用抗生素与隐性农兽残。'},
     {id:'n-toast-1',type:'craft',prodId:null,h:132,p:'breakfast',tag:'图文',title:'打样 6 个月换了 3 轮黄油，只为去掉吐司里的起酥油和防腐剂',author:'选品手记',av:'assets/b-av-mom.png',likes:612,body:'市面常见吐司配料表动辄二三十行。我们和工厂磨了半年，把配料精简到 12 种日常食材，零反式脂肪、不加丙酸钙，虽然保质期短了，但给孩子当早餐才真正放心。'},
-    {id:'n-scale-1',type:'eat',prodId:'p-scale',h:150,p:'scale',tag:'图文',title:'同样掉了 3 斤，为什么有人显瘦有人显垮？八电极体脂秤实测对比',author:'小彩虹教练笔记',av:'assets/a-bird.png',likes:519,body:'普通体重秤只看总重量，节食掉水分和肌肉也会变轻。用八电极体脂秤看五节段肌肉与内脏脂肪，再配合每天晚餐主食减半，21 天就能明显感觉到腰围松了。'},
+    {id:'n-scale-1',type:'eat',prodId:'p-scale',h:150,p:'scale',tag:'图文',title:'同样掉了 3 斤，为什么有人显瘦有人显垮？八电极体脂秤实测对比',author:'小彩虹教练笔记',av:'assets/xiaocaihong-mascot.webp',likes:519,body:'普通体重秤只看总重量，节食掉水分和肌肉也会变轻。用八电极体脂秤看五节段肌肉与内脏脂肪，再配合每天晚餐主食减半，21 天就能明显感觉到腰围松了。'},
     {id:'n-egg-2',type:'eat',prodId:'p-egg',h:126,p:'meal',tag:'图文',title:'5 分钟快手减脂早餐：水煮十零鸡蛋配吐司，一上午都不饿',author:'社员林女士',av:'assets/b-av-fam.png',likes:295,body:'早上赶着送娃上班，水煮 2 个十零鸡蛋 + 2 片高钙奶酪吐司，蛋黄很香没有腥味，蛋白质和碳水比例刚好，比吃包子顶饱太多。'},
     {id:'n-spinach-1',type:'origin',prodId:null,h:146,p:'spinach',tag:'视频 01:15',title:'霜打后的有机菠菜有多甜？基地现摘直发全记录',author:'彩虹寻源官',av:'assets/b-av-dad.png',likes:341,body:'经过早晚温差霜打的当季菠菜，茎叶脆甜不涩口。我们采用 308 项农残抽检合格后再采收，冷链直达，收到后沸水焯烫 30 秒去草酸，清炒就很好吃。'},
     {id:'n-oat-1',type:'eat',prodId:'p-oat',h:136,p:'oat',tag:'图文',title:'把白粥换成有机燕麦 2 周，午饭后不再犯困了',author:'社员陈先生',av:'assets/b-av-me.png',likes:264,body:'以前早餐喝白粥配油条，十点就饿、下午犯困。换成 0 蔗糖有机燕麦冲泡鲜奶，膳食纤维够足，血糖稳了很多。'},
@@ -7183,6 +7186,12 @@ const App={
     this.stack.push(id);this._show(id,anim);
   },
   tab(id){this.stack=[id];this._show(id,'fade')},
+  switchAiTab(tab){
+    const id={device:'s-device',chat:this.state.chatScreen||'s-ai-chat',health:'s-health'}[tab];
+    if(this.stack.at(-1)===id) return;
+    this.stack[this.stack.length-1]=id;
+    this._show(id,'fade');
+  },
   back(){
     const cur=this.stack.pop(); const curEl=this.$(cur);
     if(curEl&&curEl.classList.contains('overlay')){curEl.classList.remove('active');return}
@@ -7329,17 +7338,11 @@ function renderChrome(root=document){
   /* V3 适配旧 .main-header */
   root.querySelectorAll('.main-header:not([data-done])').forEach(h=>{
     h.dataset.done=1;const t=h.dataset.tab;
-    if(t==='health'){
-      h.innerHTML=`<button class="menu" onclick="App.back()">${ICON.back}</button>
-        <span class="mh-title">健康档案</span>
-        <button class="mh-devbtn" onclick="App.go('s-device')">智能设备 ›</button>`;
-    } else if(t==='device'){
-      h.innerHTML=`<button class="menu" onclick="App.back()">${ICON.back}</button>
-        <span class="mh-title">智能设备</span>`;
-    } else {
-      h.innerHTML=`<button class="menu" onclick="App.back()">${ICON.back}</button>
-        <span class="mh-title">小彩虹 AI</span>`;
-    }
+    const tabs=[['device','设备'],['chat','对话'],['health','健康']];
+    h.innerHTML=`<button class="menu" aria-label="返回" onclick="App.back()">${ICON.back}</button>
+      <nav class="ai-tabs" aria-label="小彩虹 AI">${tabs.map(([id,label])=>
+        `<button type="button" ${t===id?'aria-current="page"':''} onclick="App.switchAiTab('${id}')">${label}</button>`
+      ).join('')}</nav>`;
   });
   root.querySelectorAll('.nav-bar[data-title]:not([data-done])').forEach(n=>{
     n.dataset.done=1;n.insertAdjacentHTML('afterbegin',`<button class="back" onclick="App.back()">${ICON.back}</button><span class="title">${n.dataset.title}</span>`)});
