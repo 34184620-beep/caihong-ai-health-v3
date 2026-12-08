@@ -5129,9 +5129,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-market-dots button[aria-current="true"]{color:#3D6B15}
 .v3-market-promo-image{display:block;width:100%;height:auto}
 .v3-grp-hero .pic{width:100%;height:100%}
-#v3-home-group .v3-grp-card .v3-grp-hero{height:auto;background:white}
-#v3-home-group .v3-grp-hero .pic{height:auto}
-#v3-home-group .v3-grp-hero .pic img{display:block;width:100%!important;height:auto!important}
+#v3-home-group .v3-grp-card .v3-grp-hero{height:auto;aspect-ratio:16/9;background:white}
+#v3-home-group .v3-grp-hero img{display:block;width:100%;height:100%;object-fit:contain}
 .v3-pd-detail-gallery{margin-top:12px}
 .v3-pd-detail-gallery img{display:block;width:100%;height:auto}
 
@@ -5193,12 +5192,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-mk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #v3-category-grid{grid-template-columns:minmax(0,1fr)}
 #v3-category-grid .v3-pcard{display:grid;grid-template-columns:88px minmax(0,1fr)}
-#v3-category-grid .v3-pcard .im{height:100%;min-height:100px}
+#v3-category-grid .v3-pcard .im{min-width:0;min-height:0}
 #v3-category-grid .v3-pcard .bd{padding:10px 12px}
 #v3-category-grid .v3-pcard .nm{min-height:0;font-size:14px}
 #v3-category-grid .v3-pcard .sub{white-space:normal}
 .v3-pcard{background:#fff;border-radius:12px;border:1px solid #F0F1EC;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
-.v3-pcard .im{width:100%;height:112px;position:relative;overflow:hidden;background:#F7F8F5}
+.v3-pcard .im{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:#F7F8F5}
 .v3-pcard .im .stbadge{position:absolute;left:6px;top:6px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(26,26,26,.82);color:#C6F34B}
 .v3-pcard .bd{padding:8px 8px 9px;display:flex;flex-direction:column;flex:1}
 .v3-pcard .nm{font-size:12.5px;font-weight:700;color:#2B1D17;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
@@ -5284,7 +5283,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-bbar .pri{background:#2B1D17;color:#C6F34B}
 
 /* ================= 商品详情页（主图 -> 彩虹标准 -> 彩虹说(按挂车条件) -> 详情与问AI） ================= */
-.v3-pd-hero{height:236px;background:#F7F8F5;position:relative;overflow:hidden}
+.v3-pd-hero{aspect-ratio:1;background:#F7F8F5;position:relative;overflow:hidden}
 .v3-pd-info{background:#fff;padding:14px 16px;border-bottom:8px solid #F5F6F4}
 .v3-pd-pr{display:flex;align-items:baseline;gap:8px}
 .v3-pd-pr b{font-size:24px;color:#E5483B;font-weight:800}
@@ -6300,7 +6299,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       
       return `<div class="v3-grp-card" data-group-stage="${stage}" onclick="App.openProduct('${p.id}')">
         <div class="v3-grp-hero">
-          <div class="pic" data-p="${p.p}"></div>
+          <img src="assets/home-cover/${p.p}.webp" width="800" height="450" alt="">
         </div>
         <div class="v3-grp-bar"><span>${stage==='ending'?`<strong>${status}</strong>`:status}</span></div>
         <div class="v3-grp-bd">
@@ -7349,16 +7348,16 @@ const App={
 
 /* 商品实景图 */
 const PIMG={
-  'millet':'<img src="assets/pantry-millet.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
-  'grain-set':'<img src="assets/pantry-grain-set.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
-  'flour':'<img src="assets/pantry-flour.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
-  'soy-sauce':'<img src="assets/pantry-soy-sauce.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
-  'vinegar':'<img src="assets/pantry-vinegar.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
-  'perilla-oil':'<img src="assets/pantry-perilla-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
-  'sunflower-oil':'<img src="assets/pantry-sunflower-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
-  'olive-oil':'<img src="assets/pantry-olive-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
-  'camellia-oil':'<img src="assets/pantry-camellia-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
-  shrimp:'<img src="assets/market-shrimp.webp" style="width:100%;height:100%;object-fit:contain;background:#efe6dd">',
+  'millet':'<img src="assets/product-main/millet.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'grain-set':'<img src="assets/product-main/grain-set.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'flour':'<img src="assets/product-main/flour.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'soy-sauce':'<img src="assets/product-main/soy-sauce.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'vinegar':'<img src="assets/product-main/vinegar.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'perilla-oil':'<img src="assets/product-main/perilla-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'sunflower-oil':'<img src="assets/product-main/sunflower-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'olive-oil':'<img src="assets/product-main/olive-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'camellia-oil':'<img src="assets/product-main/camellia-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  shrimp:'<img src="assets/product-main/shrimp.webp" style="width:100%;height:100%;object-fit:contain;background:#efe6dd">',
   egg:'<img src="assets/prod-egg.jpg" style="width:100%;height:100%;object-fit:cover">',
   oat:'<img src="assets/prod-oat.jpg" style="width:100%;height:100%;object-fit:cover">',
   milk:'<img src="assets/prod-milk.jpg" style="width:100%;height:100%;object-fit:cover">',
