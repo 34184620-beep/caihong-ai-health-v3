@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彩虹星球 · V3.0 原生 AI 电商小程序页面总览</title>
+<style>
+:root{
+  --ink:#2B1D17;--sub:#6B6058;--line:#E3E5E3;--bg:#F4F5F4;
+  --card:#FFFFFF;--accent:#3d6b15;--accent-bg:#F3FADF;
+  --phone-w:375px;--phone-h:812px;
+  --font:-apple-system,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.topbar{flex:none;height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:14px}
+.topbar .rainbow{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#e74c3c,#e67e22,#f1c40f,#2ecc71,#3498db,#9b59b6)}
+.topbar h1{font-size:17px;font-weight:800;letter-spacing:.3px}
+.topbar .badge{font-size:12px;font-weight:700;padding:5px 12px;border-radius:13px;background:#1A1A1A;color:#C6F34B}
+.topbar .desc{font-size:13px;color:var(--sub);margin-left:4px}
+.main{flex:1;display:flex;overflow:hidden}
+.sidebar{width:308px;flex:none;border-right:1px solid var(--line);background:#fff;overflow-y:auto;padding:0 0 32px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.sidebar .total{padding:14px 20px 12px;font-size:12px;color:var(--sub);border-bottom:1px solid var(--line);line-height:1.5}
+.sidebar .total b{color:var(--accent);font-size:13.5px}
+.grp-head{padding:14px 20px 6px;font-size:11px;font-weight:700;letter-spacing:1px;color:#6E5F54;display:flex;align-items:center;gap:8px}
+.grp-head .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.page-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;font-size:13.5px;color:var(--ink);transition:background .12s;position:relative}
+.page-item:hover{background:var(--accent-bg)}
+.page-item.on{background:var(--accent-bg);font-weight:600}
+.page-item.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:0 2px 2px 0}
+.page-item .num{width:22px;height:22px;border-radius:6px;background:#ECEEEC;color:var(--sub);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.page-item.on .num{background:var(--accent);color:#fff}
+.page-item .name{flex:1;line-height:1.4}
+.page-item .newtag{font-size:10px;padding:1px 5px;border-radius:4px;background:#1A1A1A;color:#C6F34B;font-weight:700;flex:none}
+.content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.info-bar{flex:none;height:52px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;padding:0 28px;gap:14px}
+.info-bar .pg-name{font-size:15.5px;font-weight:700}
+.info-bar .pg-id{font-size:12px;color:var(--sub);font-family:monospace}
+.info-bar .pg-grp{font-size:12px;padding:4px 10px;border-radius:6px;background:var(--accent-bg);color:var(--accent);font-weight:600}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:48px;overflow:hidden;padding:24px}
+.phone-box{flex:none;position:relative}
+.phone-wrap{position:absolute;left:0;top:0;transform-origin:0 0}
+.phone-shell{width:calc(var(--phone-w) + 20px);height:calc(var(--phone-h) + 20px);background:#111;border-radius:50px;padding:10px;box-shadow:0 32px 80px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone-iframe{width:var(--phone-w);height:var(--phone-h);border:none;border-radius:40px;display:block;background:#F5F5F5}
+.home-bar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#222;pointer-events:none}
+.panel{width:296px;flex:none;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:100%}
+.panel::-webkit-scrollbar{width:4px}
+.panel::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.panel .p-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.panel .p-card h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--accent)}
+.panel .p-card p{font-size:13px;line-height:1.65;color:var(--sub)}
+.panel .p-card .feat{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.panel .p-card .f{font-size:12.5px;color:var(--ink);line-height:1.55;padding:9px 12px;background:var(--bg);border-radius:6px}
+.panel .p-card .f b{display:block;font-size:12px;color:var(--accent);margin-bottom:2px}
+.panel .p-card .f.demo-link{color:var(--accent);border:1px solid #DCECC0;background:#F9FDEF;cursor:pointer;font-weight:600}
+.panel .p-card .f.demo-link:hover{background:var(--accent-bg)}
+/* 分享版：手机保留页面切换与交互原型 */
+.mobile-pages{display:none}
+@media(max-width:760px){
+ .topbar{height:48px;padding:0 12px;gap:8px}.topbar h1{font-size:13px}.topbar .rainbow{width:22px;height:22px;flex:none}.topbar .badge,.topbar .desc{display:none}
+ .sidebar,.panel{display:none}.info-bar{height:48px;padding:0 10px;gap:6px}.info-bar .pg-name,.info-bar .pg-id,.info-bar .pg-grp{display:none}
+ .mobile-pages{display:block;width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;background:white;padding:6px;color:var(--ink)}
+ .stage{padding:8px;gap:0}.content{min-width:0}.phone-shell{box-shadow:none}
+}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<div class="topbar">
+  <div class="rainbow"></div>
+  <h1>彩虹星球 · V3.0 原生 AI 电商小程序产品方案</h1>
+  <span class="badge">吃得对，比吃得好更重要</span>
+  <span class="desc">共 <b id="total-count">—</b> 个核心页面 · 手机内所有按钮均可真实交互</span>
+</div>
+<div class="main">
+  <nav class="sidebar">
+    <div class="total"><b>V3.0 升级亮点</b>：底部 5 导航（居中凸起小彩虹 AI）、彩虹市集（搜索、横向商品分类与严选货架）、仅社员可见的「社员好物馆」（积分兑换/直购 + 外部初选测款晋级）、详情页「问小彩虹」与原生交易闭环。</div>
+    <div id="page-list"></div>
+  </nav>
+  <div class="content">
+    <div class="info-bar">
+      <select class="mobile-pages" id="mobile-pages" aria-label="切换演示页面"></select>
+      <span class="pg-name" id="pg-name">首页（AI 健康电商）</span>
+      <span class="pg-id" id="pg-id">#s-home</span>
+      <span class="pg-grp" id="pg-grp">V3 核心主流程</span>
+    </div>
+    <div class="stage">
+      <div class="phone-box" id="phone-box"><div class="phone-wrap" id="phone-wrap">
+        <div class="phone-shell">
+          <iframe class="phone-iframe" id="proto-frame" src="prototype-mp/index.html#s-home"></iframe>
+        </div>
+        <div class="home-bar"></div>
+      </div></div>
+      <div class="panel" id="side-panel"></div>
+    </div>
+  </div>
+</div>
+<script>
+const GROUPS = [
+  { label:'V3 核心 AI 电商主流程', pages:[
+    { id:'s-home', title:'首页（彩虹星球）', isNew:true, fn:'沉浸陪伴首屏 · 可点气泡 · 体重、饮食和睡眠 · 正在开团',
+      desc:'吸收轻智友式高留存沉浸首屏与彩虹健康电商闭环：上半屏为自然光景与卡通数字人 + 5 颗可真实点击收集的气泡（社员加彩虹值，普通用户纯打卡）+ 右侧悬浮轻图标 + 4 个快捷入口；下半屏依次承接体重管理目标（联动 AI 体脂秤）、均衡饮食与身体恢复摘要、正在开团（今日主推、即将结束、活动预告）。',
+      feats:[{h:'沉浸首屏 + 气泡收集爽感',b:'点击气泡演示收集打卡能量，彩虹值在档案下方独立展示'},{h:'体重、饮食和睡眠',b:'体脂秤目标对比，饮食摘要直达账本，身体恢复包含手环未连接、等待同步与已同步三种演示状态'},{h:'正在开团',b:'三个栏目各自展示通栏大图商品卡'}] },
+    { id:'s-market', title:'彩虹市集', isNew:true, fn:'常用分类 · 产地专题 · 双列食材',
+      desc:'顶部搜索与购物车，下方是一排四个带实物图的常用分类，点展开显示其余四类。产地专题连接合作社溯源，随后展示双列食材。主推与开团在首页。',
+      feats:[{h:'首页逛食材',b:'首排四个常用分类，支持展开和收起，产地专题直接连接溯源内容。'},{h:'分类单独找货',b:'分类与搜索进入独立页面，左边类目，右边以单列横卡显示商品。'}] },
+    { id:'s-market-categories', title:'商品分类与搜索', fn:'左侧分类 · 右侧单列商品',
+      desc:'可按商品类别切换，或直接用关键词查找。商品卡展示身份、规格、价格和加购入口。' },
+    { id:'s-member-hall', title:'积分商城（社员专属 · 积分兑换）', isNew:true, fn:'仅社员可见 · 「我的」社员权益入口 · 积分兑换与直接支付',
+      desc:'独立社员专属频道，入口统一收口在「我的」页社员权益区，首页与市集不外露，普通用户全站不可见。汇集自营兑换品与外部初选品，支持积分兑换与直接微信支付；外部初选品挂「初选|品牌名」双拼标，经社员实测达标后方可晋级主站「彩虹严选」。',
+      feats:[{h:'社员专属强隔离',b:'全馆及详情页强标识「社员专属」，切换普通用户视角自动隐藏全部入口与商品'},{h:'积分兑换与直接支付双通',b:'支持纯积分兑换、积分+现金与直接微信支付，兑换后实时扣减购物积分'},{h:'外部初选测款晋级闭环',b:'外部品附带社员实测进度与推荐进主站投票，达标方可进入主站精选'}] },
+    { id:'s-product-detail', title:'商品详情（标准 / 彩虹说 / 问AI）', isNew:true, fn:'主图 → 彩虹标准 → 彩虹说(按挂车) → 详情与问小彩虹',
+      desc:'严格按信任顺序排布：① 主图与价格 → ②「彩虹标准」横滑检测报告（带已检测印章）→ ③「彩虹说」溯源与实测笔记（仅挂车该商品时自动出现，未挂车则不显示）→ ④ 商品详情与「问小彩虹」。',
+      feats:[{h:'彩虹标准（检测报告）',b:'横滑查看各批次抽检结论，原型展示抽检摘要，报告原件需接入'},{h:'彩虹说（条件挂车联动）',b:'十零鸡蛋/体脂秤有挂车笔记会自动出现；大宇电饭煲/汇柒鲜未挂车则自动隐藏'},{h:'问小彩虹',b:'详情区卡片 + 右下悬浮入口，小程序内直接弹出半屏解答，不跳出不流失'}] },
+    { id:'s-rainbow-say', title:'合作社 · 彩虹说', isNew:true, fn:'合作社介绍与信件轮播 · 十六大基地 · 产地实况 · 反向定制 · 政企合作与共建',
+      desc:'快捷入口下方、「彩虹说」上方设置「反向定制」专区。通栏大图卡可横滑切换多个项目，也可点击左右箭头切换。每款展示目标份数、已认领份数与筹备状态。参考小红书双列瀑布流，沉淀基地溯源、打样故事与社员吃法笔记。支持挂车关联商品，挂车后既可在笔记底部直达商品，也会自动出现在对应商品详情页的「彩虹说」栏目下。',
+      feats:[{h:'内容种草闭环',b:'支持按基地溯源 / 打样故事 / 社员吃法筛选，挂车笔记带价格角标'}] },
+    { id:'s-coop-demand', title:'反向定制需求', isNew:true, fn:'征集需求 · 汇总意向 · 产地评估与打样',
+      desc:'用户提出想要的食材、规格或配料要求。合作社汇总相近需求，结合产地供应和起订量评估打样。原型演示需求提交，无需付款。' },
+    { id:'s-note-detail', title:'彩虹说笔记详情（挂车）', isNew:true, fn:'溯源故事全文 · 底部挂车直达商品',
+      desc:'笔记全文页，挂车笔记底部展示对应商品卡（含统一双拼品牌标），一键直达商品详情页。',
+      feats:[{h:'双向打通',b:'商品页看彩虹说笔记 → 笔记页挂车回商品页'}] },
+    { id:'s-plan-hub', title:'AI 健康方案中心（执行 + 方案库）', isNew:true, fn:'正在执行的活计划 · 今日可勾选清单 · 6 套方案随时切换',
+      desc:'点击首页金刚位「AI方案」进入。告别纯卖货页：上半区展示当前正在执行的周期方案、进度条、今日吃动测可勾选清单以及「让小彩虹临时微调」；下半区提供全部 6 套按痛点分类的方案库，可随时预览并切换开启。',
+      feats:[{h:'活的健康执行计划',b:'支持今日任务真实勾选打卡，遇到外食应酬可一键让小彩虹微调食谱'},{h:'6 套全人群方案库',b:'覆盖减脂控糖、全家早餐、深睡恢复、宝妈儿童、老人养护，标明当前进行中'}] },
+    { id:'s-plan-detail', title:'AI 健康方案详情页', isNew:true, fn:'一日示范餐单 · 阶段变化节点 · 可选顺手配齐食材',
+      desc:'聚焦“怎么吃、怎么测、能看到什么变化”：包含一日三餐示范餐单、第 7/14/21 天阶段体感目标与每日要点；底部主按钮为「开启此方案（加入每日计划）」，对应食材退居轻量可选的干净替换建议，不硬卖货。',
+      feats:[{h:'去硬卖货感',b:'主角是示范餐单与开启每日计划，同款食材作为可选替换包按需顺手配齐'}] },
+    { id:'s-cart', title:'购物车与结算', isNew:true, fn:'多品勾选 · 社员价自动核算 · 微信支付',
+      desc:'原生购物车，支持数量增减、单选、按社员/普通用户身份自动切换价格并唤起微信支付。',
+      feats:[{h:'三态价格联动',b:'社员/社长自动按社员价核算，普通用户仅展示普通价'}] },
+    { id:'s-mine', title:'我的（订单与资产）', isNew:true, fn:'一级页外露订单五态 · 社员权益 · 积分商城',
+      desc:'释放电商与社员核心资产：身份下方依次是社员权益与积分商城、我的订单、我的工具；数据中心和店铺海报归入我的工具。',
+      feats:[{h:'资产与好物馆闭环',b:'购物积分进入明细，积分商城默认展示积分兑换，普通用户不显示'}] }
+  ]},
+  { label:'小彩虹 AI（底栏居中凸起入口）', pages:[
+    { id:'s-ai-chat', title:'小彩虹 AI 教练（独立全屏）', isNew:true, fn:'全站 1 秒呼出 · 输入框上方 3 技能胶囊',
+      desc:'点击底栏正中凸起的小彩虹头像进入独立全屏对话页。保留「教你怎么问」引导卡，并在输入框上方常驻「拍餐识热量 / 拍配料查添加 / AI 读报告 / 健康任务」技能胶囊。',
+      feats:[{h:'拍配料查添加',b:'扫超市食品配料表指出添加剂风险，自然推荐彩虹无添加替代品'},{h:'对话直连原生商品',b:'对话推荐卡片点击直进原生商品详情页，零跳出'}] },
+    { id:'s-chat-recommend', title:'对话中推荐商品', fn:'AI 导购闭环',
+      desc:'聊到早餐来不及吃，先给膳食建议，再出带统一双拼品牌标的商品卡，点击直达原生详情页。',
+      feats:[{h:'统一品牌标',b:'卡片已同步升级为「自营 | 彩虹星球」双拼胶囊'}] },
+    { id:'s-chat-diet', title:'拍照记饮食（对话）', fn:'拍餐识热量',
+      desc:'拍照识别食材与热量并写入营养日记。',
+      feats:[{h:'拍照即记录',b:'自动拆解主食、蔬菜与蛋白热量'}] },
+    { id:'s-chat-scale', title:'体脂秤测量提醒', fn:'硬件数据联动',
+      desc:'体脂秤同步后自动推送解读，并给出降内脂饮食追问入口。',
+      feats:[{h:'数据驱动方案',b:'上秤结果直接成为 AI 教练推荐方案的依据'}] },
+    { id:'s-chat-order', title:'对话中查订单物流', fn:'订单与售后协同',
+      desc:'对话中直接查询本人订单轨迹，支持展开完整冷链节点。',
+      feats:[{h:'原生订单打通',b:'可一键跳入原生订单详情页'}] }
+  ]},
+  { label:'健康与设备（合并一级入口）', pages:[
+    { id:'s-health', title:'健康档案（含设备入口）', fn:'全家健康数据 · 智能设备合并入口',
+      desc:'原「健康」与「设备」合并，顶部右上角直接挂「智能设备 ›」入口，释放一级底栏位给彩虹市集与我的。',
+      feats:[{h:'多成员切换',b:'支持本人、妈妈、爸爸健康数据与体成分查看'}] },
+    { id:'s-device', title:'智能设备管理', fn:'体脂秤 / 手环 / 血糖仪',
+      desc:'管理已绑定硬件，支持选择测量成员与播放操作教程。',
+      feats:[{h:'体脂秤直连',b:'每日首次同步完成健康任务'}] },
+    { id:'s-body-week', title:'身体成分趋势', fn:'周 / 月趋势图表',
+      desc:'展示体重、体脂率、内脏脂肪等指标变化曲线。',
+      feats:[{h:'变化可见',b:'用长期趋势验证“吃得对”的真实改善'}] },
+    { id:'s-nutri-day', title:'营养记录（天）', fn:'AI 营养评分与三餐占比',
+      desc:'展示今日摄入进度、抗炎控糖评分与四大营养素达标情况。',
+      feats:[{h:'抗炎控糖维度',b:'与首页控糖抗炎解决方案深度呼应'}] }
+  ]},
+  { label:'订单、彩虹值与账号', pages:[
+    { id:'s-order-list', title:'我的订单', fn:'原生订单列表',
+      desc:'展示全部/待发货/运输中/已完成订单，点击查看物流与详情。',
+      feats:[{h:'原生闭环',b:'支付完成后自动流转至此'}] },
+    { id:'s-rainbow', title:'我的彩虹值', fn:'健康与消费贡献记账',
+      desc:'展示今天、本周、历史累计彩虹值明细（普通用户自动隐藏）。',
+      feats:[{h:'合规边界',b:'普通用户不展示任何彩虹值与社员价'}] },
+    { id:'s-task-center', title:'健康任务中心', fn:'每日打卡与激励',
+      desc:'每日打卡、完成健康任务、硬件测量与有效对话任务列表。',
+      feats:[{h:'日更留存',b:'提升小程序日活与复购粘性'}] },
+    { id:'s-member-badge', title:'用户身份与权益', fn:'三态身份说明',
+      desc:'展示普通用户、社员、社长三态权益边界，可点击实时切换全局视角。',
+      feats:[{h:'一键切换视角',b:'验证普通用户零社员价/零彩虹值合规表现'}] }
+  ]}
+];
+const list=document.getElementById('page-list');
+const frame=document.getElementById('proto-frame');
+const allPages=[];
+let cur;
+GROUPS.forEach(g=>{
+  const head=document.createElement('div');
+  head.className='grp-head';
+  head.innerHTML=`<span class="dot"></span>${g.label}`;
+  list.appendChild(head);
+  g.pages.forEach(p=>{
+    p.group=g.label;
+    p.n=allPages.push(p);
+    const item=document.createElement('div');
+    item.className='page-item';
+    item.dataset.id=p.id;
+    item.innerHTML=`<span class="num">${p.n}</span><span class="name">${p.title}</span>${p.isNew?'<span class="newtag">V3</span>':''}`;
+    item.onclick=()=>goPage(p);
+    list.appendChild(item);
+  });
+});
+document.getElementById('total-count').textContent=allPages.length;
+const mobilePages=document.getElementById('mobile-pages');
+GROUPS.forEach(g=>{const group=document.createElement('optgroup');group.label=g.label;g.pages.forEach(p=>{const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.n+' · '+p.title;group.appendChild(opt)});mobilePages.appendChild(group)});
+mobilePages.onchange=()=>{const p=allPages.find(p=>p.id===mobilePages.value);if(p)goPage(p)};
+function goPage(p){
+  cur=p;
+  mobilePages.value=p.id;
+  document.querySelectorAll('.page-item').forEach(el=>el.classList.toggle('on',el.dataset.id===p.id));
+  document.getElementById('pg-name').textContent=p.title;
+  document.getElementById('pg-id').textContent='#'+p.id;
+  document.getElementById('pg-grp').textContent=p.group;
+  frame.src=`prototype-mp/index.html?p=${p.id}&v=${Date.now()}#${p.id}`;
+  history.replaceState(null,'','#'+p.id);
+  renderPanel(p);
+}
+function renderPanel(p){
+  const quickCard=p.id==='s-home'?`
+    <div class="p-card">
+      <h3>快速体验 V3 核心链路</h3>
+      <div class="feat">
+        <div class="f demo-link" data-go="s-market">逛彩虹市集（彩虹严选）→</div>
+        <div class="f demo-link" data-go="s-member-hall">进社员好物馆（社员专属 · 积分兑换与测款）→</div>
+        <div class="f demo-link" data-go="s-plan-hub">进 AI 健康方案中心（今日打卡 + 6 套方案）→</div>
+        <div class="f demo-link" data-go="s-product-detail">体验商品详情「问小彩虹」半屏解读 →</div>
+        <div class="f demo-link" data-go="s-ai-chat">打开居中凸起「小彩虹 AI」全屏对话 →</div>
+      </div>
+    </div>`:'';
+  document.getElementById('side-panel').innerHTML=`
+    <div class="p-card">
+      <h3>页面说明</h3>
+      <p>${p.desc}</p>
+      <div class="feat">${(p.feats||[]).map(f=>`<div class="f"><b>${f.h}</b>${f.b}</div>`).join('')}</div>
+    </div>
+    ${quickCard}
+    <div class="p-card">
+      <h3>对应核心能力</h3>
+      <div class="feat"><div class="f">${p.fn}</div></div>
+    </div>
+    <div class="p-card">
+      <h3>翻页导航</h3>
+      <div class="feat"><div class="f">第 ${p.n} 页 · 共 ${allPages.length} 页（支持键盘 ← → 翻页）</div></div>
+    </div>`;
+  document.querySelectorAll('#side-panel .demo-link').forEach(el=>{
+    el.onclick=()=>{const id=el.dataset.go;const target=allPages.find(x=>x.id===id);if(target)goPage(target)};
+  });
+}
+cur=allPages.find(p=>p.id===location.hash.slice(1))||allPages[0];
+document.addEventListener('keydown',e=>{
+  const i=allPages.indexOf(cur);
+  if(e.key==='ArrowDown'||e.key==='ArrowRight') cur=allPages[Math.min(i+1,allPages.length-1)];
+  else if(e.key==='ArrowUp'||e.key==='ArrowLeft') cur=allPages[Math.max(i-1,0)];
+  else return;
+  e.preventDefault();goPage(cur);
+});
+goPage(cur);
+const PW=395,PH=832;
+function fitPhone(){
+  const stage=document.querySelector('.stage');
+  const mobile=matchMedia("(max-width:760px)").matches;
+  const k=Math.max(.1,Math.min(1,(stage.clientHeight-(mobile?16:48))/PH,(stage.clientWidth-(mobile?16:48))/PW));
+  document.getElementById('phone-wrap').style.transform=`scale(${k})`;
+  Object.assign(document.getElementById('phone-box').style,{width:PW*k+'px',height:PH*k+'px'});
+}
+addEventListener('resize',fitPhone);fitPhone();
+</script>
+</body>
+</html>
