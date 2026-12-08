@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -22,6 +23,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: 等待发布包可读取
+        uses: actions/github-script@v7
+        with:
+          script: |
+            for (let attempt = 0; attempt < 20; attempt++) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner, repo: context.repo.repo, run_id: context.runId
+              });
+              if (data.artifacts.some(a => a.name === 'github-pages' && !a.expired)) return;
+              await new Promise(resolve => setTimeout(resolve, 3000));
+            }
+            throw new Error('发布包尚未可读取，请重跑发布流程');
       - name: 发布
         id: deployment
         uses: actions/deploy-pages@v4
