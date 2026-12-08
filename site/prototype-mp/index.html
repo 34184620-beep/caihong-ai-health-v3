@@ -5126,7 +5126,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 .v3-market-dots{display:flex;gap:5px;justify-content:center}
 .v3-market-dots button{color:#A5A897;width:26px;height:26px;font-size:12px}
 .v3-market-dots button[aria-current="true"]{color:#3D6B15}
-.v3-market-promo-image{display:block;width:100%;height:auto}
 .v3-grp-hero .pic{width:100%;height:100%}
 #v3-home-group .v3-grp-card .v3-grp-hero{height:auto;aspect-ratio:16/9;background:white}
 #v3-home-group .v3-grp-hero img{display:block;width:100%;height:100%;object-fit:contain}
@@ -5269,6 +5268,11 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 /* ================= 商品详情页（主图 -> 彩虹标准 -> 彩虹说(按挂车条件) -> 详情与问AI） ================= */
 .v3-pd-hero{aspect-ratio:1;background:#F7F8F5;position:relative;overflow:hidden}
+.v3-pd-hero>img{display:block;width:100%;height:100%;object-fit:contain}
+.v3-pd-gallery-nav{position:absolute;bottom:10px;right:12px;display:flex;align-items:center;gap:8px;padding:3px;background:#fff;border-radius:20px;font-size:12px;box-shadow:0 2px 8px #0002}
+.v3-pd-gallery-nav button{width:32px;height:32px;border-radius:50%;background:#F4F5EF;color:#325123;font-size:19px}
+.v3-pd-gallery-nav button:disabled{opacity:.35}
+.v3-price-note{display:inline-block;color:#6B5739;font-size:11px;font-weight:600}
 .v3-pd-info{background:#fff;padding:14px 16px;border-bottom:8px solid #F5F6F4}
 .v3-pd-pr{display:flex;align-items:baseline;gap:8px}
 .v3-pd-pr b{font-size:24px;color:#E5483B;font-weight:800}
@@ -5603,7 +5607,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="v3-mk-right">
       <section class="v3-market-banners" id="v3-market-banners" aria-label="市集推荐">
         <button class="v3-market-banner" type="button" onclick="App.openProduct('p-shrimp')"><img src="assets/market-shrimp.webp" alt="彩虹有机熟冻盐田虾"></button>
-        <button class="v3-market-banner" type="button" onclick="App.go('s-market-turmeric')" hidden><img src="assets/market-turmeric.webp" alt="彩虹定制姜黄片"></button>
+        <button class="v3-market-banner" type="button" onclick="App.openProduct('p-turmeric')" hidden><img src="assets/market-turmeric.webp" alt="彩虹定制姜黄片"></button>
         <div class="v3-market-dots" aria-label="切换市集推荐">
           <button type="button" aria-label="盐田虾" aria-current="true">●</button>
           <button type="button" aria-label="姜黄片" aria-current="false">●</button>
@@ -5611,15 +5615,6 @@ document.addEventListener('DOMContentLoaded',()=>{
       </section>
       <div class="v3-mk-grid" id="v3-mk-grid"></div>
     </div>
-  </div>
-</section>
-
-<section class="screen" id="s-market-turmeric" data-title="彩虹定制姜黄片" data-group="V3 核心主流程">
-  <div class="status-bar" data-time="9:41"></div>
-  <div class="nav-bar" data-title="彩虹定制姜黄片"></div>
-  <div class="scroll">
-    <img class="v3-market-promo-image" src="assets/product-main/turmeric.webp" width="800" height="800" alt="彩虹定制姜黄片商品主图">
-    <div class="v3-box"><h4>彩虹定制姜黄片</h4><p>净含量 60g/瓶，每片 0.8g</p><p>价格待确认</p></div>
   </div>
 </section>
 
@@ -6063,14 +6058,21 @@ document.addEventListener('DOMContentLoaded',()=>{
     ...product,mode:'spot',tagL:'自营',tagR:'彩虹星球',sub:product.sku,reports:[],
     detail:'规格：'+product.sku,askQ:'这款商品是什么规格？',askA:'<p>'+product.sku+'</p>'
   }));
+  const suppliedProducts=[
+    {"id":"p-astragalus","name":"彩虹定制黄芪含片","sku":"22g（22片）/盒","mp":69,"np":79,"p":"astragalus","categories":["nutrition"],"priceNote":"演示价","mainCount":7,"detailCount":10},
+    {"id":"p-raw-shrimp","name":"彩虹有机盐田生虾","sku":"300g/盒","mp":49,"np":59,"p":"raw-shrimp","categories":["protein"],"priceNote":"演示价","mainCount":7,"detailCount":16},
+    {"id":"p-turmeric","name":"彩虹定制姜黄片","sku":"60g/瓶 · 0.8g/片","mp":119,"np":139,"p":"turmeric","categories":["nutrition"],"priceNote":"演示价","mainCount":6,"detailCount":14},
+    {"id":"p-krill-oil","name":"彩虹定制南极磷虾油凝胶糖果","sku":"42g（60粒）/盒","mp":201,"np":229,"p":"krill-oil","categories":["nutrition"],"priceNote":"参考价","mainCount":6,"detailCount":13},
+    {"id":"p-scale","name":"彩虹星球合作社八电极 AI 体脂秤","sku":"1 台 · 含 1 年 AI 健康教练","mp":399,"np":399,"p":"scale","categories":["lifestyle"],"priceNote":"","mainCount":7,"detailCount":10}
+  ].map(product=>({
+    ...product,mode:'spot',tagL:'自营',tagR:'彩虹星球',sub:'',reports:[],
+    detail:'规格：'+product.sku,askQ:'这款商品是什么规格？',askA:'<p>'+product.sku+'</p>'
+  }));
   const CATALOG=[
+    ...suppliedProducts,
     ...pantryProducts,
     {id:'p-shrimp',mode:'spot',cat:'protein',categories:['protein'],name:'彩虹有机熟冻盐田虾（20头）',sku:'300g × 4 盒',mp:139,np:159.9,p:'shrimp',tagL:'自营',tagR:'彩虹星球',sub:'熟冻盐田虾 · 300g × 4 盒',reports:[],detail:'本规格为 300g × 4 盒。',askQ:'这款盐田虾是什么规格？',askA:'<p>这款熟冻盐田虾为 300g × 4 盒。</p>'},
     {id:'p-toast',mode:'spot',cat:'breakfast',categories:['breakfast','bakery'],name:'彩虹星球合作社高钙奶酪吐司',sku:'60g/袋 × 10 片',mp:43,np:49.9,p:'breakfast',tagL:'自营',tagR:'彩虹星球',sub:'原味高钙奶酪吐司 · 10 片装',reports:[],detail:'原味高钙奶酪吐司，每片独立包装。',askQ:'这款吐司是什么规格？',askA:'<p>每袋 60g，共 10 片。</p>'},
-    {id:'p-scale',mode:'spot',cat:'hardware',name:'AI 健康教练 + 八电极智能体脂秤',sku:'体脂秤 + 1 年 AI 健康教练',mp:399,np:399,p:'scale',tagL:'自营',tagR:'彩虹星球',sub:'蓝牙直连小程序 · 28 项体成分精准测量',
-      reports:[{no:'第 4 次',date:'2026.11.20',res:'通过国家计量器具精度复核'},{no:'第 3 次',date:'2026.10.15',res:'八电极电极片安全与稳定性合格'}],
-      detail:'采用八电极手脚双回路测量技术，精准区分肌肉、脂肪与内脏脂肪等级。每次上秤自动同步至小程序健康档案，小彩虹根据你的变化趋势每天给出饮食建议。',
-      askQ:'这台八电极体脂秤和普通体重秤有什么区别？适合全家一起用吗？',askA:'<p><b>主要区别：</b>普通秤只能估算下肢脂肪，八电极通过手脚双回路测量全身肌肉与内脏脂肪，能看清减下去的是脂肪还是肌肉。</p><p><b>全家共用：</b>支持添加本人、父母与孩子多成员档案，各自数据分开记录。</p>'},
     {id:'p-egg',mode:'spot',cat:'breakfast',name:'彩虹星球合作社 十零鸡蛋',sku:'30 枚/盒 · 净重 1.5kg · 顺丰速递',mp:69,np:79,p:'egg',tagL:'自营',tagR:'彩虹星球',sub:'全自动化无抗笼养 · 吃有机玉米和有机豆饼口粮',
       reports:[{no:'第 12 次',date:'2026.11.27',res:'未检出产蛋期禁用抗生素与激素'},{no:'第 11 次',date:'2026.11.02',res:'通过农残、重金属及致病菌全项抽检'}],
       detail:'采用海拔 800 米太行山全自动化智能环控无抗笼养，喂食经转基因位点检测的有机玉米与有机豆饼口粮，搭配 3 次净化深井水。收蛋后经晾置及 15 道清洁、覆油、UV 杀菌、AI 光检与超声波裂纹筛查工序，48 小时内顺丰发出。',
@@ -6129,6 +6131,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   const btagHtml=p=>`<span class="v3-btag"><span class="l">${p.tagL}</span><span class="r">${p.tagR}</span></span>`;
   const priceOf=p=>App.isMember()?p.mp:p.np;
+  const priceNoteHtml=p=>p.priceNote?`<span class="v3-price-note">${p.priceNote}</span>`:'';
+  const mainGalleryPath=(product,index)=>index===1
+    ? `assets/product-main/${product.p}.webp`
+    : `assets/product-gallery/${product.p}/${String(index).padStart(2,'0')}.webp`;
+
   const hallPtText=p=>p.ptCash>0?`${p.pts} 积分 + ¥${p.ptCash}`:`${p.pts} 积分全额兑`;
   /* 统一双价格渲染：社员展示售价 + 社员价，普通用户严格仅展示普通售价 */
   const dualPriceHtml=p=>{
@@ -6285,7 +6292,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   App.on('s-rainbow-say',renderNotes);
 
   /* ---------- 市集（彩虹严选 · 横向商品分类，严防好物馆商品混入主站） ---------- */
-  const CATS=[['all','全部商品'],['breakfast','营养早餐'],['produce','水果蔬菜'],['protein','优质蛋白'],['pantry','米面粮油'],['bakery','面点烘焙'],['drinks','坚果饮品'],['beauty','纯净美妆'],['lifestyle','生活好物']];
+  const CATS=[['all','全部商品'],['breakfast','营养早餐'],['produce','水果蔬菜'],['protein','优质蛋白'],['pantry','米面粮油'],['bakery','面点烘焙'],['drinks','坚果饮品'],['beauty','纯净美妆'],['lifestyle','生活好物'],['nutrition','营养补充']];
   const marketCategoriesByProduct={
     'p-egg':['breakfast','protein'],
 
@@ -6317,7 +6324,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const grid=$(browsing?'v3-mk-grid':'v3-category-grid');
     const list=CATALOG.filter(x=>{
       if(x.hallOnly||x.mode!=='spot') return false;
-      if(browsing) return x.id!=='p-scale';
+      if(browsing) return true;
       if(mkCat!=='all' && !(x.categories||marketCategoriesByProduct[x.id])?.includes(mkCat)) return false;
       return !mkQ||[x.name,x.sku,x.sub,x.tagR].join(' ').toLowerCase().includes(mkQ.toLowerCase());
     });
@@ -6326,14 +6333,14 @@ document.addEventListener('DOMContentLoaded',()=>{
       $('v3-category-count').textContent='共 '+list.length+' 件商品';
     }
     if(browsing){
-      const preferred=['p-shrimp','p-millet','p-grain-set','p-sunflower-oil','p-egg','p-toast','p-oat',...pantryProducts.map(p=>p.id)];
+      const preferred=[...suppliedProducts.map(p=>p.id),'p-shrimp','p-millet','p-grain-set','p-sunflower-oil','p-egg','p-toast','p-oat',...pantryProducts.map(p=>p.id)];
       list.sort((a,b)=>(preferred.includes(a.id)?preferred.indexOf(a.id):preferred.length)-(preferred.includes(b.id)?preferred.indexOf(b.id):preferred.length));
     }
     grid.innerHTML=list.map(x=>`<div class="v3-pcard" data-pid="${x.id}">
         <div class="im" data-p="${x.p}"></div>
         <div class="bd">
           <div class="nm"><span class="v3-grp-title-tag">${x.tagL==='自营'?'自营':'精选'}</span>${x.id==='p-egg'?'十零鸡蛋':x.name}</div>
-          <div class="sub">${x.sku.split(' · ')[0]}</div>
+          <div class="sub">${x.sku.split(' · ')[0]} ${priceNoteHtml(x)}</div>
           <div class="ft">
             <div>
               ${mem
@@ -6549,7 +6556,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(add){
       e.stopPropagation();
       const p=CATALOG.find(x=>x.id===add.dataset.add);
-      if(p) App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR});
+      if(p) App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR,priceNote:p.priceNote});
       return;
     }
     const card=e.target.closest('[data-pid]');
@@ -6681,7 +6688,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     $('v3-plan-add').onclick=()=>{
       const chosen=prods.filter(p=>planSel[p.id]);
       if(!chosen.length){App.toast('请至少勾选 1 件食材');return}
-      chosen.forEach(p=>App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR},true));
+      chosen.forEach(p=>App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR,priceNote:p.priceNote},true));
       App.mpToast('已加入购物车 '+chosen.length+' 件');
     };
     const startBtn=$('v3-plan-start');
@@ -6727,6 +6734,8 @@ document.addEventListener('DOMContentLoaded',()=>{
           </div>`).join('')}</div>
       </div>`:'';
 
+    const detailCount=p.detailCount||pantryDetailCounts[p.p];
+    const detailDirectory=p.detailCount?'product-detail':'pantry-detail';
     const ownStore=p.tagL==='自营';
     const storeName=ownStore?'彩虹星球合作社':p.tagR;
     const storeProducts=CATALOG.filter(item=>item.mode==='spot'&&(ownStore?item.tagL==='自营':item.tagL!=='自营'&&item.tagR===p.tagR));
@@ -6769,12 +6778,20 @@ document.addEventListener('DOMContentLoaded',()=>{
       </div>`:'';
 
     $('v3-pd-body').innerHTML=`
-      <div class="v3-pd-hero" data-p="${p.p}"></div>
+      ${p.mainCount?`<div class="v3-pd-hero" id="v3-pd-gallery">
+        <img src="${mainGalleryPath(p,1)}" width="800" height="800" alt="${p.name}主图 1">
+        <div class="v3-pd-gallery-nav" aria-label="切换商品主图">
+          <button type="button" data-gallery-step="-1" aria-label="上一张" disabled>‹</button>
+          <output aria-live="polite">1 / ${p.mainCount}</output>
+          <button type="button" data-gallery-step="1" aria-label="下一张">›</button>
+        </div>
+      </div>`:`<div class="v3-pd-hero" data-p="${p.p}"></div>`}
       ${isHall?`<div class="v3-pd-exbar"><span class="l"><i>社员专属</i>社员好物馆 · ${p.hallType==='trial'?'外部初选测款':'自营专属兑换'}</span><span class="r">可用 <b data-points>${App.points}</b> 积分</span></div>`:''}
       <div class="v3-pd-info">
         <div class="v3-pd-title"><span class="v3-grp-title-tag">${p.hallType==='trial'?'测款中':p.tagL==='自营'?'自营':'精选'}</span>${p.id==='p-egg'?'十零鸡蛋':p.name}</div>
         <div class="v3-pd-sub">${p.sku}</div>
         ${priceBlock}
+        ${priceNoteHtml(p)}
         ${sharePointsMarkup}
         <div class="v3-pd-sub">${p.sub}</div>
       </div>
@@ -6808,9 +6825,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="v3-box">
         <h4>商品详情 <small>配料与说明</small></h4>
         <p style="font-size:13.5px;line-height:1.7;color:#444">${p.detail}</p>
-        ${pantryDetailCounts[p.p]?'<div class="v3-pd-detail-gallery">'+Array.from({length:pantryDetailCounts[p.p]},(_,index)=>{
+        ${detailCount?'<div class="v3-pd-detail-gallery">'+Array.from({length:detailCount},(_,index)=>{
           const page=String(index+1).padStart(2,'0');
-          return `<img loading="lazy" decoding="async" src="assets/pantry-detail/${p.p}/${page}.webp" alt="${p.name}详情第 ${index+1} 段">`;
+          return `<img loading="lazy" decoding="async" src="assets/${detailDirectory}/${p.p}/${page}.webp" alt="${p.name}详情第 ${index+1} 段">`;
         }).join('')+'</div>':''}
       </div>
 
@@ -6821,6 +6838,30 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="note">*以上科普来源于公开膳食文献，非疾病诊疗与功效宣传。点击直接在小程序内结合你的健康档案回答。</div>
       </div>`;
     fillP($('v3-pd-body'));
+    const gallery=$('v3-pd-gallery');
+    if(gallery){
+      const image=gallery.querySelector('img');
+      const [prev,next]=gallery.querySelectorAll('button');
+      const position=gallery.querySelector('output');
+      let index=1, startX=0;
+      const move=step=>{
+        const target=index+step;
+        if(target<1||target>p.mainCount) return;
+        index=target;
+        image.src=mainGalleryPath(p,index);
+        image.alt=p.name+'主图 '+index;
+        position.value=index+' / '+p.mainCount;
+        prev.disabled=index===1;
+        next.disabled=index===p.mainCount;
+      };
+      prev.onclick=()=>move(-1);
+      next.onclick=()=>move(1);
+      gallery.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;},{passive:true});
+      gallery.addEventListener('touchend',e=>{
+        const distance=e.changedTouches[0].clientX-startX;
+        if(Math.abs(distance)>40) move(distance<0?1:-1);
+      },{passive:true});
+    }
     const shareToggle=$('v3-share-toggle');
     if(shareToggle){
       shareToggle.onclick=()=>{
@@ -6836,7 +6877,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       $('v3-store-name').textContent=storeName;
       $('v3-store-count').textContent='在售 '+storeProducts.length+' 件商品';
       const grid=$('v3-store-products');
-      grid.innerHTML=storeProducts.map(item=>`<button class="v3-pcard" onclick="App.openProduct('${item.id}')"><div class="im" data-p="${item.p}"></div><div class="bd"><div class="nm">${item.name}</div><div class="pr">¥${priceOf(item)}</div></div></button>`).join('')||'<p>暂无公开在售商品</p>';
+      grid.innerHTML=storeProducts.map(item=>`<button class="v3-pcard" onclick="App.openProduct('${item.id}')"><div class="im" data-p="${item.p}"></div><div class="bd"><div class="nm">${item.name}</div><div class="pr">¥${priceOf(item)} ${priceNoteHtml(item)}</div></div></button>`).join('')||'<p>暂无公开在售商品</p>';
       fillP(grid);
       App.go('s-v3-store');
     };
@@ -6943,7 +6984,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         setTimeout(()=>App.toast('（示意）已调起微信选择好友发送礼物卡片，好友填写地址后即刻发货',2400),1200);
       },{desc:`微信送礼：${p.name} · 实付 ¥${priceOf(p)}`});
     };
-    $('v3-pd-add').onclick=()=>App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR});
+    $('v3-pd-add').onclick=()=>App.addToCart({id:p.id,name:p.name,sku:p.sku,mp:p.mp,np:p.np,p:p.p,tagL:p.tagL,tagR:p.tagR,priceNote:p.priceNote});
     $('v3-pd-buy').onclick=()=>{
       App.authSheet('pay',()=>{
         App.mpToast('支付成功','success',1200);
@@ -6970,7 +7011,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           <div style="margin-top:2px"><span class="v3-btag"><span class="l">${x.tagL}</span><span class="r">${x.tagR}</span></span></div>
           <span>${x.sku}</span>
           <div class="row">
-            <div class="pr">¥${priceOf(x).toFixed(1)}</div>
+            <div class="pr">¥${priceOf(x).toFixed(1)} ${priceNoteHtml(x)}</div>
             <div class="v3-qty"><button data-sub="${i}">-</button><span>${x.qty}</span><button data-plus="${i}">+</button></div>
           </div>
         </div>
@@ -7212,6 +7253,11 @@ const App={
 
 /* 商品实景图 */
 const PIMG={
+  'astragalus':'<img src="assets/product-main/astragalus.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'raw-shrimp':'<img src="assets/product-main/raw-shrimp.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'turmeric':'<img src="assets/product-main/turmeric.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'krill-oil':'<img src="assets/product-main/krill-oil.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
+  'scale':'<img src="assets/product-main/scale.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   'millet':'<img src="assets/product-main/millet.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   'grain-set':'<img src="assets/product-main/grain-set.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
   'flour':'<img src="assets/product-main/flour.webp" style="width:100%;height:100%;object-fit:contain;background:#fff">',
@@ -7230,7 +7276,6 @@ const PIMG={
   snack:'<img src="assets/prod-snack.jpg" style="width:100%;height:100%;object-fit:cover">',
   set:'<img src="assets/prod-oat.jpg" style="width:100%;height:100%;object-fit:cover">',
   meal:'<img src="assets/prod-meal.jpg" style="width:100%;height:100%;object-fit:cover">',
-  scale:'<img src="assets/d1-scale.png" style="width:100%;height:100%;object-fit:contain;background:#F7F9F2;padding:6px">',
   band:'<img src="assets/d1-band.png" style="width:100%;height:100%;object-fit:contain;background:#F7F9F2;padding:6px">',
   'demo-grain':marketDemoPhoto(3),
   'demo-produce':marketDemoPhoto(1),
