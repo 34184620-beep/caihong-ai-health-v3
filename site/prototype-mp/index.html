@@ -5361,7 +5361,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 #v3-pd-bar-std .b1,#v3-pd-bar-std .b2{height:43px;border-radius:9px;margin:0;white-space:nowrap}
 #v3-pd-bar-std .b1{flex:1;background:#EFF7DA;color:#315321}
 #v3-pd-bar-std .b2{flex:1.18;background:#C6F34B;color:#253317}
-#v3-pd-cart{position:absolute;left:54px;top:0;width:44px;height:44px;background:transparent;box-shadow:none}
+.v3-pd-tools{position:absolute;right:12px;bottom:130px;z-index:40;display:grid;gap:8px;pointer-events:none}
+.v3-pd-tools .v3-cart-btn{width:44px;height:44px;border-radius:50%;background:#fff;color:#2B1D17;box-shadow:0 3px 12px #2B1D1720;pointer-events:auto}
+.v3-pd-share-sheet{padding:0 16px 28px}
+.v3-pd-share-sheet input{display:block;width:100%;margin:12px 0;padding:10px;border:1px solid #DFE6D5;border-radius:8px;background:#F6F8F2;color:#315321;font:inherit}
+.v3-pd-share-sheet .share-status{margin:8px 0 0;color:#315321;font-size:12px}
+.v3-pd-share-sheet .share-status:empty{display:none}
 #v3-pd-cart[hidden]{display:none}
 #v3-pd-cart i{right:2px;top:3px}
 .v3-pd-bar .b2{flex:1;height:40px;border-radius:20px;background:#2B1D17;color:#C6F34B;font-size:13.5px;font-weight:700}
@@ -5968,12 +5973,16 @@ document.addEventListener('DOMContentLoaded',()=>{
 <!-- ============ 6. 商品详情页（主图 → 彩虹标准 → 彩虹说[按挂车] → 详情与问AI） ============ -->
 <section class="screen" id="s-product-detail" data-title="商品详情页" data-group="V3 核心主流程">
   <div class="status-bar" data-time="9:41"></div>
-  <div class="nav-bar" data-title="商品详情">
+  <div class="nav-bar" data-title="商品详情"></div>
+  <div class="scroll" style="padding-bottom:52px" id="v3-pd-body"></div>
+  <div class="v3-pd-tools">
     <button id="v3-pd-cart" class="v3-cart-btn" type="button" aria-label="购物车" onclick="App.go('s-cart')">
       <span data-icon="cart" aria-hidden="true"></span><i data-cart-badge aria-hidden="true"></i>
     </button>
+    <button id="v3-pd-share" class="v3-cart-btn" type="button" aria-label="分享商品">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M12 14a8 8 0 0 1 8-8h1m-4-4 4 4-4 4"/></svg>
+    </button>
   </div>
-  <div class="scroll" style="padding-bottom:52px" id="v3-pd-body"></div>
   <button class="v3-float-ask" id="v3-pd-float">✦ 小彩虹AI</button>
   <div class="v3-pd-bar" id="v3-pd-bar-std">
     <button class="ic gift" id="v3-pd-giftbtn">
@@ -5995,6 +6004,13 @@ document.addEventListener('DOMContentLoaded',()=>{
     </button>
     <button class="b1" id="v3-pd-hall-pay">直接支付</button>
     <button class="b2" id="v3-pd-hall-redeem">积分兑换</button>
+  </div>
+  <div class="sheet v3-pd-share-sheet" id="v3-pd-share-sheet">
+    <div class="v3-gift-hd"><b>分享商品</b><button type="button" id="v3-pd-share-close">关闭</button></div>
+    <div id="v3-pd-share-name"></div>
+    <input id="v3-pd-share-link" type="url" aria-label="商品链接" readonly>
+    <button class="btn-light" type="button" id="v3-pd-share-copy">复制链接</button>
+    <p class="share-status" id="v3-pd-share-status" role="status"></p>
   </div>
   <!-- 积分兑换确认弹层 -->
   <div class="sheet v3-redeem-sh" id="v3-redeem-sheet">
@@ -6833,6 +6849,29 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
     const isHall=!!p.hallOnly;
     $('v3-pd-cart').hidden=isHall;
+    const shareSheet=$('v3-pd-share-sheet');
+    const shareLink=$('v3-pd-share-link');
+    const shareStatus=$('v3-pd-share-status');
+    $('v3-pd-share').onclick=()=>{
+      const url=new URL(location.pathname,location.href);
+      url.searchParams.set('product',p.id);
+      url.hash='s-product-detail';
+      shareLink.value=url.href;
+      $('v3-pd-share-name').textContent=p.name;
+      shareStatus.textContent='';
+      App.openSheet(shareSheet);
+    };
+    $('v3-pd-share-close').onclick=()=>App.closeSheet(shareSheet);
+    $('v3-pd-share-copy').onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(shareLink.value);
+        shareStatus.textContent='链接已复制';
+      }catch{
+        shareLink.focus();
+        shareLink.select();
+        shareStatus.textContent=document.execCommand('copy')?'链接已复制':'请复制已选中的商品链接';
+      }
+    };
     $('v3-pd-bar-std').style.display=isHall?'none':'flex';
     $('v3-pd-bar-hall').style.display=isHall?'flex':'none';
 
@@ -7460,6 +7499,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   App.setRole('member');
   App.updateCartBadge();
   const start=location.hash.slice(1);
+  const sharedProduct=new URLSearchParams(location.search).get('product');
+  if(start==='s-product-detail' && sharedProduct) App.state.curProductId=sharedProduct;
   if(start && App.$(start)) App.jump(start);
   else App.jump('s-home');
 });
