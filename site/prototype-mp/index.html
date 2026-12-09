@@ -5361,8 +5361,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 #v3-pd-bar-std .b1,#v3-pd-bar-std .b2{height:43px;border-radius:9px;margin:0;white-space:nowrap}
 #v3-pd-bar-std .b1{flex:1;background:#EFF7DA;color:#315321}
 #v3-pd-bar-std .b2{flex:1.18;background:#C6F34B;color:#253317}
-.v3-pd-price-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.v3-pd-price-row .v3-cart-btn{flex:none;width:34px;height:34px}
+#v3-pd-cart{position:absolute;left:54px;top:0;width:44px;height:44px;background:transparent;box-shadow:none}
+#v3-pd-cart[hidden]{display:none}
+#v3-pd-cart i{right:2px;top:3px}
 .v3-pd-bar .b2{flex:1;height:40px;border-radius:20px;background:#2B1D17;color:#C6F34B;font-size:13.5px;font-weight:700}
 
 /* 微信送礼物半屏弹层 */
@@ -5967,7 +5968,11 @@ document.addEventListener('DOMContentLoaded',()=>{
 <!-- ============ 6. 商品详情页（主图 → 彩虹标准 → 彩虹说[按挂车] → 详情与问AI） ============ -->
 <section class="screen" id="s-product-detail" data-title="商品详情页" data-group="V3 核心主流程">
   <div class="status-bar" data-time="9:41"></div>
-  <div class="nav-bar" data-title="商品详情"></div>
+  <div class="nav-bar" data-title="商品详情">
+    <button id="v3-pd-cart" class="v3-cart-btn" type="button" aria-label="购物车" onclick="App.go('s-cart')">
+      <span data-icon="cart" aria-hidden="true"></span><i data-cart-badge aria-hidden="true"></i>
+    </button>
+  </div>
   <div class="scroll" style="padding-bottom:52px" id="v3-pd-body"></div>
   <button class="v3-float-ask" id="v3-pd-float">✦ 小彩虹AI</button>
   <div class="v3-pd-bar" id="v3-pd-bar-std">
@@ -6827,6 +6832,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       return;
     }
     const isHall=!!p.hallOnly;
+    $('v3-pd-cart').hidden=isHall;
     $('v3-pd-bar-std').style.display=isHall?'none':'flex';
     $('v3-pd-bar-hall').style.display=isHall?'flex':'none';
 
@@ -6893,10 +6899,8 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
       </div>`:'';
 
-    const productTags=p.detailTags||[
-      p.hallType==='trial'?'测款中':p.tagL,
-      p.sku.includes('顺丰')?'顺丰发货':''
-    ].filter(Boolean);
+    const sourceTag=p.hallType==='trial'?'测款中':p.tagL==='自营'?'自营':'精选';
+    const productTags=p.detailTags||(p.sku.includes('顺丰')?['顺丰发货']:[]);
     $('v3-pd-body').innerHTML=`
       ${p.mainCount?`<div class="v3-pd-hero" id="v3-pd-gallery">
         <img src="${mainGalleryPath(p,1)}" width="800" height="800" alt="${p.name}主图 1">
@@ -6908,13 +6912,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       </div>`:`<div class="v3-pd-hero" data-p="${p.p}"></div>`}
       ${isHall?`<div class="v3-pd-exbar"><span class="l"><i>社员专属</i>社员好物馆 · ${p.hallType==='trial'?'外部初选测款':'自营专属兑换'}</span><span class="r">可用 <b data-points>${App.points}</b> 积分</span></div>`:''}
       <div class="v3-pd-info">
-        <h2 class="v3-pd-title">${p.id==='p-egg'?'十零鸡蛋':p.name} <span class="v3-product-spec">${p.sku}</span></h2>
+        <h2 class="v3-pd-title"><span class="v3-grp-title-tag">${sourceTag}</span>${p.id==='p-egg'?'十零鸡蛋':p.name} <span class="v3-product-spec">${p.sku}</span></h2>
         ${p.sub&&p.sub!==p.sku?`<p class="v3-pd-selling-point">${p.sub}</p>`:''}
         ${productTags.length?`<div class="v3-pd-tags">${productTags.map(label=>`<span>${label}</span>`).join('')}</div>`:''}
-        <div class="v3-pd-price-row">
-          ${priceBlock}
-          ${isHall?'':`<button class="v3-cart-btn" type="button" aria-label="购物车" onclick="App.go('s-cart')"><span data-icon="cart" aria-hidden="true"></span><i data-cart-badge></i></button>`}
-        </div>
+        ${priceBlock}
 
         ${sharePointsMarkup}
       </div>
