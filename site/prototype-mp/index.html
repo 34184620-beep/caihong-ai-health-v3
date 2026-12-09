@@ -5736,7 +5736,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       </div>
       <h2>积分商城</h2>
       <p>汇集彩虹自营好物与外部初选品，支持积分兑换与直接微信支付。</p>
-      <div class="rule-tip">晋级规则：主站「彩虹严选」仅保留自营与已认证精选外部品；所有外部新品须先在社员好物馆经社员实测达标，才有资格进入主站精选。</div>
+      <div class="rule-tip">晋级规则：主站「彩虹严选」仅保留自营与通过认证的外部商品；所有外部新品须先在社员好物馆经社员实测达标，才有资格进入主站「彩虹严选」。</div>
     </div>
     <div class="v3-hall-tabs" id="v3-hall-tabs">
       <button class="on" data-ht="all">全部好物 (5)</button>
@@ -6170,7 +6170,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     ['p-featured-hand-wash','无香泡沫洗手液','300mL/瓶',24,29,'demo-beauty',['beauty']],
     ['p-featured-mug','原色陶瓷马克杯','320mL/只',29,39,'demo-lifestyle',['lifestyle']]
   ].map(([id,name,sku,mp,np,p,categories])=>({
-    id,name,sku,mp,np,p,categories,mode:'spot',tagL:'精选',tagR:'',
+    id,name,sku,mp,np,p,categories,mode:'spot',tagL:'严选',tagR:'',
     sub:'',reports:[],detail:'规格：'+sku,
     askQ:'这款商品是什么规格？',askA:'<p>规格为 '+sku+'。</p>'
   }));
@@ -6295,7 +6295,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     container.innerHTML=groups.map(g=>{
       const p=CATALOG.find(x=>x.id===g.pid)||CATALOG[0];
       const title=p.id==='p-egg'?'十零鸡蛋':p.name;
-      const badge=p.tagL==='自营'?'自营':'精选';
+      const badge=p.tagL==='自营'?'自营':'严选';
       const status=g.timer==='今日主推'?'今日主推':stage==='soon'?'开团预告 · '+g.timer:g.timer;
       
       return `<div class="v3-grp-card" data-group-stage="${stage}" onclick="App.openProduct('${p.id}')">
@@ -6470,7 +6470,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     grid.innerHTML=list.map(x=>`<div class="v3-pcard" data-pid="${x.id}">
         <div class="im" data-p="${x.p}"></div>
         <div class="bd">
-          <div class="nm"><span class="v3-grp-title-tag">${x.tagL==='自营'?'自营':'精选'}</span>${x.id==='p-egg'?'十零鸡蛋':x.name}</div>
+          <div class="nm"><span class="v3-grp-title-tag">${x.tagL==='自营'?'自营':'严选'}</span>${x.id==='p-egg'?'十零鸡蛋':x.name}</div>
           <div class="sub">${x.sku.split(' · ')[0]}</div>
           <div class="ft">
             <div>
@@ -6926,7 +6926,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const trialBlock=(isHall && p.trial)?`
       <div class="v3-trial-box">
         <div class="hd"><b>社员测款晋级看板</b><span>外部初选 · 测款中</span></div>
-        <p>所有外部新品须先在社员好物馆经社员实测达标，才有资格晋级「彩虹严选」主站精选。</p>
+        <p>所有外部新品须先在社员好物馆经社员实测达标，才有资格晋级主站「彩虹严选」。</p>
         <div style="display:flex;justify-content:space-between;font-size:12px;color:#3D6B15">
           <span>已实测 <b>${p.trial.tested}</b> / ${p.trial.target} 份</span>
           <b>${p.trial.rate}% 社员推荐进主站</b>
@@ -6938,7 +6938,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
       </div>`:'';
 
-    const sourceTag=p.hallType==='trial'?'测款中':p.tagL==='自营'?'自营':'精选';
+    const sourceTag=p.hallType==='trial'?'测款中':p.tagL==='自营'?'自营':'严选';
     const productTags=p.detailTags||(p.sku.includes('顺丰')?['顺丰发货']:[]);
     $('v3-pd-body').innerHTML=`
       ${p.mainCount?`<div class="v3-pd-hero" id="v3-pd-gallery">
